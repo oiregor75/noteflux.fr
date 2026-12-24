@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoteFlux : recettes et dépenses de toutes les unités</title>
+<meta name="description" content="Recettes, dépenses et échéances de toutes les unités de l’entreprise au même endroit.">
+<link rel="alternate" hreflang="pt" href="https://www.noteflux.fr/">
+<link rel="alternate" hreflang="fr" href="https://www.noteflux.fr/fr/">
+<link rel="alternate" hreflang="en" href="https://www.noteflux.fr/en/">
+<style>
+:root{color-scheme:light;--azul:#0b1f5c;--turquesa:#1aa7a9;--verde:#2bb673;--tinta:#1f2937;--suave:#4b5563;--linha:#d7e3e3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{margin:0;color:var(--azul);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:62ch}
+a{color:var(--azul)}
+a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
+.faixa{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.dentro{max-width:1240px;margin:0 auto}
+.topo{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--linha);padding:8px max(5vw,16px)}
+.topo .dentro{display:flex;align-items:center;gap:8px 28px}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:22px;font-weight:800;text-decoration:none;min-height:44px}
+.marca i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--verde),var(--turquesa) 55%,#1b3a8c);color:#fff;font:800 15px/1 inherit;font-style:normal}
+.marca b{color:#138688}
+.topo nav{display:flex;gap:24px}
+.topo nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;white-space:nowrap}
+.topo nav a:hover{text-decoration:underline}
+.botao{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:10px;background:var(--verde);color:#06251a;font-weight:700;text-decoration:none;white-space:nowrap}
+.botao:hover{background:#4cc98b}
+.abre{background:var(--azul);color:#dfe7fb;padding-bottom:0;overflow:clip}
+.abre h1{color:#fff;max-width:19ch}
+.abre .texto{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.abre p{font-size:19px;margin-bottom:22px}
+.janela{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -2px 0 rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.45);background:#eef3f3}
+.janela img{width:100%}
+.par{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px clamp(32px,5vw,72px);align-items:center}
+.par.vira{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.par.vira>div{order:2}
+.par p{margin-top:16px}
+.par ul{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid currentColor}
+.par li{padding:11px 0;border-bottom:1px solid rgba(11,31,92,.18)}
+.tela{margin:0}
+.tela img{width:100%;border-radius:12px;border:1px solid var(--linha);box-shadow:0 18px 44px rgba(11,31,92,.16)}
+.clara{background:#e3f5f0}
+.turquesa{background:#0d6c70;color:#e2f6f4}
+.turquesa h2,.turquesa h3{color:#fff}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:40px}
+.grade p{margin-top:8px;font-size:16px}
+.papeis{margin-top:32px;width:100%;border-collapse:collapse;text-align:left}
+.papeis th,.papeis td{padding:14px 16px 14px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.papeis thead th{color:var(--azul);border-bottom:2px solid var(--azul)}
+.papeis tbody th{width:22%;color:var(--azul)}
+.celular .par{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.fone{max-width:330px;margin:0 auto;border:10px solid #111827;border-radius:38px;overflow:hidden;box-shadow:0 24px 50px rgba(11,31,92,.25)}
+.fim{background:var(--azul);color:#dfe7fb}
+.fim h2{color:#fff}
+.fim .dentro{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.fim p{margin-top:12px}
+footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14px}
+@media(max-width:1120px){.topo nav{display:none}}
+@media(max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.par,.par.vira,.celular .par,.abre .texto{grid-template-columns:minmax(0,1fr)}.par.vira>div{order:0}}
+@media(max-width:600px){body{font-size:16px}.grade{grid-template-columns:minmax(0,1fr);gap:26px}.abre .janela{margin-right:calc(-1*max(5vw,16px));border-radius:14px 0 0 0}.abre .janela img{width:190%;max-width:none}.papeis,.papeis tbody,.papeis tr,.papeis th,.papeis td{display:block;width:auto}.papeis thead{display:none}.papeis tbody th{border:0;padding-bottom:0}.papeis td{padding-top:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.idiomas{display:flex;border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+.idiomas a{display:flex;align-items:center;min-height:44px;padding:0 11px;font-size:14px;font-weight:700;text-decoration:none}
+.idiomas a[aria-current]{background:var(--azul);color:#fff}
+.idiomas a:focus-visible{outline-offset:-3px}
+@media(max-width:480px){.topo .dentro{gap:8px 10px}.topo .marca span{display:none}.topo .botao{padding:10px 14px}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="dentro">
+  <a class="marca" href="#inicio"><i aria-hidden="true">NF</i><span>Note<b>Flux</b></span></a>
+  <nav aria-label="Sections"><a href="#listas">Écritures</a><a href="#duplicidades">Doublons</a><a href="#unidades">Unités et accès</a><a href="#celular">Mobile</a><a href="#proximas">Prochaines versions</a></nav>
+  <div class="idiomas" role="group" aria-label="Langue"><a href="../index.html" lang="pt" hreflang="pt">PT</a><a href="../fr/index.html" aria-current="true" lang="fr" hreflang="fr">FR</a><a href="../en/index.html" lang="en" hreflang="en">EN</a></div>
+  <a class="botao" href="https://systeme.noteflux.fr/idioma/fr">Se connecter</a>
+</div></header>
+
+<main>
+<section class="faixa abre" id="inicio"><div class="dentro">
+  <div class="texto">
+    <h1>Les finances de toutes vos unités sur un seul écran</h1>
+    <div><p>NoteFlux réunit les recettes, les dépenses et les échéances de l’entreprise. Dès la connexion, vous voyez ce qui est en retard et ce qui arrive à échéance dans les 15 jours.</p>
+    <a class="botao" href="#listas">Découvrir le système</a></div>
+  </div>
+  <div class="janela"><img src="../telas/painel-fr.png" width="1920" height="1350" alt="Tableau de bord NoteFlux avec recettes, dépenses, résultat du mois, montants en retard et graphiques des six derniers mois"></div>
+</div></section>
+
+<section class="faixa" id="listas"><div class="dentro par">
+  <div>
+    <h2>Retrouvez toute écriture grâce aux filtres</h2>
+    <p>Les listes sont compactes comme un tableur : rose pour les dépenses, bleu pour les recettes. Le total filtré s’affiche toujours en haut.</p>
+    <ul>
+      <li>Filtres par échéance, montant, unité, type et paiement</li>
+      <li>Du graphique du tableau de bord directement à la liste filtrée</li>
+      <li>Export en CSV, lisible dans Excel</li>
+      <li>Jusqu’à 5 pièces jointes par écriture : facture, avis de paiement, justificatif</li>
+    </ul>
+  </div>
+  <figure class="tela"><img src="../telas/despesas-fr.png" width="1920" height="1290" loading="lazy" alt="Liste des dépenses avec filtres et lignes alternées en rose clair"></figure>
+</div></section>
+
+<section class="faixa clara" id="duplicidades"><div class="dentro par vira">
+  <div>
+    <h2>Une alerte avant de payer deux fois la même facture</h2>
+    <p>Quand une écriture a le même fournisseur et le même montant qu’une autre, et que les documents ou les dates coïncident aussi, NoteFlux affiche les deux ensemble.</p>
+    <p>Le système ne fait que suggérer. C’est vous qui décidez, et confirmer un doublon exige un mot de passe et une justification.</p>
+  </div>
+  <figure class="tela"><img src="../telas/duplicidades-fr.png" width="1920" height="1140" loading="lazy" alt="Écran avec deux écritures similaires de la même papeterie, à classer par l’utilisateur"></figure>
+</div></section>
+
+<section class="faixa" id="unidades"><div class="dentro">
+  <h2>Chacun ne voit que ce dont il a besoin</h2>
+  <p style="margin-top:16px">Siège, agences ou sociétés d’un même groupe sont séparés par unité. Pour en voir plusieurs ensemble, créez un scénario. Les accès sont définis par personne.</p>
+  <table class="papeis">
+    <thead><tr><th>Rôle</th><th>Ce qu'il fait</th><th>Où</th></tr></thead>
+    <tbody>
+      <tr><th>Administrateur</th><td>Saisit, modifie, supprime et gère les unités, les scénarios et les utilisateurs</td><td>Toutes les unités de l’entreprise</td></tr>
+      <tr><th>Opérateur</th><td>Saisit et modifie dépenses et recettes, ajoute des pièces jointes</td><td>Les unités qui lui sont autorisées</td></tr>
+      <tr><th>Lecture seule</th><td>Consulte, télécharge les pièces jointes et exporte</td><td>Les unités qui lui sont autorisées</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="faixa turquesa" id="seguranca"><div class="dentro">
+  <h2>Rien ne disparaît sans laisser de trace</h2>
+  <div class="grade">
+    <div><h3>Historique des modifications</h3><p>Le système conserve qui a ajouté, modifié ou supprimé, quand, et quelles étaient les valeurs.</p></div>
+    <div><h3>Suppression sans perte</h3><p>L’écriture supprimée disparaît des écrans mais reste dans la base de données.</p></div>
+    <div><h3>Sauvegarde quotidienne</h3><p>Les données et les pièces jointes sont copiées chaque jour dans un fichier chiffré.</p></div>
+  </div>
+</div></section>
+
+<section class="faixa celular" id="celular"><div class="dentro par">
+  <div>
+    <h2>Sur ordinateur ou sur mobile, sans rien installer</h2>
+    <p>NoteFlux s’ouvre dans le navigateur. Sur mobile, les blocs se réorganisent en colonne et les boutons s’adaptent au doigt.</p>
+    <ul>
+      <li>Les mêmes données et les mêmes accès sur tous les appareils</li>
+      <li>Plusieurs clients dans le même compte, à choisir en haut de l’écran</li>
+      <li>Écrans en portugais, français et anglais</li>
+      <li>Récupération du mot de passe par e-mail</li>
+    </ul>
+  </div>
+  <div class="fone"><img src="../telas/celular-fr.png" width="750" height="1470" loading="lazy" alt="Tableau de bord NoteFlux sur un mobile"></div>
+</div></section>
+
+<section class="faixa clara" id="proximas"><div class="dentro">
+  <h2>Notre évolution ne s’arrête jamais !</h2>
+  <p style="margin-top:16px">Dans les prochaines versions :</p>
+  <div class="grade">
+    <div><h3>Rapprochement avec les relevés bancaires</h3><p>Comparer les écritures avec les entrées et sorties du compte.</p></div>
+    <div><h3>Comptes de résultat</h3><p>Recettes, dépenses et résultat organisés par période.</p></div>
+    <div><h3>Projections financières</h3><p>Une vue des prochains mois à partir de ce qui est déjà prévu.</p></div>
+  </div>
+  <p style="margin-top:32px"><strong>Et d’autres nouveautés en préparation.</strong></p>
+</div></section>
+
+<section class="faixa fim"><div class="dentro">
+  <div><h2>Envie de découvrir NoteFlux ?</h2><p>Contactez le développeur par WhatsApp <a href="https://wa.me/5555981570014" style="color:#fff;white-space:nowrap">+55 55 98157-0014</a> ou par e-mail <a href="mailto:perito@rogeriodossantosferreira.com.br" style="color:#fff;overflow-wrap:anywhere">perito@rogeriodossantosferreira.com.br</a></p></div>
+  <a class="botao" href="https://wa.me/5555981570014">Écrire sur WhatsApp</a>
+</div></section>
+</main>
+<footer><div class="dentro">NoteFlux. Les écrans de cette page utilisent des noms et des montants fictifs.</div></footer>
+</body>
+</html>
