@@ -1,34 +1,162 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NoteFlux.FR</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 100px;
-            background-color: #f4f4f9;
-            color: #333;
-        }
-        .contador {
-            font-size: 24px;
-            font-weight: bold;
-            color: #ff4757;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoteFlux apresentação</title>
+<meta name="claude:search" content="Página de apresentação do NoteFlux, sistema web de controle de receitas e despesas para empresas com uma ou várias unidades. Mostra telas do painel, das listas, da busca de pagamentos duplicados e da versão para celular, com dados fictícios. Site institucional, landing page de software financeiro, em azul-marinho, turquesa e verde.">
+<meta name="description" content="Receitas, despesas e vencimentos de todas as unidades da empresa em um só lugar.">
+<style>
+:root{color-scheme:light;--azul:#0b1f5c;--turquesa:#1aa7a9;--verde:#2bb673;--tinta:#1f2937;--suave:#4b5563;--linha:#d7e3e3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{margin:0;color:var(--azul);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:62ch}
+a{color:var(--azul)}
+a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
+.faixa{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.dentro{max-width:1240px;margin:0 auto}
+.topo{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--linha);padding:8px max(5vw,16px)}
+.topo .dentro{display:flex;align-items:center;gap:8px 28px}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:22px;font-weight:800;text-decoration:none;min-height:44px}
+.marca i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--verde),var(--turquesa) 55%,#1b3a8c);color:#fff;font:800 15px/1 inherit;font-style:normal}
+.marca b{color:#138688}
+.topo nav{display:flex;gap:24px}
+.topo nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px}
+.topo nav a:hover{text-decoration:underline}
+.botao{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:10px;background:var(--verde);color:#06251a;font-weight:700;text-decoration:none;white-space:nowrap}
+.botao:hover{background:#4cc98b}
+.abre{background:var(--azul);color:#dfe7fb;padding-bottom:0;overflow:clip}
+.abre h1{color:#fff;max-width:19ch}
+.abre .texto{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.abre p{font-size:19px;margin-bottom:22px}
+.janela{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -2px 0 rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.45);background:#eef3f3}
+.janela img{width:100%}
+.par{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px clamp(32px,5vw,72px);align-items:center}
+.par.vira{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.par.vira>div{order:2}
+.par p{margin-top:16px}
+.par ul{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid currentColor}
+.par li{padding:11px 0;border-bottom:1px solid rgba(11,31,92,.18)}
+.tela{margin:0}
+.tela img{width:100%;border-radius:12px;border:1px solid var(--linha);box-shadow:0 18px 44px rgba(11,31,92,.16)}
+.clara{background:#e3f5f0}
+.turquesa{background:#0d6c70;color:#e2f6f4}
+.turquesa h2,.turquesa h3{color:#fff}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:40px}
+.grade p{margin-top:8px;font-size:16px}
+.papeis{margin-top:32px;width:100%;border-collapse:collapse;text-align:left}
+.papeis th,.papeis td{padding:14px 16px 14px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.papeis thead th{color:var(--azul);border-bottom:2px solid var(--azul)}
+.papeis tbody th{width:22%;color:var(--azul)}
+.celular .par{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.fone{max-width:330px;margin:0 auto;border:10px solid #111827;border-radius:38px;overflow:hidden;box-shadow:0 24px 50px rgba(11,31,92,.25)}
+.fim{background:var(--azul);color:#dfe7fb}
+.fim h2{color:#fff}
+.fim .dentro{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.fim p{margin-top:12px}
+footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14px}
+@media(max-width:900px){.topo nav{display:none}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.par,.par.vira,.celular .par,.abre .texto{grid-template-columns:minmax(0,1fr)}.par.vira>div{order:0}}
+@media(max-width:600px){body{font-size:16px}.grade{grid-template-columns:minmax(0,1fr);gap:26px}.abre .janela{margin-right:calc(-1*max(5vw,16px));border-radius:14px 0 0 0}.abre .janela img{width:190%;max-width:none}.papeis,.papeis tbody,.papeis tr,.papeis th,.papeis td{display:block;width:auto}.papeis thead{display:none}.papeis tbody th{border:0;padding-bottom:0}.papeis td{padding-top:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-    <img src="noteflux.fr.png" alt="NoteFlux.FR: Está chegando a Nova Ferramenta de gestão da sua empresa!!!" width="500">
-    <h1>NoteFlux.FR<br><br>Está chegando a Nova Ferramenta de gestão da sua empresa!!!</h1>
-	<br><br>
-    <p>Quer saber da novidade antes?
-<br>
-<br>
-Chame o desenvolvedor: 
-<br>
-<br>
-<a href="mailto:perito@rogeriodossantosferreira.com.br" target="_parent">perito@rogeriodossantosferreira.com.br</a></p>
+<header class="topo"><div class="dentro">
+  <a class="marca" href="#inicio"><i aria-hidden="true">NF</i><span>Note<b>Flux</b></span></a>
+  <nav aria-label="Seções"><a href="#listas">Lançamentos</a><a href="#duplicidades">Duplicidades</a><a href="#unidades">Unidades e acessos</a><a href="#celular">Celular</a><a href="#proximas">Próximas versões</a></nav>
+  <a class="botao" href="https://systeme.noteflux.fr">Entrar</a>
+</div></header>
+
+<main>
+<section class="faixa abre" id="inicio"><div class="dentro">
+  <div class="texto">
+    <h1>O financeiro de todas as unidades em uma única tela</h1>
+    <div><p>O NoteFlux reúne receitas, despesas e vencimentos da empresa. Ao entrar, você já vê o que está em atraso e o que vence nos próximos 15 dias.</p>
+    <a class="botao" href="#listas">Conhecer o sistema</a></div>
+  </div>
+  <div class="janela"><img src="telas/painel.png" width="1920" height="1350" alt="Painel do NoteFlux com receitas, despesas, resultado do mês, valores em atraso e gráficos dos últimos seis meses"></div>
+</div></section>
+
+<section class="faixa" id="listas"><div class="dentro par">
+  <div>
+    <h2>Encontre qualquer lançamento pelos filtros</h2>
+    <p>As listas são compactas como uma planilha: rosa para despesas, azul para receitas. O total do filtro aparece sempre no alto.</p>
+    <ul>
+      <li>Filtros por vencimento, valor, unidade, tipo e pagamento</li>
+      <li>Do gráfico do painel direto para a lista já filtrada</li>
+      <li>Exportação em CSV, que abre no Excel</li>
+      <li>Até 5 anexos por lançamento, como nota fiscal, boleto e comprovante</li>
+    </ul>
+  </div>
+  <figure class="tela"><img src="telas/despesas.png" width="1920" height="1290" loading="lazy" alt="Lista de despesas com filtros e linhas alternadas em rosa claro"></figure>
+</div></section>
+
+<section class="faixa clara" id="duplicidades"><div class="dentro par vira">
+  <div>
+    <h2>Um aviso antes de pagar a mesma conta duas vezes</h2>
+    <p>Quando um lançamento tem o mesmo fornecedor e o mesmo valor de outro, e os documentos ou as datas também coincidem, o NoteFlux mostra os dois lado a lado.</p>
+    <p>O sistema só sugere. Quem decide é você, e confirmar uma duplicidade exige senha e justificativa.</p>
+  </div>
+  <figure class="tela"><img src="telas/duplicidades.png" width="1920" height="1140" loading="lazy" alt="Tela com dois lançamentos parecidos da mesma papelaria, para o usuário classificar"></figure>
+</div></section>
+
+<section class="faixa" id="unidades"><div class="dentro">
+  <h2>Cada pessoa vê só o que precisa</h2>
+  <p style="margin-top:16px">Matriz, filiais ou empresas do mesmo grupo ficam separadas por unidade. Para olhar várias juntas, crie um cenário. Os acessos são definidos por pessoa.</p>
+  <table class="papeis">
+    <thead><tr><th>Papel</th><th>O que faz</th><th>Onde</th></tr></thead>
+    <tbody>
+      <tr><th>Administrador</th><td>Lança, edita, exclui e cadastra unidades, cenários e usuários</td><td>Todas as unidades da empresa</td></tr>
+      <tr><th>Operador</th><td>Lança e edita despesas e receitas, inclui anexos</td><td>Unidades liberadas para ele</td></tr>
+      <tr><th>Leitura</th><td>Consulta, baixa anexos e exporta</td><td>Unidades liberadas para ele</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="faixa turquesa" id="seguranca"><div class="dentro">
+  <h2>Nada some sem deixar registro</h2>
+  <div class="grade">
+    <div><h3>Histórico de alterações</h3><p>O sistema guarda quem incluiu, alterou ou excluiu, quando foi e quais eram os valores.</p></div>
+    <div><h3>Exclusão sem perda</h3><p>O lançamento excluído sai das telas, mas continua guardado no banco de dados.</p></div>
+    <div><h3>Cópia de segurança diária</h3><p>Dados e anexos são copiados todos os dias em arquivo criptografado.</p></div>
+  </div>
+</div></section>
+
+<section class="faixa celular" id="celular"><div class="dentro par">
+  <div>
+    <h2>No computador ou no celular, sem instalar nada</h2>
+    <p>O NoteFlux abre no navegador. No celular, os quadros se reorganizam em coluna e os botões ficam no tamanho do dedo.</p>
+    <ul>
+      <li>Os mesmos dados e os mesmos acessos em qualquer aparelho</li>
+      <li>Vários clientes na mesma conta, com troca no alto da tela</li>
+      <li>Recuperação de senha por e-mail</li>
+    </ul>
+  </div>
+  <div class="fone"><img src="telas/celular.png" width="750" height="1470" loading="lazy" alt="Painel do NoteFlux em um celular"></div>
+</div></section>
+
+<section class="faixa clara" id="proximas"><div class="dentro">
+  <h2>Nossa evolução não para nunca!</h2>
+  <p style="margin-top:16px">Nas próximas versões teremos:</p>
+  <div class="grade">
+    <div><h3>Conciliação com extratos bancários</h3><p>Comparar os lançamentos com o que entrou e saiu da conta.</p></div>
+    <div><h3>Demonstrativos de resultados</h3><p>Receitas, despesas e resultado organizados por período.</p></div>
+    <div><h3>Projeções financeiras</h3><p>Uma visão dos próximos meses a partir do que já está previsto.</p></div>
+  </div>
+  <p style="margin-top:32px"><strong>E outras novidades a caminho.</strong></p>
+</div></section>
+
+<section class="faixa fim"><div class="dentro">
+  <div><h2>Quer conhecer o NoteFlux?</h2><p>Fale com o desenvolvedor pelo WhatsApp <a href="https://wa.me/5555981570014" style="color:#fff;white-space:nowrap">+55 55 98157-0014</a> ou pelo e-mail <a href="mailto:perito@rogeriodossantosferreira.com.br" style="color:#fff;overflow-wrap:anywhere">perito@rogeriodossantosferreira.com.br</a></p></div>
+  <a class="botao" href="https://wa.me/5555981570014">Chamar no WhatsApp</a>
+</div></section>
+</main>
+<footer><div class="dentro">NoteFlux. As telas desta página usam nomes e valores fictícios.</div></footer>
 </body>
 </html>
