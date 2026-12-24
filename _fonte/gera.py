@@ -28,6 +28,7 @@ TEXTOS = [  # português, francês, inglês
     ("Do gráfico do painel direto para a lista já filtrada", "Du graphique du tableau de bord directement à la liste filtrée", "From a dashboard chart straight to the filtered list"),
     ("Clique no título da coluna para ordenar; clique de novo para inverter", "Cliquez sur le titre d'une colonne pour trier ; cliquez à nouveau pour inverser", "Click a column title to sort; click again to reverse"),
     ("Real, dólar ou euro, à escolha de cada cliente", "Réal, dollar ou euro, au choix de chaque client", "Real, dollar or euro, chosen for each client"),
+    ("Banco de cada lançamento, com agência e conta cadastradas por cliente", "Banque de chaque écriture, avec agence et compte enregistrés par client", "Bank for each entry, with branch and account registered per client"),
     ("Exportação em CSV, que abre no Excel", "Export en CSV, lisible dans Excel", "CSV export that opens in Excel"),
     ("Até 5 anexos por lançamento, como nota fiscal, boleto e comprovante", "Jusqu'à 5 pièces jointes par écriture : facture, avis de paiement, justificatif", "Up to 5 attachments per entry, such as invoices, payment slips and receipts"),
     ("Lista de despesas com filtros e linhas alternadas em rosa claro", "Liste des dépenses avec filtres et lignes alternées en rose clair", "Expense list with filters and alternating light pink rows"),
