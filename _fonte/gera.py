@@ -1,4 +1,6 @@
-"""Gera fr/index.html e en/index.html a partir do index.html em português.
+"""Gera pt/index.html, fr/index.html e en/index.html a partir do index.html em português.
+
+A raiz e /pt/ têm o mesmo conteúdo: a raiz continua valendo para os links já divulgados.
 
 Editar só o index.html (raiz) e as traduções abaixo; depois rodar:  python _fonte/gera.py
 Para com erro se algum texto daqui não existir mais na página ou se sobrar texto em português.
@@ -11,7 +13,6 @@ TEXTOS = [  # português, francês, inglês
     ("NoteFlux: receitas e despesas de todas as unidades", "NoteFlux : recettes et dépenses de toutes les unités", "NoteFlux: income and expenses for every unit"),
     ("Receitas, despesas e vencimentos de todas as unidades da empresa em um só lugar.", "Recettes, dépenses et échéances de toutes les unités de l'entreprise au même endroit.", "Income, expenses and due dates for every unit of the company in one place."),
     ('aria-label="Seções"', 'aria-label="Sections"', 'aria-label="Sections"'),
-    ('aria-label="Idioma"', 'aria-label="Langue"', 'aria-label="Language"'),
     (">Lançamentos<", ">Écritures<", ">Entries<"),
     (">Duplicidades<", ">Doublons<", ">Duplicates<"),
     (">Unidades e acessos<", ">Unités et accès<", ">Units and access<"),
@@ -87,6 +88,17 @@ TEXTOS = [  # português, francês, inglês
 ]
 
 
+IDIOMA_HTML = {"pt": "pt-BR", "fr": "fr", "en": "en"}
+
+
+def _botao(rotulo, *bandeiras):
+    """Botão fechado da lista de idiomas: só as bandeiras do idioma da página."""
+    return f'<summary aria-label="{rotulo}">' + "".join(f'<img src="../bandeiras/{b}.svg" alt="" width="24" height="18">' for b in bandeiras) + "</summary>"
+
+
+BOTAO = {"pt": _botao("Idioma: Português", "br", "pt"), "fr": _botao("Langue : Français", "fr"), "en": _botao("Language: English", "gb", "us")}
+
+
 def gera(idioma, coluna):
     html = (SITE / "index.html").read_text(encoding="utf-8")
     # Primeiro os textos mais longos, para um trecho curto não estragar um maior.
@@ -96,15 +108,16 @@ def gera(idioma, coluna):
         if idioma == "fr":
             novo = re.sub(r" (?=[:?!](?: |$))", "\u00a0", novo).replace("'", "’") if "<" not in novo and "=" not in novo else novo
         html = html.replace(linha[0], novo)
-    for antes, depois in [('lang="pt-BR">', f'lang="{idioma}">'),
-                          ('href="fr/index.html"', 'href="../fr/index.html"'), ('href="en/index.html"', 'href="../en/index.html"'),
-                          ('href="index.html"', 'href="../index.html"'),
-                          (' aria-current="true"', ""), ("https://systeme.noteflux.fr", f"https://systeme.noteflux.fr/idioma/{idioma}")]:
+    for antes, depois in [('lang="pt-BR">', f'lang="{IDIOMA_HTML[idioma]}">'), (' aria-current="true"', ""),
+                          ('rel="canonical" href="https://www.noteflux.fr/pt/"', f'rel="canonical" href="https://www.noteflux.fr/{idioma}/"'),
+                          ("https://systeme.noteflux.fr/idioma/pt", f"https://systeme.noteflux.fr/idioma/{idioma}"),
+                          ('src="bandeiras/', 'src="../bandeiras/'), (BOTAO["pt"], BOTAO[idioma]),
+                          *((f'href="{i}/"', f'href="../{i}/"') for i in IDIOMA_HTML)]:
         assert antes in html, antes
         html = html.replace(antes, depois)
-    html = html.replace(f'href="../{idioma}/index.html"', f'href="../{idioma}/index.html" aria-current="true"')
+    html = html.replace(f'href="../{idioma}/"', f'href="../{idioma}/" aria-current="true"')
     html = re.sub(r'src="telas/(\w+)-pt\.png"', rf'src="../telas/\1-{idioma}.png"', html)
-    sobras = re.findall(r">[^<]*(?:ção|ções|ões|ã|õ|Lança|você)[^<]*<", html)
+    sobras = [] if idioma == "pt" else re.findall(r">[^<]*(?:ção|ções|ões|ã|õ|Lança|você)[^<]*<", html)
     assert not sobras, sobras
     destino = SITE / idioma / "index.html"
     destino.parent.mkdir(exist_ok=True)
@@ -112,5 +125,6 @@ def gera(idioma, coluna):
     print(destino)
 
 
+gera("pt", 0)
 gera("fr", 1)
 gera("en", 2)

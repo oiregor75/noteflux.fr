@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoteFlux: receitas e despesas de todas as unidades</title>
 <meta name="description" content="Receitas, despesas e vencimentos de todas as unidades da empresa em um só lugar.">
-<link rel="alternate" hreflang="pt" href="https://www.noteflux.fr/">
+<link rel="alternate" hreflang="pt" href="https://www.noteflux.fr/pt/">
 <link rel="alternate" hreflang="fr" href="https://www.noteflux.fr/fr/">
 <link rel="alternate" hreflang="en" href="https://www.noteflux.fr/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.noteflux.fr/pt/">
+<link rel="canonical" href="https://www.noteflux.fr/pt/">
 <style>
 :root{color-scheme:light;--azul:#0b1f5c;--turquesa:#1aa7a9;--verde:#2bb673;--tinta:#1f2937;--suave:#4b5563;--linha:#d7e3e3}
 *{box-sizing:border-box;min-width:0}
@@ -67,10 +69,19 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 @media(max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.par,.par.vira,.celular .par,.abre .texto{grid-template-columns:minmax(0,1fr)}.par.vira>div{order:0}}
 @media(max-width:600px){body{font-size:16px}.grade{grid-template-columns:minmax(0,1fr);gap:26px}.abre .janela{margin-right:calc(-1*max(5vw,16px));border-radius:14px 0 0 0}.abre .janela img{width:190%;max-width:none}.papeis,.papeis tbody,.papeis tr,.papeis th,.papeis td{display:block;width:auto}.papeis thead{display:none}.papeis tbody th{border:0;padding-bottom:0}.papeis td{padding-top:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.idiomas{display:flex;border:1px solid var(--linha);border-radius:10px;overflow:hidden}
-.idiomas a{display:flex;align-items:center;min-height:44px;padding:0 11px;font-size:14px;font-weight:700;text-decoration:none}
+.idiomas{position:relative}
+.idiomas img{width:24px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(31,41,55,.25)}
+.idiomas summary,.idiomas a,.idiomas span{display:flex;align-items:center;gap:5px}
+.idiomas summary{min-height:44px;padding:0 11px;border:1px solid var(--linha);border-radius:10px;cursor:pointer;list-style:none}
+.idiomas summary::-webkit-details-marker{display:none}
+.idiomas summary::after{content:"";width:7px;height:7px;margin:-4px 2px 0 5px;border:solid var(--suave);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.idiomas[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.idiomas summary:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
+.idiomas div{position:absolute;top:calc(100% + 4px);right:0;padding:4px;border:1px solid var(--linha);border-radius:12px;background:#fff;box-shadow:0 18px 44px rgba(11,31,92,.16)}
+.idiomas a{gap:10px;min-height:44px;padding:0 14px 0 8px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.idiomas span{width:53px}
+.idiomas a:hover{background:#e3f5f0}
 .idiomas a[aria-current]{background:var(--azul);color:#fff}
-.idiomas a:focus-visible{outline-offset:-3px}
 @media(max-width:480px){.topo .dentro{gap:8px 10px}.topo .marca span{display:none}.topo .botao{padding:10px 14px}}
 </style>
 </head>
@@ -78,8 +89,8 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 <header class="topo"><div class="dentro">
   <a class="marca" href="#inicio"><i aria-hidden="true">NF</i><span>Note<b>Flux</b></span></a>
   <nav aria-label="Seções"><a href="#listas">Lançamentos</a><a href="#duplicidades">Duplicidades</a><a href="#unidades">Unidades e acessos</a><a href="#celular">Celular</a><a href="#ajuda">Ajuda</a><a href="#proximas">Próximas versões</a></nav>
-  <div class="idiomas" role="group" aria-label="Idioma"><a href="index.html" lang="pt" hreflang="pt" aria-current="true">PT</a><a href="fr/index.html" lang="fr" hreflang="fr">FR</a><a href="en/index.html" lang="en" hreflang="en">EN</a></div>
-  <a class="botao" href="https://systeme.noteflux.fr">Entrar</a>
+  <details class="idiomas"><summary aria-label="Idioma: Português"><img src="bandeiras/br.svg" alt="" width="24" height="18"><img src="bandeiras/pt.svg" alt="" width="24" height="18"></summary><div><a href="pt/" lang="pt" hreflang="pt" aria-current="true"><span><img src="bandeiras/br.svg" alt="" width="24" height="18"><img src="bandeiras/pt.svg" alt="" width="24" height="18"></span>Português</a><a href="fr/" lang="fr" hreflang="fr"><span><img src="bandeiras/fr.svg" alt="" width="24" height="18"></span>Français</a><a href="en/" lang="en" hreflang="en"><span><img src="bandeiras/gb.svg" alt="" width="24" height="18"><img src="bandeiras/us.svg" alt="" width="24" height="18"></span>English</a></div></details>
+  <a class="botao" href="https://systeme.noteflux.fr/idioma/pt">Entrar</a>
 </div></header>
 
 <main>
@@ -186,5 +197,6 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 </div></section>
 </main>
 <footer><div class="dentro">NoteFlux. As telas desta página usam nomes e valores fictícios.</div></footer>
+<script>document.addEventListener("click",function(e){var d=document.querySelector(".idiomas");if(!d.contains(e.target))d.open=false})</script>
 </body>
 </html>
