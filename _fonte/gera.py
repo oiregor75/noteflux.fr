@@ -69,6 +69,7 @@ TEXTOS = [  # português, francês, inglês
     ("Avaliação do atendimento no fim", "Évaluation de l'assistance à la fin", "Rate the support at the end"),
     ("Histórico das conversas sempre à mão", "Historique des conversations toujours accessible", "Conversation history always at hand"),
     ("Conversa entre a usuária e o suporte dentro do NoteFlux", "Conversation entre l'utilisatrice et le support dans NoteFlux", "Conversation between the user and support inside NoteFlux"),
+    ("Menu que abre em um clique, com até cinco links preferidos no alto da tela", "Menu qui s'ouvre en un clic, avec jusqu'à cinq liens préférés en haut de l'écran", "A menu that opens in one click, with up to five favourite links at the top of the screen"),
     ("Telas em português, francês e inglês", "Écrans en portugais, français et anglais", "Screens in Portuguese, French and English"),
     ("Os mesmos dados e os mesmos acessos em qualquer aparelho", "Les mêmes données et les mêmes accès sur tous les appareils", "The same data and the same access on any device"),
     ("Várias empresas na mesma conta, com troca no alto da tela", "Plusieurs entreprises dans le même compte, à choisir en haut de l'écran", "Several companies in the same account, switched at the top of the screen"),
