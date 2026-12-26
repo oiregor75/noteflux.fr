@@ -49,6 +49,11 @@ a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
 .par li{padding:11px 0;border-bottom:1px solid rgba(11,31,92,.18)}
 .tela{margin:0}
 .tela img{width:100%;border-radius:12px;border:1px solid var(--linha);box-shadow:0 18px 44px rgba(11,31,92,.16)}
+.outro{margin-top:clamp(48px,7vw,96px)}
+.par li small{font-size:13px;color:var(--suave)}
+.aponta{position:relative}
+.aponta svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#dc2626;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.tela .lupa{position:absolute;left:66.5%;top:25.5%;width:31%;border:3px solid #dc2626;border-radius:14px;box-shadow:0 12px 28px rgba(11,31,92,.28)}
 .clara{background:#e3f5f0}
 .turquesa{background:#0d6c70;color:#e2f6f4}
 .turquesa h2,.turquesa h3{color:#fff}
@@ -88,7 +93,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 <body>
 <header class="topo"><div class="dentro">
   <a class="marca" href="#inicio"><i aria-hidden="true">NF</i><span>Note<b>Flux</b></span></a>
-  <nav aria-label="Seções"><a href="#listas">Lançamentos</a><a href="#duplicidades">Duplicidades</a><a href="#unidades">Unidades e acessos</a><a href="#celular">Celular</a><a href="#ajuda">Ajuda</a><a href="#proximas">Próximas versões</a></nav>
+  <nav aria-label="Seções"><a href="#listas">Lançamentos</a><a href="#duplicidades">Migrar / Exportar</a><a href="#unidades">Unidades e acessos</a><a href="#celular">Celular</a><a href="#ajuda">Ajuda</a><a href="#proximas">Próximas versões</a></nav>
   <details class="idiomas"><summary aria-label="Idioma: Português"><img src="../bandeiras/br.svg" alt="" width="24" height="18"><img src="../bandeiras/pt.svg" alt="" width="24" height="18"></summary><div><a href="../pt/" aria-current="true" lang="pt" hreflang="pt"><span><img src="../bandeiras/br.svg" alt="" width="24" height="18"><img src="../bandeiras/pt.svg" alt="" width="24" height="18"></span>Português</a><a href="../fr/" lang="fr" hreflang="fr"><span><img src="../bandeiras/fr.svg" alt="" width="24" height="18"></span>Français</a><a href="../en/" lang="en" hreflang="en"><span><img src="../bandeiras/gb.svg" alt="" width="24" height="18"><img src="../bandeiras/us.svg" alt="" width="24" height="18"></span>English</a></div></details>
   <a class="botao" href="https://systeme.noteflux.fr/idioma/pt">Entrar</a>
 </div></header>
@@ -122,11 +127,24 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 
 <section class="faixa clara" id="duplicidades"><div class="dentro par vira">
   <div>
-    <h2>Um aviso antes de pagar a mesma conta duas vezes</h2>
-    <p>Quando um lançamento tem o mesmo fornecedor e o mesmo valor de outro, e os documentos ou as datas também coincidem, o NoteFlux mostra os dois lado a lado.</p>
-    <p>O sistema só sugere. Quem decide é você, e confirmar uma duplicidade exige senha e justificativa.</p>
+    <h2>Migre seus dados e encontre o que veio repetido</h2>
+    <p>Depois da importação dos dados, uma ferramenta própria ajuda você a identificar e corrigir as duplicidades. Ela mostra lado a lado os lançamentos com o mesmo fornecedor e o mesmo valor, quando os documentos ou as datas também coincidem.</p>
+    <p>Na digitação do dia a dia, o sistema também confere: se o título parecer repetido, ele avisa antes de gravar. Quem decide é você, e confirmar uma duplicidade exige senha e justificativa.</p>
   </div>
   <figure class="tela"><img src="../telas/duplicidades-pt.png" width="1920" height="1140" loading="lazy" alt="Tela com dois lançamentos parecidos da mesma papelaria, para o usuário classificar"></figure>
+</div>
+<div class="dentro par outro">
+  <div>
+    <h2>Sua empresa em sintonia com o escritório contábil</h2>
+    <p>O NoteFlux exporta despesas pagas e receitas recebidas em arquivo próprio para o sistema contábil. O escritório importa o arquivo, e ninguém precisa digitar tudo de novo.</p>
+    <ul>
+      <li>Mais agilidade no fechamento do mês</li>
+      <li>Menos retrabalho para a sua equipe e para o contador</li>
+      <li>Formatos para Questor, Alterdata, Contabit e Domínio, além de planilha padrão</li>
+      <li>O sistema aponta o que falta preencher antes de gerar o arquivo</li>
+    </ul>
+  </div>
+  <figure class="tela"><img src="../telas/exportacao-pt.png" width="1920" height="1290" loading="lazy" alt="Tela de exportação contábil com os lançamentos prontos e as contas de débito e crédito"></figure>
 </div></section>
 
 <section class="faixa" id="unidades"><div class="dentro">
@@ -146,7 +164,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   <h2>Nada some sem deixar registro</h2>
   <div class="grade">
     <div><h3>Histórico de alterações</h3><p>O sistema guarda quem incluiu, alterou ou excluiu, quando foi e quais eram os valores.</p></div>
-    <div><h3>Exclusão sem perda</h3><p>O lançamento excluído sai das telas, mas continua guardado no banco de dados.</p></div>
+    <div><h3>Exclusão sem perda</h3><p>O lançamento excluído sai das telas, mas continua protegido nos nossos backups.</p></div>
     <div><h3>Cópia de segurança diária</h3><p>Dados e anexos são copiados todos os dias em arquivo criptografado.</p></div>
   </div>
 </div></section>
@@ -160,7 +178,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
       <li>Várias empresas na mesma conta, com troca no alto da tela</li>
       <li>Menu que abre em um clique, com até cinco links preferidos no alto da tela</li>
       <li>Telas em português, francês e inglês</li>
-      <li>Real, dólar ou euro, à escolha de cada empresa</li>
+      <li>Apresentação personalizada em Real, dólar ou euro, à escolha de cada empresa <small>(sem conversão direta entre moedas)</small></li>
       <li>Recuperação de senha por e-mail</li>
     </ul>
   </div>
@@ -181,7 +199,9 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
       <li>Histórico das conversas sempre à mão</li>
     </ul>
   </div>
-  <figure class="tela"><img src="../telas/chamado-pt.png" width="1920" height="1290" loading="lazy" alt="Conversa entre a usuária e o suporte dentro do NoteFlux"></figure>
+  <figure class="tela aponta"><img src="../telas/chamado-pt.png" width="1920" height="1290" loading="lazy" alt="Conversa entre a usuária e o suporte dentro do NoteFlux">
+    <svg viewBox="0 0 1920 1290" aria-hidden="true"><rect x="1716" y="8" width="184" height="76" rx="26"/><path d="M1640 330C1690 270 1770 220 1802 112M1802 112l-46 40M1802 112l24 56"/></svg>
+    <img class="lupa" src="../telas/ajuda-pt.png" loading="lazy" alt="Ampliação do botão Ajuda, que fica no alto da tela, à direita"></figure>
 </div></section>
 
 <section class="faixa clara" id="proximas"><div class="dentro">
@@ -190,7 +210,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   <div class="grade">
     <div><h3>Conciliação com extratos bancários</h3><p>Comparar os lançamentos com o que entrou e saiu da conta.</p></div>
     <div><h3>Demonstrativos de resultados</h3><p>Receitas, despesas e resultado organizados por período.</p></div>
-    <div><h3>Projeções financeiras</h3><p>Uma visão dos próximos meses a partir do que já está previsto.</p></div>
+    <div><h3>Projeções financeiras</h3><p>Uma visão dos próximos meses olhando o passado com o planejamento da empresa.</p></div>
   </div>
   <p style="margin-top:32px"><strong>E outras novidades a caminho.</strong></p>
 </div></section>
