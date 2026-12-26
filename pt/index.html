@@ -67,11 +67,22 @@ a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
 .fone{max-width:330px;margin:0 auto;border:10px solid #111827;border-radius:38px;overflow:hidden;box-shadow:0 24px 50px rgba(11,31,92,.25)}
 .fim{background:var(--azul);color:#dfe7fb}
 .fim h2{color:#fff}
-.fim .dentro{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
-.fim p{margin-top:12px}
+.fim .dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,5vw,72px);align-items:center}
+.fim p{margin-top:16px}
+.fim p a{color:#fff;overflow-wrap:anywhere}
+.contato{padding:clamp(20px,3vw,32px);border-radius:14px;background:#fff;color:var(--tinta)}
+.contato label{display:block;margin-bottom:6px;color:var(--azul);font-weight:600}
+.contato input,.contato textarea{display:block;width:100%;min-height:48px;margin-bottom:16px;padding:10px 14px;border:1px solid #7c8a99;border-radius:10px;background:#fff;color:inherit;font:inherit}
+.contato textarea{resize:vertical}
+.contato input:focus-visible,.contato textarea:focus-visible,.contato button:focus-visible{outline:3px solid var(--turquesa);outline-offset:2px}
+.contato button{justify-content:center;width:100%;border:0;font:inherit;font-weight:700;cursor:pointer}
+.contato button:disabled{opacity:.6;cursor:wait}
+.contato [data-aviso]{padding:12px 14px;border-radius:10px;background:#fdecec;color:#8f1d1d}
+.contato [data-aviso=ok]{background:#e3f5f0;color:#0b4f3a}
+.oculto{position:absolute;left:-9999px}
 footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14px}
 @media(max-width:1120px){.topo nav{display:none}}
-@media(max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.par,.par.vira,.celular .par,.abre .texto{grid-template-columns:minmax(0,1fr)}.par.vira>div{order:0}}
+@media(max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.par,.par.vira,.celular .par,.abre .texto,.fim .dentro{grid-template-columns:minmax(0,1fr)}.par.vira>div{order:0}}
 @media(max-width:600px){body{font-size:16px}.grade{grid-template-columns:minmax(0,1fr);gap:26px}.abre .janela{margin-right:calc(-1*max(5vw,16px));border-radius:14px 0 0 0}.abre .janela img{width:190%;max-width:none}.papeis,.papeis tbody,.papeis tr,.papeis th,.papeis td{display:block;width:auto}.papeis thead{display:none}.papeis tbody th{border:0;padding-bottom:0}.papeis td{padding-top:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .idiomas{position:relative}
@@ -218,12 +229,49 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   <p style="margin-top:32px"><strong>E outras novidades a caminho.</strong></p>
 </div></section>
 
-<section class="faixa fim"><div class="dentro">
-  <div><h2>Quer conhecer o NoteFlux?</h2><p>Fale com o desenvolvedor pelo WhatsApp <a href="https://wa.me/5555981570014" style="color:#fff;white-space:nowrap">+55 55 98157-0014</a> ou pelo e-mail <a href="mailto:perito@rogeriodossantosferreira.com.br" style="color:#fff;overflow-wrap:anywhere">perito@rogeriodossantosferreira.com.br</a></p></div>
-  <a class="botao" href="https://wa.me/5555981570014">Chamar no WhatsApp</a>
+<section class="faixa fim" id="contato"><div class="dentro">
+  <div><h2>Quer conhecer o NoteFlux?</h2>
+    <p>Toda boa parceria começa com uma conversa. Conte um pouco sobre a sua empresa e o que você gostaria de simplificar no dia a dia do financeiro.</p>
+    <p>Deixe seu nome, seu WhatsApp e uma mensagem. Quem lê é o próprio desenvolvedor do sistema, e a resposta vai direto para o seu celular.</p>
+    <p>Prefere escrever um e-mail? <a href="mailto:noteflux.fr@noteflux.fr">noteflux.fr@noteflux.fr</a></p></div>
+  <form class="contato" action="https://systeme.noteflux.fr/contato" method="post">
+    <label for="c-nome">Nome completo</label>
+    <input id="c-nome" name="nome" autocomplete="name" required minlength="3" maxlength="120">
+    <label for="c-celular">WhatsApp / celular</label>
+    <input id="c-celular" name="celular" type="tel" autocomplete="tel" placeholder="+55 55 99999-9999" required maxlength="40">
+    <label for="c-mensagem">Sua mensagem</label>
+    <textarea id="c-mensagem" name="mensagem" rows="5" required maxlength="3000"></textarea>
+    <div class="oculto" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
+    <button class="botao">Enviar mensagem</button>
+    <div role="status">
+      <p data-aviso="ok" hidden>Mensagem enviada. Obrigado pelo contato! A resposta chega pelo seu celular.</p>
+      <p data-aviso="celular" hidden>Confira o número: informe o DDD e, se for de fora do Brasil, o código do país.</p>
+      <p data-aviso="ponto" hidden>Não use ponto e vírgula. Troque por vírgula e envie novamente.</p>
+      <p data-aviso="campos" hidden>Confira os campos: todos precisam ser preenchidos.</p>
+      <p data-aviso="limite" hidden>Recebemos muitas mensagens agora há pouco. Tente mais tarde ou escreva para o nosso e-mail.</p>
+      <p data-aviso="envio" hidden>Não foi possível enviar agora. Seu texto continua aqui: tente de novo ou escreva para o nosso e-mail.</p>
+    </div>
+  </form>
 </div></section>
 </main>
 <footer><div class="dentro">NoteFlux. As telas desta página usam nomes e valores fictícios.</div></footer>
 <script>document.addEventListener("click",function(e){var d=document.querySelector(".idiomas");if(!d.contains(e.target))d.open=false})</script>
+<script>
+(function(){
+  var f=document.querySelector(".contato"),b=f.querySelector("button");
+  function avisa(qual){f.querySelectorAll("[data-aviso]").forEach(function(p){p.hidden=p.dataset.aviso!==qual})}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=new URLSearchParams(new FormData(f)),n=f.celular.value.replace(/\D/g,"").length;
+    if((f.nome.value+f.celular.value+f.mensagem.value).indexOf(";")>=0)return avisa("ponto");
+    if(n<8||n>15){avisa("celular");return f.celular.focus()}
+    d.set("idioma",document.documentElement.lang);
+    avisa("");b.disabled=true;
+    fetch(f.action,{method:"POST",body:d}).then(function(r){
+      if(r.ok){f.reset();avisa("ok")}else avisa(r.status===422?"campos":r.status===429?"limite":"envio");
+    }).catch(function(){avisa("envio")}).then(function(){b.disabled=false});
+  });
+})();
+</script>
 </body>
 </html>
