@@ -268,7 +268,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   </form>
 </div></section>
 </main>
-<footer><div class="dentro">NoteFlux. The screens on this page use fictional names and amounts.</div></footer>
+<footer><div class="dentro">NoteFlux. The screens on this page use fictional names and amounts.<span id="versao" hidden> System version: <b></b></span></div></footer>
 <script>document.addEventListener("click",function(e){var d=document.querySelector(".idiomas");if(!d.contains(e.target))d.open=false})</script>
 <script>
 (function(){
@@ -285,6 +285,10 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
       if(r.ok){f.reset();avisa("ok")}else avisa(r.status===422?"campos":r.status===429?"limite":"envio");
     }).catch(function(){avisa("envio")}).then(function(){b.disabled=false});
   });
+  // Rodapé: pede ao sistema o número em uso. Sem resposta, fica oculto.
+  fetch("https://systeme.noteflux.fr/versao").then(function(r){return r.json()}).then(function(d){
+    var v=document.getElementById("versao");v.querySelector("b").textContent="v."+d.versao;v.hidden=false;
+  }).catch(function(){});
 })();
 </script>
 </body>
