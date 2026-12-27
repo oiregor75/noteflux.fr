@@ -121,6 +121,8 @@ TEXTOS = [  # português, francês, inglês
     ("Unidades liberadas para ele", "Les unités qui lui sont autorisées", "The units allowed to them"),
     ("<th>Leitura</th>", "<th>Lecture seule</th>", "<th>Read only</th>"),
     ("Consulta, baixa anexos e exporta", "Consulte, télécharge les pièces jointes et exporte", "Views, downloads attachments and exports"),
+    ("Também para as contas de casa", "Aussi pour les comptes de la maison", "For your household accounts too"),
+    ("No uso pessoal, o NoteFlux fala a língua do dia a dia: grupos como casa, família e carro, quem recebe e quem paga. Já começa com tipos como mercado, moradia, saúde e lazer, e sem os campos da contabilidade.", "En usage personnel, NoteFlux parle le langage du quotidien : des groupes comme maison, famille et voiture, des bénéficiaires et des payeurs. Il commence avec des types comme courses, logement, santé et loisirs, sans les champs de comptabilité.", "For personal use, NoteFlux speaks everyday language: groups such as home, family and car, payees and payers. It starts with types such as groceries, housing, health and leisure, without the bookkeeping fields."),
     ("Nada some sem deixar registro", "Rien ne disparaît sans laisser de trace", "Nothing disappears without a record"),
     ("Histórico de alterações", "Historique des modifications", "Change history"),
     ("O sistema guarda quem incluiu, alterou ou excluiu, quando foi e quais eram os valores.", "Le système conserve qui a ajouté, modifié ou supprimé, quand, et quelles étaient les valeurs.", "The system keeps who added, changed or deleted something, when, and what the values were."),
