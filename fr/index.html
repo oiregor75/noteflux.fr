@@ -49,7 +49,6 @@ a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
 .par li{padding:11px 0;border-bottom:1px solid rgba(11,31,92,.18)}
 .tela{margin:0}
 .tela img{width:100%;border-radius:12px;border:1px solid var(--linha);box-shadow:0 18px 44px rgba(11,31,92,.16)}
-.outro{margin-top:clamp(48px,7vw,96px)}
 .par li small{font-size:13px;color:var(--suave)}
 .aponta{position:relative}
 .aponta svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#dc2626;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
@@ -63,6 +62,19 @@ a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
 .papeis th,.papeis td{padding:14px 16px 14px 0;border-bottom:1px solid var(--linha);vertical-align:top}
 .papeis thead th{color:var(--azul);border-bottom:2px solid var(--azul)}
 .papeis tbody th{width:22%;color:var(--azul)}
+.mais{margin-top:clamp(28px,4vw,48px);border-radius:14px;background:#f3faf8;border:1px solid var(--linha)}
+.mais summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px clamp(16px,2.5vw,28px);border-radius:14px;color:var(--azul);font-size:20px;font-weight:700;cursor:pointer;list-style:none}
+.mais summary::-webkit-details-marker{display:none}
+.mais summary::after{content:"";flex:none;width:11px;height:11px;margin:-6px 4px 0 0;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.mais[open] summary::after{margin-top:6px;transform:rotate(225deg)}
+.mais summary:hover{background:#e3f5f0}
+.mais summary:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
+.mais-dentro{padding:8px clamp(16px,2.5vw,28px) clamp(20px,3vw,32px)}
+.mais-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,4vw,56px);margin-bottom:36px}
+.mais ol,.mais ul{margin:12px 0 0;padding-left:22px}
+.mais li{margin:8px 0}
+.mais .papeis{margin:12px 0 36px;font-size:16px}
+.mais .papeis tbody th{width:32%}
 .celular .par{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
 .fone{max-width:330px;margin:0 auto;border:10px solid #111827;border-radius:38px;overflow:hidden;box-shadow:0 24px 50px rgba(11,31,92,.25)}
 .fim{background:var(--azul);color:#dfe7fb}
@@ -82,8 +94,8 @@ a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
 .oculto{position:absolute;left:-9999px}
 footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14px}
 @media(max-width:1120px){.topo nav{display:none}}
-@media(max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.par,.par.vira,.celular .par,.abre .texto,.fim .dentro{grid-template-columns:minmax(0,1fr)}.par.vira>div{order:0}}
-@media(max-width:600px){body{font-size:16px}.grade{grid-template-columns:minmax(0,1fr);gap:26px}.abre .janela{margin-right:calc(-1*max(5vw,16px));border-radius:14px 0 0 0}.abre .janela img{width:190%;max-width:none}.papeis,.papeis tbody,.papeis tr,.papeis th,.papeis td{display:block;width:auto}.papeis thead{display:none}.papeis tbody th{border:0;padding-bottom:0}.papeis td{padding-top:4px}}
+@media(max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.par,.par.vira,.celular .par,.abre .texto,.fim .dentro,.mais-par{grid-template-columns:minmax(0,1fr)}.par.vira>div{order:0}}
+@media(max-width:600px){body{font-size:16px}.grade{grid-template-columns:minmax(0,1fr);gap:26px}.abre .janela{margin-right:calc(-1*max(5vw,16px));border-radius:14px 0 0 0}.abre .janela img{width:190%;max-width:none}.papeis,.papeis tbody,.papeis tr,.papeis th,.papeis td{display:block;width:auto}.papeis thead{display:none}.papeis tbody th{border:0;padding-bottom:0}.papeis td{padding-top:4px}.mais .papeis tbody th{width:auto}.mais .papeis td:nth-child(2){border:0;padding:2px 0 0;font-size:14px;color:var(--suave)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .idiomas{position:relative}
 .idiomas img{width:24px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(31,41,55,.25)}
@@ -138,7 +150,9 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   </div>
   <figure class="tela"><img src="../telas/despesas-fr.png" width="1920" height="1290" loading="lazy" alt="Liste des dépenses avec filtres et lignes alternées en rose clair"></figure>
 </div>
-<div class="dentro par vira outro" id="conciliacao">
+</section>
+
+<section class="faixa clara" id="conciliacao"><div class="dentro par vira">
   <div>
     <h2>Le relevé bancaire vérifié en quelques clics</h2>
     <p>Envoyez le relevé en OFX ou PDF, tel que la banque le fournit. NoteFlux trouve la dépense ou la recette de chaque mouvement et attend votre confirmation.</p>
@@ -154,7 +168,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   <figure class="tela"><img src="../telas/conciliacao-fr.png" width="1920" height="1725" loading="lazy" alt="Écran de rapprochement avec les mouvements du relevé et les écritures suggérées"></figure>
 </div></section>
 
-<section class="faixa clara" id="duplicidades"><div class="dentro par vira">
+<section class="faixa" id="duplicidades"><div class="dentro par vira">
   <div>
     <h2>Migrez vos données et repérez les doublons</h2>
     <p>Après l’importation des données, un outil dédié vous aide à identifier et à corriger les doublons. Il affiche ensemble les écritures du même fournisseur et du même montant, quand les documents ou les dates coïncident aussi.</p>
@@ -162,7 +176,55 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   </div>
   <figure class="tela"><img src="../telas/duplicidades-fr.png" width="1920" height="1140" loading="lazy" alt="Écran avec deux écritures similaires de la même papeterie, à classer par l’utilisateur"></figure>
 </div>
-<div class="dentro par outro">
+<div class="dentro"><details class="mais" id="importacao">
+  <summary>Comment fonctionne l’importation</summary>
+  <div class="mais-dentro">
+    <div class="mais-par">
+      <div><h3>Quatre étapes, et rien n’est enregistré sans votre confirmation</h3><ol>
+        <li>Téléchargez le modèle. Il contient déjà les bons titres et les listes d’unités, de types et de banques de votre entreprise.</li>
+        <li>Collez vos données, une écriture par ligne. Dépenses et recettes ont des fichiers séparés.</li>
+        <li>Envoyez le fichier. Le système vérifie toutes les lignes et indique la ligne, la colonne et la correction à faire.</li>
+        <li>Si tout est correct, vérifiez le total et confirmez avec votre mot de passe et un code reçu par e-mail.</li>
+      </ol></div>
+      <div><h3>Ce que le fichier doit respecter</h3><ul>
+        <li>Format Excel (.xlsx) ou CSV, sans mot de passe ni macros</li>
+        <li>Données dans la première feuille, avec les titres du modèle sur la première ligne</li>
+        <li>Aucune ligne de total ou de sous-total</li>
+        <li>Aucun point-virgule dans les champs</li>
+        <li>Unités, types et banques déjà enregistrés dans NoteFlux</li>
+        <li>Montants dans la devise de l’entreprise, car le système ne convertit pas</li>
+      </ul></div>
+    </div>
+    <h3>Comment remplir chaque colonne</h3>
+    <table class="papeis">
+      <thead><tr><th>Colonne</th><th>Saisie</th><th>Règle</th></tr></thead>
+      <tbody>
+        <tr><th>Unité et type</th><td>Obligatoire</td><td>Noms identiques à ceux enregistrés</td></tr>
+        <tr><th>Échéance</th><td>Obligatoire</td><td>Jour/mois/année, comme 31/12/2026</td></tr>
+        <tr><th>Montant</th><td>Obligatoire</td><td>Supérieur à zéro, comme 1.234,56, sans le symbole de la monnaie</td></tr>
+        <tr><th>Fournisseur ou client</th><td>Facultatif</td><td>S’il n’existe pas, il est ajouté en même temps</td></tr>
+        <tr><th>CNPJ ou CPF</th><td>Facultatif</td><td>Doit être valide. Évite les fiches en double</td></tr>
+        <tr><th>Banque et mode de paiement</th><td>Facultatif</td><td>Noms des listes du modèle</td></tr>
+        <tr><th>Date de paiement ou de réception</th><td>Facultatif</td><td>Ne peut pas être future</td></tr>
+        <tr><th>Statut</th><td>Facultatif</td><td>S’il est vide, la date décide : avec date, réglé, sans date, ouvert</td></tr>
+        <tr><th>Émission</th><td>Facultatif</td><td>Pas après l’échéance</td></tr>
+        <tr><th>Échéance n° et nombre total</th><td>Facultatif</td><td>Les deux ensemble, comme 3 et 12</td></tr>
+        <tr><th>Situation</th><td>Facultatif</td><td>Réalisé ou projection. Si elle est vide, réalisé</td></tr>
+        <tr><th>N° de document, classification, description et remarque</th><td>Facultatif</td><td>Texte libre, 500 caractères maximum</td></tr>
+      </tbody>
+    </table>
+    <h3>Vos protections</h3><ul>
+        <li>Tout ou rien : à la moindre erreur, aucune ligne n’est ajoutée et rien ne reste à moitié fait</li>
+        <li>Les écritures similaires sont signalées avant l’enregistrement</li>
+        <li>Un fichier déjà importé n’est pas accepté deux fois</li>
+        <li>L’importation entière peut être annulée dans les 7 jours</li>
+        <li>Seul l’administrateur de l’entreprise importe, et l’historique conserve qui l’a fait et quand</li>
+    </ul>
+  </div>
+</details></div>
+</section>
+
+<section class="faixa clara" id="contabilidade"><div class="dentro par">
   <div>
     <h2>Votre entreprise en phase avec le cabinet comptable</h2>
     <p>NoteFlux exporte les dépenses payées et les recettes encaissées dans un fichier adapté au logiciel comptable. Le cabinet importe le fichier, et personne n’a besoin de tout ressaisir.</p>
@@ -198,7 +260,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   </div>
 </div></section>
 
-<section class="faixa celular" id="celular"><div class="dentro par">
+<section class="faixa clara celular" id="celular"><div class="dentro par">
   <div>
     <h2>Sur ordinateur ou sur mobile, sans rien installer</h2>
     <p>NoteFlux s’ouvre dans le navigateur. Sur mobile, les blocs se réorganisent en colonne et les boutons s’adaptent au doigt. Le menu s’ouvre d’une seule touche.</p>
