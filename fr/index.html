@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NoteFlux : recettes et dépenses de toutes les unités</title>
-<meta name="description" content="Recettes, dépenses et échéances de toutes les unités de l’entreprise au même endroit.">
+<title>NoteFlux : gestion financière professionnelle et personnelle</title>
+<meta name="description" content="Recettes, dépenses et échéances de l’entreprise ou de la vie personnelle au même endroit.">
 <link rel="alternate" hreflang="pt" href="https://www.noteflux.fr/pt/">
 <link rel="alternate" hreflang="fr" href="https://www.noteflux.fr/fr/">
 <link rel="alternate" hreflang="en" href="https://www.noteflux.fr/en/">
@@ -75,6 +75,13 @@ a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
 .mais li{margin:8px 0}
 .mais .papeis{margin:12px 0 36px;font-size:16px}
 .mais .papeis tbody th{width:32%}
+.abre .slogan{margin:18px 0 0;color:#7fe0c0;font-size:clamp(21px,2.2vw,27px);font-weight:600}
+.passos{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(32px,4vw,56px)}
+.passos ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 32px;padding:0;list-style:none}
+.passos li{border-top:3px solid var(--turquesa);padding-top:14px}
+.passos h3{font-size:22px}
+.passos small{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--azul);color:#fff;font-size:12px;font-weight:600;vertical-align:middle}
+.passos p{margin-top:8px;font-size:16px}
 .celular .par{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
 .fone{max-width:330px;margin:0 auto;border:10px solid #111827;border-radius:38px;overflow:hidden;box-shadow:0 24px 50px rgba(11,31,92,.25)}
 .fim{background:var(--azul);color:#dfe7fb}
@@ -94,7 +101,7 @@ a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
 .oculto{position:absolute;left:-9999px}
 footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14px}
 @media(max-width:1120px){.topo nav{display:none}}
-@media(max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.par,.par.vira,.celular .par,.abre .texto,.fim .dentro,.mais-par{grid-template-columns:minmax(0,1fr)}.par.vira>div{order:0}}
+@media(max-width:900px){.passos ol{grid-template-columns:minmax(0,1fr)}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.par,.par.vira,.celular .par,.abre .texto,.fim .dentro,.mais-par{grid-template-columns:minmax(0,1fr)}.par.vira>div{order:0}}
 @media(max-width:600px){body{font-size:16px}.grade{grid-template-columns:minmax(0,1fr);gap:26px}.abre .janela{margin-right:calc(-1*max(5vw,16px));border-radius:14px 0 0 0}.abre .janela img{width:190%;max-width:none}.papeis,.papeis tbody,.papeis tr,.papeis th,.papeis td{display:block;width:auto}.papeis thead{display:none}.papeis tbody th{border:0;padding-bottom:0}.papeis td{padding-top:4px}.mais .papeis tbody th{width:auto}.mais .papeis td:nth-child(2){border:0;padding:2px 0 0;font-size:14px;color:var(--suave)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .idiomas{position:relative}
@@ -124,12 +131,21 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 <main>
 <section class="faixa abre" id="inicio"><div class="dentro">
   <div class="texto">
-    <h1>Les finances de toutes vos unités sur un seul écran</h1>
-    <div><p>NoteFlux réunit les recettes, les dépenses et les échéances de l’entreprise. Dès la connexion, vous voyez ce qui est en retard et ce qui arrive à échéance dans les 15 jours.</p>
+    <div><h1>Des finances claires et à jour</h1>
+    <p class="slogan">Chaque note dans son flux.</p></div>
+    <div><p>NoteFlux réunit les recettes, les dépenses et les échéances, de l’entreprise ou de la vie personnelle. Dès la connexion, vous voyez ce qui est en retard et ce qui arrive à échéance dans les 15 jours.</p>
     <a class="botao" href="#listas">Découvrir le système</a></div>
   </div>
   <div class="janela"><img src="../telas/painel-fr.png" width="1920" height="1350" alt="Tableau de bord NoteFlux avec recettes, dépenses, résultat du mois, montants en retard et graphiques des six derniers mois"></div>
 </div></section>
+
+<section class="faixa clara passos" id="passos" aria-label="Comment fonctionne NoteFlux"><ol class="dentro">
+  <li><h3>Importez</h3><p>Vos anciennes données arrivent par tableur, vérifiées avant l’enregistrement.</p></li>
+  <li><h3>Saisissez</h3><p>Chaque facture et chaque reçu à sa place, avec la pièce jointe.</p></li>
+  <li><h3>Vérifiez</h3><p>Ce qui a été saisi est comparé au relevé bancaire.</p></li>
+  <li><h3>Transmettez</h3><p>Le fichier pour le comptable est prêt à importer.</p></li>
+  <li><h3>Planifiez <small>bientôt</small></h3><p>Prévisions de budget et de bénéfice pour ajuster la gestion à temps.</p></li>
+</ol></section>
 
 <section class="faixa" id="listas"><div class="dentro par">
   <div>
