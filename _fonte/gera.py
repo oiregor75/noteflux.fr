@@ -33,7 +33,7 @@ TEXTOS = [  # português, francês, inglês
     (">Envie<", ">Transmettez<", ">Send<"),
     ("O arquivo para o contador sai pronto para importar.", "Le fichier pour le comptable est prêt à importer.", "The file for your accountant is ready to import."),
     (">Planeje <", ">Planifiez <", ">Plan <"),
-    ("Previsão de orçamento e de lucro para ajustar a gestão a tempo.", "Prévisions de budget et de bénéfice pour ajuster la gestion à temps.", "Budget and profit forecasts so you can adjust in time."),
+    ("Previsão orçamentária para decidir a hora de investir e a de cortar custos.", "Des prévisions budgétaires pour décider quand investir et quand réduire les coûts.", "Budget forecasts to help you decide when to invest and when to cut costs."),
     (">em breve<", ">bientôt<", ">coming soon<"),
     ("O NoteFlux reúne receitas, despesas e vencimentos, da empresa ou da vida pessoal. Ao entrar, você já vê o que está em atraso e o que vence nos próximos 15 dias.", "NoteFlux réunit les recettes, les dépenses et les échéances, de l'entreprise ou de la vie personnelle. Dès la connexion, vous voyez ce qui est en retard et ce qui arrive à échéance dans les 15 jours.", "NoteFlux brings together your income, expenses and due dates, for business or personal life. As soon as you sign in, you see what is overdue and what is due in the next 15 days."),
     ("Conhecer o sistema", "Découvrir le système", "Explore the system"),
