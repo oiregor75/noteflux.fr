@@ -171,7 +171,7 @@ TEXTOS = [  # português, francês, inglês
     (">Conversar comigo no WhatsApp<", ">Discuter avec moi sur WhatsApp<", ">Chat with me on WhatsApp<"),
     (">A partir de<", ">À partir de<", ">From<"),
     ("R$ 120 <small>por mês</small>", "20 € <small>par mois</small>", "US$25 <small>or £17 a month</small>"),
-    ("O valor muda a partir do terceiro usuário por unidade.", "Le montant change à partir du troisième utilisateur par unité.", "The price changes from the third user per unit."),
+    ("A partir do terceiro usuário por unidade, o valor é combinado conforme o seu caso.", "À partir du troisième utilisateur par unité, le tarif est convenu selon votre situation.", "From the third user per unit, the price is agreed case by case."),
     ("Em caso de saída antes do prazo, há multa de 50% das mensalidades que faltam para completar os 12 meses.", "En cas de départ anticipé, une pénalité de 50 % des mensualités restantes jusqu'au terme des 12 mois s'applique.", "If you leave early, a fee of 50% of the monthly payments remaining in the 12 months applies."),
     ("Sem taxa de implantação", "Sans frais de mise en place", "No set-up fee"),
     ("Migração e treinamento com suporte online, sem custo", "Migration et formation avec assistance en ligne, sans frais", "Migration and training with online support, at no cost"),
