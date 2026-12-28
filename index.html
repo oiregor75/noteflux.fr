@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NoteFlux : gestion financière professionnelle et personnelle</title>
-<meta name="description" content="Recettes, dépenses et échéances de l’entreprise ou de la vie personnelle au même endroit.">
+<title>NoteFlux : gestion financière pour petites entreprises</title>
+<meta name="description" content="Changez de logiciel sans tout ressaisir. Dépenses, recettes, rapprochement bancaire et fichier pour le comptable.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NoteFlux : gestion financière pour petites entreprises">
+<meta property="og:description" content="Changez de logiciel sans tout ressaisir. Dépenses, recettes, rapprochement bancaire et fichier pour le comptable.">
+<meta property="og:url" content="https://www.noteflux.fr/fr/">
+<meta property="og:image" content="https://www.noteflux.fr/telas/painel-fr.png">
 <link rel="alternate" hreflang="pt" href="https://www.noteflux.fr/br/">
 <link rel="alternate" hreflang="fr" href="https://www.noteflux.fr/fr/">
 <link rel="alternate" hreflang="en" href="https://www.noteflux.fr/en/">
@@ -119,99 +124,100 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 .idiomas a:hover{background:#e3f5f0}
 .idiomas a[aria-current]{background:var(--azul);color:#fff}
 @media(max-width:480px){.topo .dentro{gap:8px 10px}.topo .marca span{display:none}.topo .botao{padding:10px 14px}}
+.botao{gap:9px}.botao svg{flex:none}
+.entrar{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;white-space:nowrap}.entrar:hover{text-decoration:underline}
+.vazado{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #7fe0c0}.vazado:hover{background:rgba(127,224,192,.16)}
+.gira{display:grid;margin-bottom:22px}
+.cena{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;align-items:start;visibility:hidden;opacity:0;transition:opacity .5s,visibility .5s}
+.cena.ativa{visibility:visible;opacity:1}
+.cena .titulo{margin:0;max-width:20ch;color:#fff;font-size:clamp(34px,4.6vw,52px);font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.abre .cena p{margin-bottom:20px}.abre .cena .titulo{margin:0;font-size:clamp(34px,4.6vw,52px)}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+.abre .cena .nota{margin:12px 0 0;font-size:15px;color:#b9c8f2}
+.troca{display:flex;align-items:center;gap:4px;margin-bottom:clamp(24px,3vw,40px)}
+.troca button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+.troca button i{width:12px;height:12px;border-radius:50%;border:2px solid #7fe0c0}.troca button[aria-current=true] i{background:#7fe0c0}
+.troca button:focus-visible{outline:3px solid #7fe0c0;border-radius:10px}
+.troca .pausa::before{content:"";width:12px;height:14px;border:solid #fff;border-width:0 4px}.troca .pausa.parada::before{width:0;height:0;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
+.subtitulo{margin-top:16px}
+.dores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin:28px 0;padding:0;list-style:none}.dores li{padding:14px 0;border-bottom:1px solid var(--linha);font-size:18px}
+.forte{font-size:20px;font-weight:700;color:var(--azul)}
+.tres{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.acao{margin-top:32px}
+.recurso{margin-top:clamp(48px,6vw,88px)}.recurso h3{font-size:clamp(24px,2.600vw,31px);line-height:1.15}
+.preco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px clamp(32px,5vw,72px);align-items:center;margin-top:36px;padding:clamp(24px,4vw,48px);border-radius:18px;background:var(--azul);color:#dfe7fb}
+.preco .valor{margin:4px 0 14px;color:#fff;font-size:clamp(48px,7vw,80px);font-weight:800;line-height:1;letter-spacing:-.03em}.preco .valor small{font-size:20px;font-weight:600;letter-spacing:0;white-space:nowrap}
+.preco ul{margin:0;padding:0;list-style:none}.preco li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.promo{display:inline-block;margin-bottom:20px;padding:9px 14px;border-radius:10px;background:#7fe0c0;color:#06251a;font-weight:700}
+.quem{max-width:820px}.quem blockquote{margin:24px 0;font-size:clamp(19px,2vw,23px);line-height:1.5}.quem blockquote p+p{margin-top:16px}
+.duvidas .mais{margin-top:12px}.duvidas .mais summary{font-size:18px}.duvidas .mais p{padding:0 clamp(16px,2.5vw,28px) 20px}
+.contato label small{font-weight:400;color:var(--suave)}.contato .botao{white-space:normal}
+.flutua{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:none;min-height:56px;border-radius:28px;box-shadow:0 8px 24px rgba(11,31,92,.35)}
+@media(max-width:900px){.flutua.visivel{display:inline-flex}.cena,.preco,.dores,.tres,.duas{grid-template-columns:minmax(0,1fr)!important}.cena{align-items:start;align-content:start}}
+@media(max-width:760px){.topo .botao{display:none}}
+@media(prefers-reduced-motion:reduce){.cena{transition:none}}
 </style>
 </head>
 <body>
 <header class="topo"><div class="dentro">
   <a class="marca" href="#inicio"><i aria-hidden="true">NF</i><span>Note<b>Flux</b></span></a>
-  <nav aria-label="Sections"><a href="#listas">Écritures</a><a href="#duplicidades">Migrer / Exporter</a><a href="#unidades">Unités et accès</a><a href="#celular">Mobile</a><a href="#ajuda">Aide</a><a href="#proximas">Prochaines versions</a></nav>
+  <nav aria-label="Sections"><a href="#migracao">Migration</a><a href="#recursos">Fonctions</a><a href="#preco">Tarif</a><a href="#duvidas">Questions</a></nav>
   <details class="idiomas"><summary aria-label="Langue : Français"><img src="bandeiras/fr.svg" alt="" width="24" height="18"></summary><div><a href="br/" lang="pt" hreflang="pt"><span><img src="bandeiras/br.svg" alt="" width="24" height="18"><img src="bandeiras/pt.svg" alt="" width="24" height="18"></span>Português</a><a href="fr/" aria-current="true" lang="fr" hreflang="fr"><span><img src="bandeiras/fr.svg" alt="" width="24" height="18"></span>Français</a><a href="en/" lang="en" hreflang="en"><span><img src="bandeiras/gb.svg" alt="" width="24" height="18"><img src="bandeiras/us.svg" alt="" width="24" height="18"></span>English</a></div></details>
-  <a class="botao" href="https://systeme.noteflux.fr/idioma/fr">Se connecter</a>
+  <a class="entrar" href="https://systeme.noteflux.fr/idioma/fr">Se connecter</a>
+  <a class="botao" href="https://wa.me/5555981570014?text=Bonjour%20%21%20J%27ai%20vu%20NoteFlux%20et%20je%20souhaite%20parler%20des%20finances%20de%20mon%20entreprise.%20Aujourd%27hui%2C%20j%27utilise%20%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Écrire sur WhatsApp</span></a>
 </div></header>
 
 <main>
 <section class="faixa abre" id="inicio"><div class="dentro">
-  <div class="texto">
-    <div><h1>Des finances claires et à jour</h1>
-    <p class="slogan">Chaque note dans son flux.</p></div>
-    <div><p>NoteFlux réunit les recettes, les dépenses et les échéances, de l’entreprise ou de la vie personnelle. Dès la connexion, vous voyez ce qui est en retard et ce qui arrive à échéance dans les 15 jours.</p>
-    <a class="botao" href="#listas">Découvrir le système</a></div>
+  <div class="gira">
+    <div class="cena ativa">
+      <h1 class="titulo">Changez de logiciel financier sans tout ressaisir</h1>
+      <div><p>Importez vos dépenses et vos recettes par tableur. NoteFlux vérifie chaque ligne avant l’enregistrement et signale ce qui semble en double.</p>
+        <div class="botoes"><a class="botao" href="https://wa.me/5555981570014?text=Bonjour%20%21%20J%27ai%20vu%20NoteFlux%20et%20je%20souhaite%20parler%20des%20finances%20de%20mon%20entreprise.%20Aujourd%27hui%2C%20j%27utilise%20%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Parler de ma migration</span></a><a class="botao vazado" href="#migracao">Voir comment ça marche</a></div>
+        <p class="nota">Vous échangez directement avec le développeur. Réponse sous 24 heures, du lundi au vendredi.</p></div>
+    </div>
+    <div class="cena">
+      <p class="titulo">Sachez ce que votre entreprise doit payer et recevoir</p>
+      <div><p>Dès la connexion, vous voyez les retards et les échéances des 15 prochains jours, sans préparer de tableau.</p>
+        <div class="botoes"><a class="botao" href="https://wa.me/5555981570014?text=Bonjour%20%21%20J%27ai%20vu%20NoteFlux%20et%20je%20souhaite%20parler%20des%20finances%20de%20mon%20entreprise.%20Aujourd%27hui%2C%20j%27utilise%20%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Organiser mes finances</span></a><a class="botao vazado" href="#beneficios">Voir ce qui change</a></div>
+        <p class="nota">Vous échangez directement avec le développeur. Réponse sous 24 heures, du lundi au vendredi.</p></div>
+    </div>
+    <div class="cena">
+      <p class="titulo">Les finances de votre entreprise, avec le créateur du logiciel à vos côtés</p>
+      <div><p>Saisissez, vérifiez avec la banque et transmettez au comptable. Un doute ? C’est le développeur lui-même qui répond sur WhatsApp.</p>
+        <div class="botoes"><a class="botao" href="https://wa.me/5555981570014?text=Bonjour%20%21%20J%27ai%20vu%20NoteFlux%20et%20je%20souhaite%20parler%20des%20finances%20de%20mon%20entreprise.%20Aujourd%27hui%2C%20j%27utilise%20%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Discuter sur WhatsApp</span></a><a class="botao vazado" href="#quem">Découvrir le créateur</a></div>
+        <p class="nota">Vous échangez directement avec le développeur. Réponse sous 24 heures, du lundi au vendredi.</p></div>
+    </div>
   </div>
+  <div class="troca"><button type="button" data-cena="0" aria-label="Voir le message 1"><i></i></button><button type="button" data-cena="1" aria-label="Voir le message 2"><i></i></button><button type="button" data-cena="2" aria-label="Voir le message 3"><i></i></button><button type="button" class="pausa" aria-label="Mettre en pause le défilement"></button></div>
   <div class="janela"><img src="telas/painel-fr.png" width="1920" height="1350" alt="Tableau de bord NoteFlux avec recettes, dépenses, résultat du mois, montants en retard et graphiques des six derniers mois"></div>
 </div></section>
 
-<section class="faixa clara passos" id="passos" aria-label="Comment fonctionne NoteFlux"><ol class="dentro">
-  <li><h3>Importez</h3><p>Vos anciennes données arrivent par tableur, vérifiées avant l’enregistrement.</p></li>
-  <li><h3>Saisissez</h3><p>Chaque facture et chaque reçu à sa place, avec la pièce jointe.</p></li>
-  <li><h3>Vérifiez</h3><p>Ce qui a été saisi est comparé au relevé bancaire.</p></li>
-  <li><h3>Transmettez</h3><p>Le fichier pour le comptable est prêt à importer.</p></li>
-  <li><h3>Planifiez <small>bientôt</small></h3><p>Des prévisions budgétaires pour décider quand investir et quand réduire les coûts.</p></li>
-</ol></section>
-
-<section class="faixa" id="listas"><div class="dentro par">
-  <div>
-    <h2>Retrouvez toute écriture grâce aux filtres</h2>
-    <p>Les listes sont compactes comme un tableur : rose pour les dépenses, bleu pour les recettes. Le total filtré s’affiche toujours en haut.</p>
-    <ul>
-      <li>Filtres par échéance, montant, unité, type, banque et paiement</li>
-      <li>Du graphique du tableau de bord directement à la liste filtrée</li>
-      <li>Cliquez sur le titre d’une colonne pour trier ; cliquez à nouveau pour inverser</li>
-      <li>Dépenses et recettes avec les mêmes détails : statut, émission, échelonnement et classification</li>
-      <li>Types de dépense et de recette définis par votre entreprise</li>
-      <li>Importation des dépenses et des recettes par tableur, vérifiée avant l’enregistrement</li>
-      <li>Banque de chaque écriture, avec agence et compte enregistrés par entreprise</li>
-      <li>Export pour la comptabilité, avec le compte comptable des fournisseurs, clients et banques</li>
-      <li>Listes en CSV, lisible dans Excel, et en PDF prêt à imprimer, au logo de votre entreprise</li>
-      <li>Jusqu’à 5 pièces jointes par écriture : facture, avis de paiement, justificatif</li>
-    </ul>
-  </div>
-  <figure class="tela"><img src="telas/despesas-fr.png" width="1920" height="1290" loading="lazy" alt="Liste des dépenses avec filtres et lignes alternées en rose clair"></figure>
-</div>
-</section>
-
-<section class="faixa clara" id="contratos"><div class="dentro par vira">
-  <div>
-    <h2>Des contrats qui créent leurs propres échéances</h2>
-    <p>Enregistrez le contrat une seule fois, à recevoir ou à payer. Une durée de 36 mois devient 36 écritures futures, chacune à sa date d’échéance.</p>
-    <ul>
-      <li>Services avec montant standard, plusieurs par contrat</li>
-      <li>Remise sur toutes les échéances ou sur une seule, avant de les créer</li>
-      <li>Révision en pourcentage des échéances ouvertes, avec historique</li>
-      <li>Durée indéterminée : l’échéance suivante se crée toute seule</li>
-      <li>Votre modèle Word rempli avec les données du client</li>
-      <li>Contrat signé, avenants et autres documents conservés ensemble</li>
-    </ul>
-  </div>
-  <figure class="tela"><img src="telas/contrato-fr.png" width="1920" height="1650" loading="lazy" alt="Écran d’un contrat avec les échéances, les remises et la révision"></figure>
+<section class="faixa" id="dor"><div class="dentro">
+  <h2>Votre gestion financière vous aide ou vous complique la vie ?</h2>
+  <ul class="dores">
+      <li>Vous saisissez la même facture à plusieurs endroits.</li>
+      <li>Vous découvrez le retard quand arrive la relance.</li>
+      <li>Vous ne savez pas si vos écritures correspondent à la banque.</li>
+      <li>À la fin du mois, le comptable redemande tout.</li>
+      <li>Vous dépendez d’autres personnes pour savoir où en est l’entreprise.</li>
+      <li>Vous voulez changer, mais vous craignez de perdre vos données.</li>
+  </ul>
+  <p class="forte">Vous en reconnaissez deux ou plus ? Parlons-en.</p>
 </div></section>
 
-
-<section class="faixa" id="conciliacao"><div class="dentro par">
-  <div>
-    <h2>Le relevé bancaire vérifié en quelques clics</h2>
-    <p>Envoyez le relevé en OFX ou PDF, tel que la banque le fournit. NoteFlux trouve la dépense ou la recette de chaque mouvement et attend votre confirmation.</p>
-    <ul>
-      <li>Suggestions selon le montant, la date et la banque</li>
-      <li>Un crédit bancaire peut regrouper plusieurs recettes</li>
-      <li>Frais et autres montants saisis avec un bouton : vous indiquez seulement s’il s’agit d’une recette ou d’une dépense</li>
-      <li>Renvoyer la même période ne crée aucun doublon</li>
-      <li>Le fichier envoyé est conservé, avec une sauvegarde</li>
-      <li>Tout peut être annulé</li>
-    </ul>
-  </div>
-  <figure class="tela"><img src="telas/conciliacao-fr.png" width="1920" height="1725" loading="lazy" alt="Écran de rapprochement avec les mouvements du relevé et les écritures suggérées"></figure>
-</div></section>
-
-<section class="faixa clara" id="duplicidades"><div class="dentro par vira">
-  <div>
-    <h2>Migrez vos données et repérez les doublons</h2>
-    <p>Après l’importation des données, un outil dédié vous aide à identifier et à corriger les doublons. Il affiche ensemble les écritures du même fournisseur et du même montant, quand les documents ou les dates coïncident aussi.</p>
-    <p>Lors de la saisie quotidienne, le système vérifie aussi : si une facture semble déjà saisie, il vous alerte avant l’enregistrement. C’est vous qui décidez, et confirmer un doublon exige un mot de passe et une justification.</p>
-  </div>
-  <figure class="tela"><img src="telas/duplicidades-fr.png" width="1920" height="1140" loading="lazy" alt="Écran avec deux écritures similaires de la même papeterie, à classer par l’utilisateur"></figure>
-</div>
-<div class="dentro"><details class="mais" id="importacao">
-  <summary>Comment fonctionne l’importation</summary>
+<section class="faixa clara passos" id="migracao"><div class="dentro">
+  <h2>Changez de logiciel en 3 étapes</h2>
+  <p class="subtitulo">Si votre logiciel actuel exporte en Excel ou CSV, vos données peuvent passer dans NoteFlux. La migration prend jusqu’à 72 heures ouvrées, et l’assistance en ligne vous accompagne gratuitement jusqu’à la dernière donnée.</p>
+  <ol class="tres">
+    <li><h3>Téléchargez le modèle</h3><p>Il contient déjà les bons titres et les listes de votre entreprise.</p></li>
+    <li><h3>Collez et envoyez vos données</h3><p>Le système vérifie toutes les lignes et indique quoi corriger. À la moindre erreur, rien n’est enregistré.</p></li>
+    <li><h3>Vérifiez et confirmez</h3><p>Vous voyez le total avant l’enregistrement, avec les écritures similaires signalées. Annulation possible dans les 7 jours.</p></li>
+  </ol>
+  <p class="acao"><a class="botao" href="https://wa.me/5555981570014?text=Bonjour%20%21%20J%27ai%20vu%20NoteFlux%20et%20je%20souhaite%20parler%20des%20finances%20de%20mon%20entreprise.%20Aujourd%27hui%2C%20j%27utilise%20%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Parler de ma migration</span></a></p>
+  <details class="mais" id="importacao">
+  <summary>Voir les détails de l’importation</summary>
   <div class="mais-dentro">
     <div class="mais-par">
       <div><h3>Quatre étapes, et rien n’est enregistré sans votre confirmation</h3><ol>
@@ -255,117 +261,145 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
         <li>Seul l’administrateur de l’entreprise importe, et l’historique conserve qui l’a fait et quand</li>
     </ul>
   </div>
-</details></div>
-</section>
+</details>
+</div></section>
 
-<section class="faixa" id="contabilidade"><div class="dentro par">
-  <div>
-    <h2>Votre entreprise en phase avec le cabinet comptable</h2>
-    <p>NoteFlux exporte les dépenses payées et les recettes encaissées dans un fichier adapté au logiciel comptable. Le cabinet importe le fichier, et personne n’a besoin de tout ressaisir.</p>
-    <ul>
-      <li>Une clôture mensuelle plus rapide</li>
-      <li>Moins de ressaisie pour votre équipe et pour le comptable</li>
+<section class="faixa" id="beneficios"><div class="dentro">
+  <h2>Ce qui change au quotidien</h2>
+  <div class="grade">
+    <div><h3>Moins de factures oubliées</h3><p>Les retards et les échéances des 15 prochains jours s’affichent dès la connexion.</p></div>
+    <div><h3>Moins de saisie</h3><p>Enregistrez le contrat une fois, et les échéances sont créées aux bonnes dates.</p></div>
+    <div><h3>Banque vérifiée</h3><p>Envoyez le relevé, et le système propose la dépense ou la recette de chaque mouvement.</p></div>
+    <div><h3>Comptable sans ressaisie</h3><p>Le fichier est prêt pour le logiciel comptable, sans tout ressaisir.</p></div>
+    <div><h3>Chacun à sa place</h3><p>Vous décidez qui saisit, qui consulte seulement et quelles unités chacun voit.</p></div>
+    <div><h3>Une aide réelle</h3><p>Assistance en ligne gratuite, avec appel WhatsApp si nécessaire.</p></div>
+  </div>
+</div></section>
+
+<section class="faixa turquesa" id="para-quem"><div class="dentro">
+  <h2>Pour ceux qui gèrent eux-mêmes leurs finances</h2>
+  <div class="grade">
+    <div><h3>Vous voulez changer de logiciel</h3><p>Vous avez déjà des écritures ailleurs et voulez les reprendre sans repartir de zéro.</p></div>
+    <div><h3>Vous utilisez encore un tableur</h3><p>L’activité a grandi, et le tableur n’annonce pas les échéances ni qui a changé quoi.</p></div>
+    <div><h3>Vous avez plusieurs unités</h3><p>Vous voulez voir chaque magasin, agence ou société séparément, ou plusieurs ensemble, sans ouvrir plusieurs fichiers.</p></div>
+  </div>
+  <p class="acao"><strong>Aussi pour les comptes de la maison</strong>: en usage personnel, les écrans parlent le langage du quotidien, sans termes comptables.</p>
+</div></section>
+
+<section class="faixa" id="recursos"><div class="dentro">
+  <h2>De la saisie au comptable, au même endroit</h2>
+  <div class="par recurso">
+    <div><h3>Retrouvez toute écriture grâce aux filtres</h3><p>Les listes sont compactes comme un tableur : rose pour les dépenses, bleu pour les recettes. Le total filtré s’affiche toujours en haut.</p><ul>
+      <li>Filtres par échéance, montant, unité, type, banque et paiement</li>
+      <li>Jusqu’à 5 pièces jointes par écriture : facture, avis de paiement, justificatif</li>
+      <li>Listes en CSV, lisible dans Excel, et en PDF prêt à imprimer, au logo de votre entreprise</li>
+    </ul></div>
+    <figure class="tela"><img src="telas/despesas-fr.png" width="1920" height="1290" loading="lazy" alt="Liste des dépenses avec filtres et lignes alternées en rose clair"></figure>
+  </div>
+  <div class="par recurso vira">
+    <div><h3>Des contrats qui créent leurs propres échéances</h3><p>Enregistrez le contrat une seule fois, à recevoir ou à payer. Une durée de 36 mois devient 36 écritures futures, chacune à sa date d’échéance.</p><ul>
+      <li>Révision en pourcentage des échéances ouvertes, avec historique</li>
+      <li>Durée indéterminée : l’échéance suivante se crée toute seule</li>
+      <li>Votre modèle Word rempli avec les données du client</li>
+    </ul></div>
+    <figure class="tela"><img src="telas/contrato-fr.png" width="1920" height="1650" loading="lazy" alt="Écran d’un contrat avec les échéances, les remises et la révision"></figure>
+  </div>
+  <div class="par recurso">
+    <div><h3>Le relevé bancaire vérifié en quelques clics</h3><p>Envoyez le relevé en OFX ou PDF, tel que la banque le fournit. NoteFlux trouve la dépense ou la recette de chaque mouvement et attend votre confirmation.</p><ul>
+      <li>Suggestions selon le montant, la date et la banque</li>
+      <li>Renvoyer la même période ne crée aucun doublon</li>
+      <li>Tout peut être annulé</li>
+    </ul></div>
+    <figure class="tela"><img src="telas/conciliacao-fr.png" width="1920" height="1725" loading="lazy" alt="Écran de rapprochement avec les mouvements du relevé et les écritures suggérées"></figure>
+  </div>
+  <div class="par recurso vira">
+    <div><h3>Votre entreprise en phase avec le cabinet comptable</h3><p>NoteFlux exporte les dépenses payées et les recettes encaissées dans un fichier adapté au logiciel comptable. Le cabinet importe le fichier, et personne n’a besoin de tout ressaisir.</p><ul>
       <li>Formats pour Questor, Alterdata, Contabit et Domínio, ainsi qu’un tableau standard</li>
       <li>Le système signale ce qu’il reste à compléter avant de générer le fichier</li>
-    </ul>
+    </ul></div>
+    <figure class="tela"><img src="telas/exportacao-fr.png" width="1920" height="1290" loading="lazy" alt="Écran d’export comptable avec les écritures prêtes et les comptes de débit et de crédit"></figure>
   </div>
-  <figure class="tela"><img src="telas/exportacao-fr.png" width="1920" height="1290" loading="lazy" alt="Écran d’export comptable avec les écritures prêtes et les comptes de débit et de crédit"></figure>
-</div></section>
-
-<section class="faixa clara" id="unidades"><div class="dentro">
-  <h2>Chacun ne voit que ce dont il a besoin</h2>
-  <p style="margin-top:16px">Siège, agences ou sociétés d’un même groupe sont séparés par unité. Pour en voir plusieurs ensemble, créez un scénario. Les accès sont définis par personne.</p>
-  <table class="papeis">
-    <thead><tr><th>Rôle</th><th>Ce qu'il fait</th><th>Où</th></tr></thead>
-    <tbody>
-      <tr><th>Administrateur</th><td>Saisit, modifie, supprime et gère les unités, les scénarios et les utilisateurs</td><td>Toutes les unités de l’entreprise</td></tr>
-      <tr><th>Opérateur</th><td>Saisit et modifie dépenses et recettes, ajoute des pièces jointes</td><td>Les unités qui lui sont autorisées</td></tr>
-      <tr><th>Lecture seule</th><td>Consulte, télécharge les pièces jointes et exporte</td><td>Les unités qui lui sont autorisées</td></tr>
-    </tbody>
-  </table>
-  <h3 style="margin-top:40px">Aussi pour les comptes de la maison</h3>
-  <p style="margin-top:10px">En usage personnel, NoteFlux parle le langage du quotidien : des groupes comme maison, famille et voiture, des bénéficiaires et des payeurs. Il commence avec des types comme courses, logement, santé et loisirs, sans les champs de comptabilité.</p>
-</div></section>
-
-<section class="faixa turquesa" id="seguranca"><div class="dentro">
-  <h2>Rien ne disparaît sans laisser de trace</h2>
-  <div class="grade">
-    <div><h3>Historique des modifications</h3><p>Le système conserve qui a ajouté, modifié ou supprimé, quand, et quelles étaient les valeurs.</p></div>
-    <div><h3>Suppression sans perte</h3><p>L’écriture supprimée disparaît des écrans mais reste protégée dans nos sauvegardes.</p></div>
-    <div><h3>Sauvegarde quotidienne</h3><p>Les données et les pièces jointes sont copiées chaque jour dans un fichier chiffré.</p></div>
-  </div>
-</div></section>
-
-<section class="faixa clara celular" id="celular"><div class="dentro par">
-  <div>
-    <h2>Sur ordinateur ou sur mobile, sans rien installer</h2>
-    <p>NoteFlux s’ouvre dans le navigateur. Sur mobile, les blocs se réorganisent en colonne et les boutons s’adaptent au doigt. Le menu s’ouvre d’une seule touche.</p>
-    <ul>
-      <li>Les mêmes données et les mêmes accès sur tous les appareils</li>
+  <div class="par recurso">
+    <div><h3>Sur ordinateur ou sur mobile, sans rien installer</h3><p>NoteFlux s’ouvre dans le navigateur, avec les mêmes données sur tous les appareils. L’historique conserve qui a ajouté, modifié ou supprimé chaque écriture.</p><ul>
       <li>Plusieurs entreprises dans le même compte, à choisir en haut de l’écran</li>
-      <li>Menu qui s’ouvre en un clic, avec jusqu’à cinq liens préférés en haut de l’écran</li>
       <li>Écrans en portugais, français et anglais</li>
-      <li>Affichage personnalisé en réal, dollar ou euro, au choix de chaque entreprise <small>(sans conversion directe entre devises)</small></li>
-      <li>Récupération du mot de passe par e-mail</li>
-    </ul>
+      <li>Les données et les pièces jointes sont copiées chaque jour dans un fichier chiffré.</li>
+    </ul></div>
+    <div class="fone"><img src="telas/celular-fr.png" width="750" height="1470" loading="lazy" alt="Tableau de bord NoteFlux sur un mobile"></div>
   </div>
-  <div class="fone"><img src="telas/celular-fr.png" width="750" height="1470" loading="lazy" alt="Tableau de bord NoteFlux sur un mobile"></div>
+
+  <p class="acao"><strong>En préparation :</strong>
+    comptes de résultat et projections financières.</p>
 </div></section>
 
-<section class="faixa" id="ajuda"><div class="dentro par">
-  <div>
-    <h2>Un doute ? L’aide est sur tous les écrans</h2>
-    <p>Le bouton Aide ouvre une conversation avec le support et indique déjà l’écran, les filtres et le message d’erreur. Vous suivez la réponse sans quitter NoteFlux.</p>
-    <ul>
-      <li>Des questions simples, une à la fois, pour expliquer ce qui s’est passé</li>
-      <li>Images et fichiers joints au message</li>
-      <li>Manuel avec les étapes de chaque écran, dans le système</li>
-      <li>Questions fréquentes proposées avant d’ouvrir le ticket</li>
-      <li>Alerte sonore à l’arrivée de la réponse, et e-mail si vous n’êtes pas connecté</li>
-      <li>Évaluation de l’assistance à la fin</li>
-      <li>Historique des conversations toujours accessible</li>
-    </ul>
+<section class="faixa clara" id="quem"><div class="dentro"><div class="quem">
+  <h2>Vous parlez à celui qui fait le logiciel</h2>
+  <blockquote>
+    <p>Depuis 30 ans, je travaille avec des services juridiques et comptables, je migre des données entre anciens systèmes et je développe des logiciels, les miens et ceux de clients.</p>
+    <p>Pendant ce parcours, j’ai vu beaucoup de petites entreprises sans outil simple qui réponde aussi aux exigences légales, fiscales et administratives. Elles restaient sans gestion ou totalement dépendantes d’autres personnes. NoteFlux est né de cette difficulté.</p>
+  </blockquote>
+  <p><strong>Fondateur et développeur de NoteFlux</strong></p>
+  <p class="forte" id="empresas" hidden><span></span> entreprises utilisent déjà NoteFlux.</p>
+  <p class="acao"><a class="botao" href="https://wa.me/5555981570014?text=Bonjour%20%21%20J%27ai%20vu%20NoteFlux%20et%20je%20souhaite%20parler%20des%20finances%20de%20mon%20entreprise.%20Aujourd%27hui%2C%20j%27utilise%20%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Discuter avec moi sur WhatsApp</span></a></p>
+</div></div></section>
+
+<section class="faixa" id="preco"><div class="dentro">
+  <h2>Un tarif clair, sans frais de mise en place</h2>
+  <div class="preco">
+    <div><p>À partir de</p>
+      <p class="valor">20 € <small>par mois</small></p>
+      <p>Le montant varie selon le nombre d’utilisateurs par unité.</p></div>
+    <div><p class="promo">Offre promotionnelle : 50 % de remise pour les micro-entrepreneurs et les particuliers</p>
+      <ul>
+      <li>Sans frais de mise en place</li>
+      <li>Migration et formation avec assistance en ligne, sans frais</li>
+      <li>Contrat avec engagement de 12 mois</li>
+      </ul>
+      <p class="acao"><a class="botao" href="https://wa.me/5555981570014?text=Bonjour%20%21%20J%27ai%20vu%20NoteFlux%20et%20je%20souhaite%20parler%20des%20finances%20de%20mon%20entreprise.%20Aujourd%27hui%2C%20j%27utilise%20%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Demander mon devis</span></a></p></div>
   </div>
-  <figure class="tela aponta"><img src="telas/chamado-fr.png" width="1920" height="1290" loading="lazy" alt="Conversation entre l’utilisatrice et le support dans NoteFlux">
-    <svg viewBox="0 0 1920 1290" aria-hidden="true"><rect x="1716" y="8" width="184" height="76" rx="26"/><path d="M1640 330C1690 270 1770 220 1802 112M1802 112l-46 40M1802 112l24 56"/></svg>
-    <img class="lupa" src="telas/ajuda-fr.png" loading="lazy" alt="Agrandissement du bouton Aide, situé en haut à droite de l’écran"></figure>
 </div></section>
 
-<section class="faixa clara" id="proximas"><div class="dentro">
-  <h2>Notre évolution ne s’arrête jamais !</h2>
-  <p style="margin-top:16px">Dans les prochaines versions :</p>
-  <div class="grade">
-    <div><h3>Comptes de résultat</h3><p>Recettes, dépenses et résultat organisés par période.</p></div>
-    <div><h3>Projections financières</h3><p>Une vue des prochains mois qui croise le passé et la planification de l’entreprise.</p></div>
-  </div>
-  <p style="margin-top:32px"><strong>Et d’autres nouveautés en préparation.</strong></p>
+<section class="faixa clara duvidas" id="duvidas"><div class="dentro">
+  <h2>Questions fréquentes</h2>
+  <details class="mais"><summary>Combien de temps faut-il pour reprendre mes données ?</summary><p>Jusqu’à 72 heures ouvrées. L’assistance en ligne vous accompagne, sans frais, jusqu’à la fin de la migration de toutes les données.</p></details>
+  <details class="mais"><summary>Depuis quels logiciels puis-je migrer ?</summary><p>De tout logiciel capable d’exporter les données en Excel ou CSV. Les exigences du fichier se trouvent dans la section Migration, sous « Voir les détails de l’importation ».</p></details>
+  <details class="mais"><summary>Et si l’importation se passe mal ?</summary><p>À la moindre erreur, aucune ligne n’est ajoutée. Après l’importation, tout peut être annulé dans les 7 jours.</p></details>
+  <details class="mais"><summary>Ai-je besoin d’une formation ?</summary><p>Le système est simple à utiliser et comprend un manuel pas à pas pour chaque écran. La formation se fait avec l’assistance en ligne, par appel WhatsApp, sans frais.</p></details>
+  <details class="mais"><summary>Mes données sont-elles en sécurité ?</summary><p>Les données et les pièces jointes sont copiées chaque jour dans un fichier chiffré. L’historique conserve chaque ajout, modification et suppression, et vous définissez ce que chacun voit.</p></details>
+  <details class="mais"><summary>Est-ce adapté aux micro-entrepreneurs et aux particuliers ?</summary><p>Oui, pour suivre les recettes, les dépenses, les contrats et les échéances, avec 50 % de remise promotionnelle. NoteFlux n’émet pas encore de factures.</p></details>
+  <details class="mais"><summary>Y a-t-il un engagement ?</summary><p>Oui, de 12 mois. Il n’y a pas de frais de mise en place.</p></details>
 </div></section>
 
 <section class="faixa fim" id="contato"><div class="dentro">
-  <div><h2>Envie de découvrir NoteFlux ?</h2>
-    <p>Toute belle collaboration commence par une conversation. Parlez-nous un peu de votre entreprise et de ce que vous aimeriez simplifier dans votre gestion financière au quotidien.</p>
-    <p>Laissez votre nom, votre numéro WhatsApp et un message. C’est le développeur du système lui-même qui vous lit, et la réponse arrive directement sur votre mobile.</p>
+  <div><h2>Dites-nous ce que vous utilisez et ce que vous voulez améliorer</h2>
+    <p>C’est le développeur lui-même qui vous lit, et la réponse arrive sur votre WhatsApp sous 24 heures.</p>
+    <p>Assistance du lundi au vendredi, sauf jours fériés, de 9 h à 12 h et de 13 h 30 à 17 h 30 (heure de Brasília).</p>
+    <p class="acao"><a class="botao" href="https://wa.me/5555981570014?text=Bonjour%20%21%20J%27ai%20vu%20NoteFlux%20et%20je%20souhaite%20parler%20des%20finances%20de%20mon%20entreprise.%20Aujourd%27hui%2C%20j%27utilise%20%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Écrire sur WhatsApp</span></a></p>
+    <p>WhatsApp: +55 55 98157-0014</p>
     <p>Vous préférez écrire un e-mail ? <a href="mailto:noteflux.fr@noteflux.fr">noteflux.fr@noteflux.fr</a></p></div>
   <form class="contato" action="https://systeme.noteflux.fr/contato" method="post">
-    <label for="c-nome">Nom complet</label>
+    <label for="c-nome">Nom</label>
     <input id="c-nome" name="nome" autocomplete="name" required minlength="3" maxlength="120">
-    <label for="c-celular">WhatsApp / mobile</label>
+    <label for="c-celular">WhatsApp</label>
     <input id="c-celular" name="celular" type="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required maxlength="40">
-    <label for="c-mensagem">Votre message</label>
-    <textarea id="c-mensagem" name="mensagem" rows="5" required maxlength="3000"></textarea>
+    <label for="c-hoje">Qu’utilisez-vous aujourd’hui ? <small>(facultatif)</small></label>
+    <input id="c-hoje" name="hoje" maxlength="120" placeholder="Autre logiciel, tableur, cahier...">
+    <label for="c-mensagem">Votre message <small>(facultatif)</small></label>
+    <textarea id="c-mensagem" name="mensagem" rows="4" maxlength="2800"></textarea>
     <div class="oculto" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
-    <button class="botao">Envoyer le message</button>
+    <button class="botao">Recevoir une réponse sur WhatsApp</button>
     <div role="status">
       <p data-aviso="ok" hidden>Message envoyé. Merci de nous avoir écrit ! La réponse arrivera sur votre mobile.</p>
       <p data-aviso="celular" hidden>Vérifiez le numéro : indiquez-le en entier, avec l’indicatif du pays.</p>
       <p data-aviso="ponto" hidden>N’utilisez pas de point-virgule. Remplacez-le par une virgule et renvoyez le message.</p>
-      <p data-aviso="campos" hidden>Vérifiez les champs : ils doivent tous être remplis.</p>
+      <p data-aviso="campos" hidden>Vérifiez les champs : le nom et le numéro WhatsApp sont obligatoires.</p>
       <p data-aviso="limite" hidden>Nous venons de recevoir beaucoup de messages. Réessayez plus tard ou écrivez-nous par e-mail.</p>
       <p data-aviso="envio" hidden>L’envoi n’a pas abouti. Votre texte est toujours là : réessayez ou écrivez-nous par e-mail.</p>
     </div>
   </form>
 </div></section>
 </main>
+<a class="botao flutua" href="https://wa.me/5555981570014?text=Bonjour%20%21%20J%27ai%20vu%20NoteFlux%20et%20je%20souhaite%20parler%20des%20finances%20de%20mon%20entreprise.%20Aujourd%27hui%2C%20j%27utilise%20%3A%20" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>WhatsApp</span></a>
 <footer><div class="dentro">NoteFlux. Les écrans de cette page utilisent des noms et des montants fictifs.<span id="versao" hidden> Version du système : <b></b></span></div></footer>
 <script>document.addEventListener("click",function(e){var d=document.querySelector(".idiomas");if(!d.contains(e.target))d.open=false})</script>
 <script>
@@ -375,14 +409,46 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var d=new URLSearchParams(new FormData(f)),n=f.celular.value.replace(/\D/g,"").length;
-    if((f.nome.value+f.celular.value+f.mensagem.value).indexOf(";")>=0)return avisa("ponto");
+    if((f.nome.value+f.celular.value+f.hoje.value+f.mensagem.value).indexOf(";")>=0)return avisa("ponto");
     if(n<8||n>15){avisa("celular");return f.celular.focus()}
+    d.delete("hoje");
+    d.set("mensagem","Usa hoje: "+(f.hoje.value.trim()||"não informou")+"\n\n"+(f.mensagem.value.trim()||"(sem mensagem)"));
     d.set("idioma",document.documentElement.lang);
     avisa("");b.disabled=true;
     fetch(f.action,{method:"POST",body:d}).then(function(r){
-      if(r.ok){f.reset();avisa("ok")}else avisa(r.status===422?"campos":r.status===429?"limite":"envio");
+      if(r.ok){f.reset();avisa("ok");conta("formulario")}else avisa(r.status===422?"campos":r.status===429?"limite":"envio");
     }).catch(function(){avisa("envio")}).then(function(){b.disabled=false});
   });
+  // Contagem: só totais por dia, sem cookies. A visita conta uma vez por aba.
+  function conta(evento){
+    try{navigator.sendBeacon("https://systeme.noteflux.fr/visita",new URLSearchParams({evento:evento,idioma:document.documentElement.lang}))}catch(e){}
+  }
+  try{if(!sessionStorage.getItem("visita")){sessionStorage.setItem("visita","1");conta("visita")}}catch(e){}
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){a.addEventListener("click",function(){conta("whatsapp")})});
+  fetch("https://systeme.noteflux.fr/numeros").then(function(r){return r.json()}).then(function(d){
+    if(!d.empresas)return;
+    var e=document.getElementById("empresas");e.querySelector("span").textContent=d.empresas;e.hidden=false;
+  }).catch(function(){});
+  // Mensagens do alto: trocam a cada 8 segundos. Param com o botão, com o mouse ou o foco em cima e para quem pede menos movimento.
+  var gira=document.querySelector(".gira"),cenas=gira.querySelectorAll(".cena"),bolas=document.querySelectorAll("[data-cena]"),pausa=document.querySelector(".pausa"),qual=0,
+      parada=matchMedia("(prefers-reduced-motion:reduce)").matches,espera=false;
+  function mostra(n){
+    qual=n;
+    cenas.forEach(function(c,i){c.classList.toggle("ativa",i===n)});
+    bolas.forEach(function(b,i){b.setAttribute("aria-current",i===n)});
+  }
+  function para(sim){parada=sim;pausa.classList.toggle("parada",sim);pausa.setAttribute("aria-pressed",sim)}
+  mostra(0);para(parada);
+  bolas.forEach(function(b,i){b.addEventListener("click",function(){mostra(i);para(true)})});
+  pausa.addEventListener("click",function(){para(!parada)});
+  gira.addEventListener("mouseenter",function(){espera=true});gira.addEventListener("mouseleave",function(){espera=false});
+  setInterval(function(){if(!parada&&!espera&&!document.hidden&&!gira.contains(document.activeElement))mostra((qual+1)%cenas.length)},8000);
+  // Botão flutuante, no celular: só entre a abertura e o formulário.
+  var flutua=document.querySelector(".flutua"),vistos=new Set();
+  if("IntersectionObserver" in window){
+    var olho=new IntersectionObserver(function(l){l.forEach(function(x){x.isIntersecting?vistos.add(x.target):vistos.delete(x.target)});flutua.classList.toggle("visivel",!vistos.size)});
+    olho.observe(gira);olho.observe(document.getElementById("contato"));
+  }
   // Rodapé: pede ao sistema o número em uso. Sem resposta, fica oculto.
   fetch("https://systeme.noteflux.fr/versao").then(function(r){return r.json()}).then(function(d){
     var v=document.getElementById("versao");v.querySelector("b").textContent="v."+d.versao;v.hidden=false;
