@@ -168,6 +168,7 @@ TEXTOS = [  # português, francês, inglês
     ("Com mais de 30 anos de experiência atendendo departamentos jurídicos e contábeis, migrando dados de sistemas antigos e desenvolvendo softwares próprios e para terceiros, conheço de perto os desafios da rotina empresarial.", "Avec plus de 30 ans d'expérience auprès de services juridiques et comptables, à migrer les données d'anciens systèmes et à développer des logiciels, les miens et ceux de clients, je connais de près les défis du quotidien des entreprises.", "With more than 30 years of experience serving legal and accounting departments, migrating data from legacy systems and building software of my own and for others, I know the daily challenges of running a business first-hand."),
     ("Durante essa caminhada, percebi que muitas empresas não tinham acesso a um sistema fácil de operar que, ao mesmo tempo, desse conta do rigor legal, fiscal e burocrático. Sem opção, acabavam sem controle da própria gestão ou totalmente reféns de terceiros.", "Au fil de ce parcours, j'ai constaté que beaucoup d'entreprises n'avaient pas accès à un système facile à utiliser et capable, en même temps, de répondre aux exigences légales, fiscales et administratives. Faute de choix, elles perdaient le contrôle de leur propre gestion ou dépendaient entièrement de tiers.", "Along the way, I saw that many companies had no access to a system that was easy to use and, at the same time, able to meet strict legal, tax and administrative requirements. With no alternative, they ended up without control of their own management or entirely dependent on third parties."),
     ("Foi dessa necessidade real que nasceu o NoteFlux.", "C'est de ce besoin bien réel qu'est né NoteFlux.", "NoteFlux was born from that real need."),
+    ("Retrato de Rogério dos Santos Ferreira, criador do NoteFlux", "Portrait de Rogério dos Santos Ferreira, créateur de NoteFlux", "Portrait of Rogério dos Santos Ferreira, creator of NoteFlux"),
     ("Criador do NoteFlux", "Créateur de NoteFlux", "Creator of NoteFlux"),
     ("empresas já usam o NoteFlux.", "entreprises utilisent déjà NoteFlux.", "companies already use NoteFlux."),
     (">Conversar comigo no WhatsApp<", ">Discuter avec moi sur WhatsApp<", ">Chat with me on WhatsApp<"),
@@ -241,7 +242,7 @@ def gera(idioma, coluna, pasta):
                           ("noteflux.fr/telas/painel-pt.png", f"noteflux.fr/telas/painel-{idioma}.png"),
                           (f'href="{WHATSAPP}"', f'href="{WHATSAPP}?text={quote(MENSAGEM[idioma])}"'),
                           ("https://systeme.noteflux.fr/idioma/pt", f"https://systeme.noteflux.fr/idioma/{idioma}"),
-                          ('src="bandeiras/', 'src="../bandeiras/'), (BOTAO["pt"], BOTAO[idioma]),
+                          ('src="bandeiras/', 'src="../bandeiras/'), ('src="telas/criador.jpg"', 'src="../telas/criador.jpg"'), (BOTAO["pt"], BOTAO[idioma]),
                           *((f'href="{p}/"', f'href="../{p}/"') for p in PASTA.values())]:
         assert antes in html, antes
         html = html.replace(antes, depois)
