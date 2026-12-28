@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoteFlux: financial software for small businesses</title>
-<meta name="description" content="Switch systems without retyping everything. Payables, receivables, bank reconciliation and a file for your accountant.">
+<meta name="description" content="Finance system for small businesses, with spreadsheet migration in up to 3 working days, bank reconciliation and accountant export.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="NoteFlux: financial software for small businesses">
-<meta property="og:description" content="Switch systems without retyping everything. Payables, receivables, bank reconciliation and a file for your accountant.">
+<meta property="og:description" content="Finance system for small businesses, with spreadsheet migration in up to 3 working days, bank reconciliation and accountant export.">
 <meta property="og:url" content="https://www.noteflux.fr/en/">
 <meta property="og:image" content="https://www.noteflux.fr/telas/painel-en.png">
 <link rel="alternate" hreflang="pt-BR" href="https://www.noteflux.fr/br/">
@@ -16,6 +16,7 @@
 <link rel="alternate" hreflang="en" href="https://www.noteflux.fr/en/">
 <link rel="alternate" hreflang="x-default" href="https://www.noteflux.fr/fr/">
 <link rel="canonical" href="https://www.noteflux.fr/en/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "NoteFlux", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://www.noteflux.fr/en/", "description": "Finance system for small businesses, with spreadsheet migration in up to 3 working days, bank reconciliation and accountant export.", "offers": [{"@type": "AggregateOffer", "lowPrice": "25", "priceCurrency": "USD"}, {"@type": "AggregateOffer", "lowPrice": "17", "priceCurrency": "GBP"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does it take to bring in my data?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 3 working days. Online support stays with you, at no cost, until all your data has been migrated."}}, {"@type": "Question", "name": "Which systems can I migrate from?", "acceptedAnswer": {"@type": "Answer", "text": "Any system that can export its data to Excel or CSV. The file requirements are in the Migration section, under \"See the import details\"."}}, {"@type": "Question", "name": "What if something goes wrong with the import?", "acceptedAnswer": {"@type": "Answer", "text": "With a single error, no row goes in. After importing, you can undo everything within 7 days."}}, {"@type": "Question", "name": "Do I need training?", "acceptedAnswer": {"@type": "Answer", "text": "The system is simple to use and has a step-by-step manual for each screen. Training is given by online support, over a WhatsApp call, at no cost."}}, {"@type": "Question", "name": "Is my data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Data and attachments are copied every day to an encrypted file. The history keeps every addition, change and deletion, and you set what each person sees."}}, {"@type": "Question", "name": "Does it work for sole traders and individuals?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, to keep track of income, expenses, contracts and due dates. NoteFlux does not issue invoices yet."}}, {"@type": "Question", "name": "Which features are being prepared?", "acceptedAnswer": {"@type": "Answer", "text": "Income statements and financial projections. No release date has been set yet."}}, {"@type": "Question", "name": "Is there a minimum term?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, 12 months. There is no set-up fee."}}]}]}</script>
 <style>
 :root{color-scheme:light;--azul:#0b1f5c;--turquesa:#1aa7a9;--verde:#2bb673;--tinta:#1f2937;--suave:#4b5563;--linha:#d7e3e3}
 *{box-sizing:border-box;min-width:0}
@@ -154,6 +155,8 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 .quem{display:grid;grid-template-columns:minmax(0,780px) 280px;gap:32px clamp(32px,5vw,72px);align-items:center;justify-content:space-between}.quem img{width:280px;height:280px;border-radius:18px}@media(max-width:900px){.quem{grid-template-columns:minmax(0,1fr)}.quem img{order:-1;width:180px;height:180px}}.quem blockquote{margin:24px 0;font-size:clamp(19px,2vw,23px);line-height:1.5}.quem blockquote p+p{margin-top:16px}
 .duvidas .mais{margin-top:12px}.duvidas .mais summary{font-size:18px}.duvidas .mais p{padding:0 clamp(16px,2.5vw,28px) 20px}
 .contato label small{font-weight:400;color:var(--suave)}.contato .botao{white-space:normal}
+.fim .botao{color:#06251a}
+.contato .uso{font-size:14px;color:var(--suave)}
 .flutua{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:none;min-height:56px;border-radius:28px;box-shadow:0 8px 24px rgba(11,31,92,.35)}
 @media(max-width:900px){.flutua.visivel{display:inline-flex}.cena,.preco,.dores,.tres,.duas{grid-template-columns:minmax(0,1fr)!important}.cena{align-items:start;align-content:start}}
 @media(max-width:760px){.topo .botao{display:none}}
@@ -174,8 +177,9 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   <div class="gira">
     <div class="cena ativa">
       <h1 class="titulo">Switch financial systems without retyping everything</h1>
-      <div><p>Bring in your expenses and income by spreadsheet. NoteFlux checks every row before saving and points out what looks repeated.</p>
+      <div><p>Bring your spreadsheets. NoteFlux checks every line and warns you about similar entries before saving.</p>
         <div class="botoes"><a class="botao" href="https://wa.me/5555981570014?text=Hello%21%20I%20saw%20NoteFlux%20and%20would%20like%20to%20talk%20about%20my%20company%20finances.%20Today%20I%20use%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Talk about my migration</span></a><a class="botao vazado" href="#migracao">See how it works</a></div>
+        <p class="nota"><strong>Free migration. You can undo the import for up to 7 days.</strong></p>
         <p class="nota">You talk directly to the developer. Reply within 24 hours, Monday to Friday.</p></div>
     </div>
     <div class="cena">
@@ -328,9 +332,6 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
     </ul></div>
     <div class="fone"><img src="../telas/celular-en.png" width="750" height="1470" loading="lazy" alt="NoteFlux dashboard on a phone"></div>
   </div>
-
-  <p class="acao"><strong>In the works:</strong>
-    income statements and financial projections.</p>
 </div></section>
 
 <section class="faixa clara" id="quem"><div class="dentro"><div class="quem"><div>
@@ -348,7 +349,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 </div></div></section>
 
 <section class="faixa" id="preco"><div class="dentro">
-  <h2>Clear pricing, with no set-up fee</h2>
+  <h2>No set-up fee, and migration is included</h2>
   <div class="preco">
     <div><p>From</p>
       <p class="valor">US$25 <small>or £17 a month</small></p>
@@ -371,20 +372,22 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   <details class="mais"><summary>Do I need training?</summary><p>The system is simple to use and has a step-by-step manual for each screen. Training is given by online support, over a WhatsApp call, at no cost.</p></details>
   <details class="mais"><summary>Is my data safe?</summary><p>Data and attachments are copied every day to an encrypted file. The history keeps every addition, change and deletion, and you set what each person sees.</p></details>
   <details class="mais"><summary>Does it work for sole traders and individuals?</summary><p>Yes, to keep track of income, expenses, contracts and due dates. NoteFlux does not issue invoices yet.</p></details>
+  <details class="mais"><summary>Which features are being prepared?</summary><p>
+    Income statements and financial projections. No release date has been set yet.</p></details>
   <details class="mais"><summary>Is there a minimum term?</summary><p>Yes, 12 months. There is no set-up fee.</p></details>
 </div></section>
 
 <section class="faixa fim" id="contato"><div class="dentro">
   <div><h2>Tell us what you use today and what you want to improve</h2>
-    <p>The developer reads it personally, and the reply reaches your WhatsApp within 24 hours.</p>
+    <p>The developer reads it personally, and the reply reaches your WhatsApp within 24 hours, Monday to Friday.</p>
     <p>Support Monday to Friday, except public holidays, 9:00 to 12:00 and 13:30 to 17:30 (Brasília time).</p>
     <p class="acao"><a class="botao" href="https://wa.me/5555981570014?text=Hello%21%20I%20saw%20NoteFlux%20and%20would%20like%20to%20talk%20about%20my%20company%20finances.%20Today%20I%20use%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Chat on WhatsApp</span></a></p>
     <p>WhatsApp: +55 55 98157-0014</p>
     <p>Prefer to write an email? <a href="mailto:noteflux.fr@noteflux.fr">noteflux.fr@noteflux.fr</a></p></div>
   <form class="contato" action="https://systeme.noteflux.fr/contato" method="post">
-    <label for="c-nome">Name</label>
+    <label for="c-nome">Name <small>(required)</small></label>
     <input id="c-nome" name="nome" autocomplete="name" required minlength="3" maxlength="120">
-    <label for="c-celular">WhatsApp</label>
+    <label for="c-celular">WhatsApp <small>(required)</small></label>
     <input id="c-celular" name="celular" type="tel" autocomplete="tel" placeholder="+44 7700 900123" required maxlength="40">
     <label for="c-hoje">What do you use today? <small>(optional)</small></label>
     <input id="c-hoje" name="hoje" maxlength="120" placeholder="Another system, spreadsheet, notebook...">
@@ -392,8 +395,9 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
     <textarea id="c-mensagem" name="mensagem" rows="4" maxlength="2800"></textarea>
     <div class="oculto" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
     <button class="botao">Get a reply on WhatsApp</button>
+    <p class="uso">We use your name, WhatsApp number and message to reply to you.</p>
     <div role="status">
-      <p data-aviso="ok" hidden>Message sent. Thank you for getting in touch! The reply will come to your phone.</p>
+      <p data-aviso="ok" hidden>We have received your message. We reply on WhatsApp within 24 hours, Monday to Friday.</p>
       <p data-aviso="celular" hidden>Check the number: enter it in full, with the country code.</p>
       <p data-aviso="ponto" hidden>Do not use semicolons. Replace them with commas and send again.</p>
       <p data-aviso="campos" hidden>Check the fields: name and WhatsApp are required.</p>
@@ -403,7 +407,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   </form>
 </div></section>
 </main>
-<a class="botao flutua" href="https://wa.me/5555981570014?text=Hello%21%20I%20saw%20NoteFlux%20and%20would%20like%20to%20talk%20about%20my%20company%20finances.%20Today%20I%20use%3A%20" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>WhatsApp</span></a>
+<a class="botao flutua" href="https://wa.me/5555981570014?text=Hello%21%20I%20want%20to%20move%20to%20NoteFlux.%0ALine%20of%20business%3A%20%0AToday%20I%20use%20%28system%20or%20spreadsheet%29%3A%20" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>WhatsApp</span></a>
 <footer><div class="dentro">NoteFlux. The screens on this page use fictional names and amounts.<span id="versao" hidden> System version: <b></b></span></div></footer>
 <script>document.addEventListener("click",function(e){var d=document.querySelector(".idiomas");if(!d.contains(e.target))d.open=false})</script>
 <script>

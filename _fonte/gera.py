@@ -6,7 +6,9 @@ Editar só _fonte/index.html e as traduções abaixo; depois rodar:  python _fon
 O que fica entre <!-- só em português --> e <!-- fim --> não vai para o francês nem para o inglês.
 Para com erro se algum texto daqui não existir mais na página ou se sobrar texto em português.
 """
+import json
 import re
+from html import unescape
 from pathlib import Path
 from urllib.parse import quote
 
@@ -94,21 +96,18 @@ TEXTOS = [  # português, francês, inglês
     ("Prefere escrever um e-mail?", "Vous préférez écrire un e-mail ?", "Prefer to write an email?"),
     ("placeholder=\"+55 55 99999-9999\"", "placeholder=\"+33 6 12 34 56 78\"", "placeholder=\"+44 7700 900123\""),
     ("Sua mensagem", "Votre message", "Your message"),
-    ("Mensagem enviada. Obrigado pelo contato! A resposta chega pelo seu celular.", "Message envoyé. Merci de nous avoir écrit ! La réponse arrivera sur votre mobile.", "Message sent. Thank you for getting in touch! The reply will come to your phone."),
     ("Confira o número: informe o DDD e, se for de fora do Brasil, o código do país.", "Vérifiez le numéro : indiquez-le en entier, avec l'indicatif du pays.", "Check the number: enter it in full, with the country code."),
     ("Não use ponto e vírgula. Troque por vírgula e envie novamente.", "N'utilisez pas de point-virgule. Remplacez-le par une virgule et renvoyez le message.", "Do not use semicolons. Replace them with commas and send again."),
     ("Recebemos muitas mensagens agora há pouco. Tente mais tarde ou escreva para o nosso e-mail.", "Nous venons de recevoir beaucoup de messages. Réessayez plus tard ou écrivez-nous par e-mail.", "We have just received a lot of messages. Try again later or write to us by email."),
     ("Não foi possível enviar agora. Seu texto continua aqui: tente de novo ou escreva para o nosso e-mail.", "L'envoi n'a pas abouti. Votre texte est toujours là : réessayez ou écrivez-nous par e-mail.", "The message could not be sent. Your text is still here: try again or write to us by email."),
     ("As telas desta página usam nomes e valores fictícios.", "Les écrans de cette page utilisent des noms et des montants fictifs.", "The screens on this page use fictional names and amounts."),
     ("NoteFlux: sistema financeiro para pequenas empresas", "NoteFlux : gestion financière pour petites entreprises", "NoteFlux: financial software for small businesses"),
-    ("Troque de sistema sem digitar tudo de novo. Contas a pagar e a receber, conciliação bancária e arquivo para o contador.", "Changez de logiciel sans tout ressaisir. Dépenses, recettes, rapprochement bancaire et fichier pour le comptable.", "Switch systems without retyping everything. Payables, receivables, bank reconciliation and a file for your accountant."),
     (">Migração<", ">Migration<", ">Migration<"),
     (">Recursos<", ">Fonctions<", ">Features<"),
     (">Preço<", ">Tarif<", ">Pricing<"),
     (">Dúvidas<", ">Questions<", ">Questions<"),
     (">Falar no WhatsApp<", ">Écrire sur WhatsApp<", ">Chat on WhatsApp<"),
     ("Troque de sistema financeiro sem digitar tudo de novo", "Changez de logiciel financier sans tout ressaisir", "Switch financial systems without retyping everything"),
-    ("Traga suas despesas e receitas por planilha. O NoteFlux confere cada linha antes de gravar e aponta o que parece repetido.", "Importez vos dépenses et vos recettes par tableur. NoteFlux vérifie chaque ligne avant l'enregistrement et signale ce qui semble en double.", "Bring in your expenses and income by spreadsheet. NoteFlux checks every row before saving and points out what looks repeated."),
     (">Falar sobre a minha migração<", ">Parler de ma migration<", ">Talk about my migration<"),
     (">Ver como funciona<", ">Voir comment ça marche<", ">See how it works<"),
     ("Saiba o que a sua empresa tem a pagar e a receber", "Sachez ce que votre entreprise doit payer et recevoir", "Know what your company has to pay and collect"),
@@ -162,8 +161,6 @@ TEXTOS = [  # português, francês, inglês
     ("no uso pessoal, os nomes das telas são os do dia a dia, sem termos de contabilidade.", "en usage personnel, les écrans parlent le langage du quotidien, sans termes comptables.", "for personal use, the screens use everyday words, without accounting terms."),
     ("Do lançamento ao contador, no mesmo lugar", "De la saisie au comptable, au même endroit", "From entry to accountant, in one place"),
     ("O NoteFlux abre no navegador, com os mesmos dados em qualquer aparelho. O histórico guarda quem incluiu, alterou ou excluiu cada lançamento.", "NoteFlux s'ouvre dans le navigateur, avec les mêmes données sur tous les appareils. L'historique conserve qui a ajouté, modifié ou supprimé chaque écriture.", "NoteFlux opens in the browser, with the same data on any device. The history keeps who added, changed or deleted each entry."),
-    (">Em preparação:<", ">En préparation :<", ">In the works:<"),
-    ("demonstrativos de resultados e projeções financeiras.", "comptes de résultat et projections financières.", "income statements and financial projections."),
     ("Você fala com quem faz o sistema", "Vous parlez à celui qui fait le logiciel", "You talk to the person who builds the system"),
     ("Com mais de 30 anos de experiência atendendo departamentos jurídicos e contábeis, migrando dados de sistemas antigos e desenvolvendo softwares próprios e para terceiros, conheço de perto os desafios da rotina empresarial.", "Avec plus de 30 ans d'expérience auprès de services juridiques et comptables, à migrer les données d'anciens systèmes et à développer des logiciels, les miens et ceux de clients, je connais de près les défis du quotidien des entreprises.", "With more than 30 years of experience serving legal and accounting departments, migrating data from legacy systems and building software of my own and for others, I know the daily challenges of running a business first-hand."),
     ("Durante essa caminhada, percebi que muitas empresas não tinham acesso a um sistema fácil de operar que, ao mesmo tempo, desse conta do rigor legal, fiscal e burocrático. Sem opção, acabavam sem controle da própria gestão ou totalmente reféns de terceiros.", "Au fil de ce parcours, j'ai constaté que beaucoup d'entreprises n'avaient pas accès à un système facile à utiliser et capable, en même temps, de répondre aux exigences légales, fiscales et administratives. Faute de choix, elles perdaient le contrôle de leur propre gestion ou dépendaient entièrement de tiers.", "Along the way, I saw that many companies had no access to a system that was easy to use and, at the same time, able to meet strict legal, tax and administrative requirements. With no alternative, they ended up without control of their own management or entirely dependent on third parties."),
@@ -172,7 +169,6 @@ TEXTOS = [  # português, francês, inglês
     ("Criador do NoteFlux", "Créateur de NoteFlux", "Creator of NoteFlux"),
     ("empresas já usam o NoteFlux.", "entreprises utilisent déjà NoteFlux.", "companies already use NoteFlux."),
     (">Conversar comigo no WhatsApp<", ">Discuter avec moi sur WhatsApp<", ">Chat with me on WhatsApp<"),
-    ("Preço claro, sem taxa de implantação", "Un tarif clair, sans frais de mise en place", "Clear pricing, with no set-up fee"),
     (">A partir de<", ">À partir de<", ">From<"),
     ("R$ 120 <small>por mês</small>", "20 € <small>par mois</small>", "US$25 <small>or £17 a month</small>"),
     ("O valor varia conforme o número de usuários por unidade.", "Le montant varie selon le nombre d'utilisateurs par unité.", "The price depends on the number of users per unit."),
@@ -195,15 +191,24 @@ TEXTOS = [  # português, francês, inglês
     ("Sim, para controlar receitas, despesas, contratos e vencimentos, com 50% de desconto nos primeiros três meses, válido no Brasil. O NoteFlux ainda não emite nota fiscal nem boleto.", "Oui, pour suivre les recettes, les dépenses, les contrats et les échéances. NoteFlux n'émet pas encore de factures.", "Yes, to keep track of income, expenses, contracts and due dates. NoteFlux does not issue invoices yet."),
     ("Existe fidelidade?", "Y a-t-il un engagement ?", "Is there a minimum term?"),
     ("Sim, de 12 meses. Não há taxa de implantação.", "Oui, de 12 mois. Il n'y a pas de frais de mise en place.", "Yes, 12 months. There is no set-up fee."),
-    (">Nome<", ">Nom<", ">Name<"),
+    (">Nome <", ">Nom <", ">Name <"),
     ("O que você usa hoje?", "Qu'utilisez-vous aujourd'hui ?", "What do you use today?"),
     (">(opcional)<", ">(facultatif)<", ">(optional)<"),
     ("Outro sistema, planilha, caderno...", "Autre logiciel, tableur, cahier...", "Another system, spreadsheet, notebook..."),
-    (">Quero receber uma resposta no WhatsApp<", ">Recevoir une réponse sur WhatsApp<", ">Get a reply on WhatsApp<"),
     ("Confira os campos: nome e WhatsApp precisam ser preenchidos.", "Vérifiez les champs : le nom et le numéro WhatsApp sont obligatoires.", "Check the fields: name and WhatsApp are required."),
     ("Conte o que você usa hoje e o que quer melhorar", "Dites-nous ce que vous utilisez et ce que vous voulez améliorer", "Tell us what you use today and what you want to improve"),
-    ("Quem lê é o próprio desenvolvedor, e a resposta chega no seu WhatsApp em até 24 horas.", "C'est le développeur lui-même qui vous lit, et la réponse arrive sur votre WhatsApp sous 24 heures.", "The developer reads it personally, and the reply reaches your WhatsApp within 24 hours."),
-    ("Atendimento de segunda a sexta, exceto feriados, das 9h às 12h e das 13h30 às 17h30 (horário de Brasília).", "Assistance du lundi au vendredi, sauf jours fériés, de 9 h à 12 h et de 13 h 30 à 17 h 30 (heure de Brasília).", "Support Monday to Friday, except public holidays, 9:00 to 12:00 and 13:30 to 17:30 (Brasília time)."),
+    ("Atendimento de segunda a sexta, exceto feriados, das 9h às 12h e das 13h30 às 17h30 (horário de Brasília).", "Assistance du lundi au vendredi, sauf jours fériés, de 9 h à 12 h et de 13 h 30 à 17 h 30 (heure de Brasília).", "Support Monday to Friday, except public holidays, 9:00 to 12:00 and 13:30 to 17:30 (Brasília time)."),
+    ("Sistema financeiro para pequenas empresas, com migração de planilhas em até 3 dias úteis, conciliação bancária e arquivo para o contador.", "Logiciel financier pour petites entreprises : migration de vos tableurs en 3 jours ouvrés maximum, rapprochement bancaire et export comptable.", "Finance system for small businesses, with spreadsheet migration in up to 3 working days, bank reconciliation and accountant export."),
+    ("Traga suas planilhas. O NoteFlux confere cada linha e avisa você sobre lançamentos parecidos antes de gravar.", "Apportez vos tableurs. NoteFlux vérifie chaque ligne et vous signale les écritures similaires avant d'enregistrer.", "Bring your spreadsheets. NoteFlux checks every line and warns you about similar entries before saving."),
+    ("Sem taxa de implantação e com a migração incluída", "Sans frais de mise en place, migration comprise", "No set-up fee, and migration is included"),
+    (">Quero receber resposta no WhatsApp<", ">Recevoir une réponse sur WhatsApp<", ">Get a reply on WhatsApp<"),
+    ("Recebemos seu contato. Respondemos pelo WhatsApp em até 24 horas, de segunda a sexta.", "Nous avons bien reçu votre message. Nous répondons sur WhatsApp sous 24 heures, du lundi au vendredi.", "We have received your message. We reply on WhatsApp within 24 hours, Monday to Friday."),
+    ("Quem lê é o próprio desenvolvedor, e a resposta chega no seu WhatsApp em até 24 horas, de segunda a sexta.", "C'est le développeur lui-même qui vous lit, et la réponse arrive sur votre WhatsApp sous 24 heures, du lundi au vendredi.", "The developer reads it personally, and the reply reaches your WhatsApp within 24 hours, Monday to Friday."),
+    ("Migração sem custo. Você pode desfazer a importação em até 7 dias.", "Migration sans frais. Vous pouvez annuler l'importation pendant 7 jours.", "Free migration. You can undo the import for up to 7 days."),
+    ("Quais funções estão em preparação?", "Quelles fonctions sont en préparation ?", "Which features are being prepared?"),
+    ("demonstrativos de resultados e projeções financeiras. Ainda não têm data de lançamento.", "Comptes de résultat et projections financières. Aucune date de sortie n'est encore fixée.", "Income statements and financial projections. No release date has been set yet."),
+    (">(obrigatório)<", ">(obligatoire)<", ">(required)<"),
+    ("Usamos seu nome, seu WhatsApp e sua mensagem para responder ao seu contato.", "Nous utilisons votre nom, votre numéro WhatsApp et votre message pour répondre à votre demande.", "We use your name, WhatsApp number and message to reply to you."),
 ]
 
 
@@ -212,6 +217,10 @@ WHATSAPP = "https://wa.me/5555981570014"
 MENSAGEM = {"pt": "Olá! Vi o NoteFlux e quero conversar sobre o financeiro da minha empresa. Hoje eu uso: ",
             "fr": "Bonjour ! J'ai vu NoteFlux et je souhaite parler des finances de mon entreprise. Aujourd'hui, j'utilise : ",
             "en": "Hello! I saw NoteFlux and would like to talk about my company finances. Today I use: "}
+MIGRAR = {"pt": "Olá! Quero migrar para o NoteFlux.\nRamo da empresa: \nHoje eu uso (sistema ou planilha): ",
+          "fr": "Bonjour ! Je souhaite passer à NoteFlux.\nActivité de l'entreprise : \nAujourd'hui, j'utilise (logiciel ou tableur) : ",
+          "en": "Hello! I want to move to NoteFlux.\nLine of business: \nToday I use (system or spreadsheet): "}
+PRECO = {"pt": [("120", "BRL")], "fr": [("20", "EUR")], "en": [("25", "USD"), ("17", "GBP")]}  # iguais aos da seção de preço
 PASTA = {"pt": "br", "fr": "fr", "en": "en"}  # endereço oficial de cada idioma
 
 
@@ -221,6 +230,21 @@ def _botao(rotulo, *bandeiras):
 
 
 BOTAO = {"pt": _botao("Idioma: Português", "br", "pt"), "fr": _botao("Langue : Français", "fr"), "en": _botao("Language: English", "gb", "us")}
+
+
+def _dados(html, idioma):
+    """Dados estruturados para os buscadores, tirados da própria página. Sem avaliações: só entram quando forem reais."""
+    def texto(trecho):
+        return " ".join(unescape(re.sub(r"<!--.*?-->|<[^>]+>", "", trecho, flags=re.S)).split())
+    perguntas = re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", html[html.index('id="duvidas"'):], flags=re.S)
+    assert perguntas
+    grafo = [
+        {"@type": "SoftwareApplication", "name": "NoteFlux", "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+         "url": f"https://www.noteflux.fr/{PASTA[idioma]}/", "description": unescape(re.search(r'name="description" content="([^"]+)"', html)[1]),
+         "offers": [{"@type": "AggregateOffer", "lowPrice": valor, "priceCurrency": moeda} for valor, moeda in PRECO[idioma]]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": texto(p), "acceptedAnswer": {"@type": "Answer", "text": texto(r)}} for p, r in perguntas]},
+    ]
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 
 
 def gera(idioma, coluna, pasta):
@@ -240,6 +264,7 @@ def gera(idioma, coluna, pasta):
                           ('rel="canonical" href="https://www.noteflux.fr/br/"', f'rel="canonical" href="https://www.noteflux.fr/{PASTA[idioma]}/"'),
                           ('og:url" content="https://www.noteflux.fr/br/"', f'og:url" content="https://www.noteflux.fr/{PASTA[idioma]}/"'),
                           ("noteflux.fr/telas/painel-pt.png", f"noteflux.fr/telas/painel-{idioma}.png"),
+                          (f'href="{WHATSAPP}?migrar"', f'href="{WHATSAPP}?text={quote(MIGRAR[idioma])}"'),
                           (f'href="{WHATSAPP}"', f'href="{WHATSAPP}?text={quote(MENSAGEM[idioma])}"'),
                           ("https://systeme.noteflux.fr/idioma/pt", f"https://systeme.noteflux.fr/idioma/{idioma}"),
                           ('src="bandeiras/', 'src="../bandeiras/'), ('src="telas/criador.jpg"', 'src="../telas/criador.jpg"'), (BOTAO["pt"], BOTAO[idioma]),
@@ -251,6 +276,7 @@ def gera(idioma, coluna, pasta):
     sobras = [] if idioma == "pt" else re.findall(r">[^<]*(?:ção|ções|ões|ã|õ|Lança|você)[^<]*<", re.sub(r"<script>.*?</script>", "", html, flags=re.S))
     assert not sobras, sobras
     html = html.replace('="../', f'="{volta}')
+    html = html.replace("<style>", _dados(html, idioma) + "<style>", 1)
     destino = SITE / pasta / "index.html"
     destino.parent.mkdir(exist_ok=True)
     destino.write_text(html, encoding="utf-8", newline="\n")

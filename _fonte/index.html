@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoteFlux: sistema financeiro para pequenas empresas</title>
-<meta name="description" content="Troque de sistema sem digitar tudo de novo. Contas a pagar e a receber, conciliação bancária e arquivo para o contador.">
+<meta name="description" content="Sistema financeiro para pequenas empresas, com migração de planilhas em até 3 dias úteis, conciliação bancária e arquivo para o contador.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="NoteFlux: sistema financeiro para pequenas empresas">
-<meta property="og:description" content="Troque de sistema sem digitar tudo de novo. Contas a pagar e a receber, conciliação bancária e arquivo para o contador.">
+<meta property="og:description" content="Sistema financeiro para pequenas empresas, com migração de planilhas em até 3 dias úteis, conciliação bancária e arquivo para o contador.">
 <meta property="og:url" content="https://www.noteflux.fr/br/">
 <meta property="og:image" content="https://www.noteflux.fr/telas/painel-pt.png">
 <link rel="alternate" hreflang="pt-BR" href="https://www.noteflux.fr/br/">
@@ -154,6 +154,8 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 .quem{display:grid;grid-template-columns:minmax(0,780px) 280px;gap:32px clamp(32px,5vw,72px);align-items:center;justify-content:space-between}.quem img{width:280px;height:280px;border-radius:18px}@media(max-width:900px){.quem{grid-template-columns:minmax(0,1fr)}.quem img{order:-1;width:180px;height:180px}}.quem blockquote{margin:24px 0;font-size:clamp(19px,2vw,23px);line-height:1.5}.quem blockquote p+p{margin-top:16px}
 .duvidas .mais{margin-top:12px}.duvidas .mais summary{font-size:18px}.duvidas .mais p{padding:0 clamp(16px,2.5vw,28px) 20px}
 .contato label small{font-weight:400;color:var(--suave)}.contato .botao{white-space:normal}
+.fim .botao{color:#06251a}
+.contato .uso{font-size:14px;color:var(--suave)}
 .flutua{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:none;min-height:56px;border-radius:28px;box-shadow:0 8px 24px rgba(11,31,92,.35)}
 @media(max-width:900px){.flutua.visivel{display:inline-flex}.cena,.preco,.dores,.tres,.duas{grid-template-columns:minmax(0,1fr)!important}.cena{align-items:start;align-content:start}}
 @media(max-width:760px){.topo .botao{display:none}}
@@ -174,8 +176,9 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   <div class="gira">
     <div class="cena ativa">
       <h1 class="titulo">Troque de sistema financeiro sem digitar tudo de novo</h1>
-      <div><p>Traga suas despesas e receitas por planilha. O NoteFlux confere cada linha antes de gravar e aponta o que parece repetido.</p>
+      <div><p>Traga suas planilhas. O NoteFlux confere cada linha e avisa você sobre lançamentos parecidos antes de gravar.</p>
         <div class="botoes"><a class="botao" href="https://wa.me/5555981570014" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Falar sobre a minha migração</span></a><a class="botao vazado" href="#migracao">Ver como funciona</a></div>
+        <p class="nota"><strong>Migração sem custo. Você pode desfazer a importação em até 7 dias.</strong></p>
         <p class="nota">Você fala direto com o desenvolvedor. Resposta em até 24 horas, de segunda a sexta.</p></div>
     </div>
     <div class="cena">
@@ -328,10 +331,6 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
     </ul></div>
     <div class="fone"><img src="telas/celular-pt.png" width="750" height="1470" loading="lazy" alt="Painel do NoteFlux em um celular"></div>
   </div>
-
-  <p class="acao"><strong>Em preparação:</strong>
-    <!-- só em português --><a href="/boletos/">boletos</a>, nota fiscal,<!-- fim -->
-    demonstrativos de resultados e projeções financeiras.</p>
 </div></section>
 
 <section class="faixa clara" id="quem"><div class="dentro"><div class="quem"><div>
@@ -349,7 +348,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 </div></div></section>
 
 <section class="faixa" id="preco"><div class="dentro">
-  <h2>Preço claro, sem taxa de implantação</h2>
+  <h2>Sem taxa de implantação e com a migração incluída</h2>
   <div class="preco">
     <div><p>A partir de</p>
       <p class="valor">R$ 120 <small>por mês</small></p>
@@ -373,29 +372,33 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   <details class="mais"><summary>Preciso de treinamento?</summary><p>O sistema é simples de usar e tem um manual com o passo a passo de cada tela. O treinamento é feito pelo suporte online, com ligação por WhatsApp, sem custo.</p></details>
   <details class="mais"><summary>Meus dados ficam seguros?</summary><p>Dados e anexos são copiados todos os dias em arquivo criptografado. O histórico guarda cada inclusão, alteração e exclusão, e você define o que cada pessoa vê.</p></details>
   <details class="mais"><summary>Funciona para MEI e pessoa física?</summary><p>Sim, para controlar receitas, despesas, contratos e vencimentos, com 50% de desconto nos primeiros três meses, válido no Brasil. O NoteFlux ainda não emite nota fiscal nem boleto.</p></details>
+  <details class="mais"><summary>Quais funções estão em preparação?</summary><p>
+    <!-- só em português --><a href="/boletos/">Boletos</a>, nota fiscal,<!-- fim -->
+    demonstrativos de resultados e projeções financeiras. Ainda não têm data de lançamento.</p></details>
   <details class="mais"><summary>Existe fidelidade?</summary><p>Sim, de 12 meses. Não há taxa de implantação.</p></details>
 </div></section>
 
 <section class="faixa fim" id="contato"><div class="dentro">
   <div><h2>Conte o que você usa hoje e o que quer melhorar</h2>
-    <p>Quem lê é o próprio desenvolvedor, e a resposta chega no seu WhatsApp em até 24 horas.</p>
+    <p>Quem lê é o próprio desenvolvedor, e a resposta chega no seu WhatsApp em até 24 horas, de segunda a sexta.</p>
     <p>Atendimento de segunda a sexta, exceto feriados, das 9h às 12h e das 13h30 às 17h30 (horário de Brasília).</p>
     <p class="acao"><a class="botao" href="https://wa.me/5555981570014" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>Falar no WhatsApp</span></a></p>
     <p>WhatsApp: +55 55 98157-0014</p>
     <p>Prefere escrever um e-mail? <a href="mailto:noteflux.fr@noteflux.fr">noteflux.fr@noteflux.fr</a></p></div>
   <form class="contato" action="https://systeme.noteflux.fr/contato" method="post">
-    <label for="c-nome">Nome</label>
+    <label for="c-nome">Nome <small>(obrigatório)</small></label>
     <input id="c-nome" name="nome" autocomplete="name" required minlength="3" maxlength="120">
-    <label for="c-celular">WhatsApp</label>
+    <label for="c-celular">WhatsApp <small>(obrigatório)</small></label>
     <input id="c-celular" name="celular" type="tel" autocomplete="tel" placeholder="+55 55 99999-9999" required maxlength="40">
     <label for="c-hoje">O que você usa hoje? <small>(opcional)</small></label>
     <input id="c-hoje" name="hoje" maxlength="120" placeholder="Outro sistema, planilha, caderno...">
     <label for="c-mensagem">Sua mensagem <small>(opcional)</small></label>
     <textarea id="c-mensagem" name="mensagem" rows="4" maxlength="2800"></textarea>
     <div class="oculto" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
-    <button class="botao">Quero receber uma resposta no WhatsApp</button>
+    <button class="botao">Quero receber resposta no WhatsApp</button>
+    <p class="uso">Usamos seu nome, seu WhatsApp e sua mensagem para responder ao seu contato.</p>
     <div role="status">
-      <p data-aviso="ok" hidden>Mensagem enviada. Obrigado pelo contato! A resposta chega pelo seu celular.</p>
+      <p data-aviso="ok" hidden>Recebemos seu contato. Respondemos pelo WhatsApp em até 24 horas, de segunda a sexta.</p>
       <p data-aviso="celular" hidden>Confira o número: informe o DDD e, se for de fora do Brasil, o código do país.</p>
       <p data-aviso="ponto" hidden>Não use ponto e vírgula. Troque por vírgula e envie novamente.</p>
       <p data-aviso="campos" hidden>Confira os campos: nome e WhatsApp precisam ser preenchidos.</p>
@@ -405,7 +408,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
   </form>
 </div></section>
 </main>
-<a class="botao flutua" href="https://wa.me/5555981570014" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>WhatsApp</span></a>
+<a class="botao flutua" href="https://wa.me/5555981570014?migrar" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.25-.13-1.450-.72-1.680-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.43l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.050s.88 2.380 1 2.540c.12.16 1.740 2.650 4.210 3.720 1.560.68 2.170.73 2.950.62.48-.07 1.450-.6 1.660-1.170.2-.57.2-1.060.14-1.160-.06-.1-.22-.17-.47-.29Z"/></svg><span>WhatsApp</span></a>
 <footer><div class="dentro">NoteFlux. As telas desta página usam nomes e valores fictícios.<span id="versao" hidden> Versão do sistema: <b></b></span></div></footer>
 <script>document.addEventListener("click",function(e){var d=document.querySelector(".idiomas");if(!d.contains(e.target))d.open=false})</script>
 <script>
