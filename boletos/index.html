@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boletos no NoteFlux: o que a sua empresa precisa preparar</title>
+<meta name="description" content="Passo a passo para a sua empresa se preparar para emitir boletos pelo NoteFlux.">
+<style>
+:root{color-scheme:light;--azul:#0b1f5c;--turquesa:#1aa7a9;--verde:#2bb673;--tinta:#1f2937;--suave:#4b5563;--linha:#d7e3e3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0;color:var(--azul);line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(25px,3vw,34px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.25}
+p{margin:12px 0 0;max-width:66ch}
+a{color:var(--azul)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
+.faixa{padding:clamp(40px,5.5vw,72px) max(5vw,16px)}
+.dentro{max-width:1000px;margin:0 auto}
+.clara{background:#e3f5f0}
+.topo{border-bottom:1px solid var(--linha);padding:8px max(5vw,16px)}
+.topo .dentro{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;min-height:44px;font-size:22px;font-weight:800;text-decoration:none}
+.marca i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--verde),var(--turquesa) 55%,#1b3a8c);color:#fff;font-size:15px;font-style:normal}
+.marca b{color:#138688}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:var(--verde);color:#06251a;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.botao:hover{background:#4cc98b}
+.abre,.fim{background:var(--azul);color:#dfe7fb}
+.abre h1,.fim h2{color:#fff}
+.abre p{font-size:19px}
+.selo{display:inline-block;margin-bottom:16px;padding:4px 12px;border-radius:999px;background:#dfe7fb;color:var(--azul);font-size:14px;font-weight:700}
+.fluxo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px;margin:32px 0 0;padding:0;list-style:none}
+.fluxo li{border-top:3px solid var(--turquesa);padding-top:14px}
+.fluxo p{margin-top:6px;font-size:16px}
+.passos{margin:28px 0 0;padding:0;list-style:none;counter-reset:p}
+.passos>li{position:relative;padding:22px 0 22px 64px;border-top:1px solid var(--linha);counter-increment:p}
+.passos>li::before{content:counter(p);position:absolute;left:0;top:20px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--azul);color:#fff;font-weight:800}
+.passos p{margin-top:6px}
+.passos ul{margin:8px 0 0;padding-left:20px}
+.recado{margin-top:14px;padding:16px 18px;border:1px solid var(--linha);border-radius:12px;background:#f3faf8}
+.recado p{margin:0 0 12px}
+table{width:100%;margin-top:24px;border-collapse:collapse;text-align:left}
+th,td{padding:14px 16px 14px 0;border-bottom:1px solid #bcd3d0;vertical-align:top}
+thead th{color:var(--azul);border-bottom:2px solid var(--azul)}
+tbody th{width:20%;color:var(--azul)}
+.lista{margin:24px 0 0;padding:0;list-style:none}
+.lista label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--linha);cursor:pointer}
+.lista input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:#138688}
+.acoes{margin-top:24px}
+dl{margin:24px 0 0}
+dt{color:var(--azul);font-weight:700}
+dd{margin:4px 0 20px;max-width:66ch}
+footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14px}
+@media(max-width:760px){body{font-size:16px}.fluxo{grid-template-columns:minmax(0,1fr)}.passos>li{padding-left:54px}.passos>li::before{width:36px;height:36px}
+table,tbody,tr,th,td{display:block}thead{display:none}tbody th{width:auto;border:0;padding:16px 0 0}td{padding:4px 0 10px;border:0}tr{border-bottom:1px solid #bcd3d0}td::before{content:attr(data-t);display:block;color:var(--suave);font-size:14px;font-weight:600}}
+@media print{.topo .botao,.acoes,.recado .botao,.fim{display:none}body{font-size:11pt}.faixa{padding:14pt 0}.abre,.clara{background:none;color:var(--tinta)}.abre h1{color:var(--azul)}.passos>li,tr,.lista li,dd{break-inside:avoid}.passos>li::before{border:1px solid var(--azul);background:none;color:var(--azul)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="dentro">
+  <a class="marca" href="../pt/"><i aria-hidden="true">NF</i><span>Note<b>Flux</b></span></a>
+  <button class="botao" type="button" onclick="print()">Imprimir</button>
+</div></header>
+<main>
+<section class="faixa abre"><div class="dentro">
+  <span class="selo">Em preparação</span>
+  <h1>Boletos: o que a sua empresa precisa preparar</h1>
+  <p>O NoteFlux vai emitir os boletos das parcelas dos seus contratos. Uma parte depende só da sua empresa, principalmente a contratação com o banco. Veja aqui o que já dá para adiantar.</p>
+</div></section>
+
+<section class="faixa"><div class="dentro">
+  <h2>Como vai funcionar</h2>
+  <ol class="fluxo">
+    <li><h3>Contrato</h3><p>Você cadastra o contrato, e o sistema cria as parcelas com valor e vencimento.</p></li>
+    <li><h3>Boleto</h3><p>O sistema registra no seu banco o boleto de cada parcela.</p></li>
+    <li><h3>Cliente</h3><p>O seu cliente recebe o boleto e paga no banco que preferir.</p></li>
+    <li><h3>Baixa</h3><p>O banco avisa o pagamento, e a parcela aparece como recebida.</p></li>
+  </ol>
+  <p style="margin-top:28px"><strong>O dinheiro cai direto na conta da sua empresa.</strong> Ele não passa pelo NoteFlux.</p>
+</div></section>
+
+<section class="faixa clara"><div class="dentro">
+  <h2>O que a sua empresa faz</h2>
+  <ol class="passos">
+    <li><h3>Escolha a conta que vai receber</h3>
+      <p>Use uma conta em nome da empresa, com o mesmo CNPJ que aparecerá no boleto. Se cada unidade tem CNPJ próprio, veja a conta de cada uma.</p></li>
+    <li><h3>Contrate a cobrança com o gerente</h3>
+      <p>Peça a cobrança com registro de boletos por API, que é a ligação direta entre o sistema e o banco. Você pode enviar este recado:</p>
+      <div class="recado"><p id="recado">Olá! Quero contratar a cobrança por boleto para a minha empresa, com registro por API, para emitir pelo sistema de gestão que uso. Preciso saber: o número do convênio ou código do beneficiário, a carteira, as tarifas de registro, de pagamento e de baixa, se o boleto pode ter QR Code do Pix e como gero as credenciais de produção da API.</p>
+      <button class="botao" type="button" id="copia">Copiar recado</button> <span role="status" id="copiado"></span></div></li>
+    <li><h3>Confira as tarifas</h3>
+      <p>Quem define e cobra as tarifas é o banco. Ele pode cobrar quando o boleto é registrado, quando é pago ou quando é cancelado. Peça a tabela por escrito e negocie pelo volume.</p></li>
+    <li><h3>Gere os códigos de acesso do banco</h3>
+      <p>O representante da empresa, com poderes no banco, assina o termo e gera os códigos. O caminho de cada banco está na <a href="#bancos">tabela dos bancos</a>.</p></li>
+    <li><h3>Defina as regras da cobrança</h3>
+      <ul><li>Multa e juros por atraso. Para consumidor, a multa vai até 2%.</li><li>Desconto, se houver.</li><li>Quantos dias antes do vencimento o cliente recebe o boleto.</li><li>Até quantos dias depois do vencimento ele ainda pode pagar.</li></ul>
+      <p>As regras do boleto precisam ser iguais às do contrato assinado.</p></li>
+    <li><h3>Complete os cadastros no NoteFlux</h3>
+      <ul><li><strong>Unidades:</strong> razão social, CNPJ e endereço.</li><li><strong>Clientes:</strong> nome completo ou razão social, CPF ou CNPJ, endereço com CEP e e-mail.</li><li><strong>Contratos:</strong> serviços, valor, vencimento e prazo.</li></ul>
+      <p>CPF errado ou cadastro incompleto pode fazer o banco recusar o boleto.</p></li>
+    <li><h3>Faça um teste de verdade</h3>
+      <p>Emita um boleto de valor baixo, pague e confira três coisas: o nome da empresa no boleto, o valor na conta e a parcela como recebida no sistema.</p></li>
+  </ol>
+</div></section>
+
+<section class="faixa"><div class="dentro">
+  <h2 id="bancos">O que pedir em cada banco</h2>
+  <p>A tabela mostra o que cada banco costuma exigir. Os bancos entrarão no NoteFlux um de cada vez. <strong>Antes de contratar, confirme com a gente quando o seu será atendido.</strong></p>
+  <table>
+    <thead><tr><th>Banco</th><th>Com o gerente ou a agência</th><th>Códigos que a sua empresa gera</th></tr></thead>
+    <tbody>
+      <tr><th>Ailos (Viacredi e outras)</th><td data-t="Com o gerente ou a agência">Convênio de cobrança e a liberação da API na sua cooperativa.</td><td data-t="Códigos que a sua empresa gera">A cooperativa envia as credenciais por e-mail depois da liberação.</td></tr>
+      <tr><th>Banco do Brasil</th><td data-t="Com o gerente ou a agência">Convênio de cobrança ativo, com número, carteira e variação.</td><td data-t="Códigos que a sua empresa gera">No Portal Developers BB: a aplicação da empresa, o termo de adesão assinado pelo representante e as chaves de produção.</td></tr>
+      <tr><th>Banrisul</th><td data-t="Com o gerente ou a agência">Convênio de cobrança ativo, que é o código do beneficiário, e o pedido de integração com a API.</td><td data-t="Códigos que a sua empresa gera">No portal Banrisul for Developers, depois do convite do banco: as credenciais de produção.</td></tr>
+      <tr><th>Bradesco *</th><td data-t="Com o gerente ou a agência">Carteira de cobrança autorizada para registro por API, de preferência com QR Code do Pix.</td><td data-t="Códigos que a sua empresa gera">No Portal do Desenvolvedor Bradesco: o certificado digital da empresa e as credenciais.</td></tr>
+      <tr><th>BTG Pactual</th><td data-t="Com o gerente ou a agência">Conta BTG Empresas com cobrança por boleto.</td><td data-t="Códigos que a sua empresa gera">O administrador entra na conta e autoriza o acesso do sistema.</td></tr>
+      <tr><th>C6 Bank</th><td data-t="Com o gerente ou a agência">Conta PJ com boleto de cobrança e integração por API liberados.</td><td data-t="Códigos que a sua empresa gera">No internet banking, com usuário master: a chave da API com permissão de boleto, e o certificado. Guarde o arquivo, pois o download pode ser único.</td></tr>
+      <tr><th>Caixa</th><td data-t="Com o gerente ou a agência">Contrato de cobrança bancária, com o código do beneficiário e o registro on-line liberado.</td><td data-t="Códigos que a sua empresa gera">Confirme com o gerente quais credenciais valem para o registro on-line.</td></tr>
+      <tr><th>Cora</th><td data-t="Com o gerente ou a agência">Conta PJ Cora. A ligação direta exige o plano pago CoraPro.</td><td data-t="Códigos que a sua empresa gera">No menu Conta, Integrações via APIs: as credenciais de produção e o certificado.</td></tr>
+      <tr><th>Cresol</th><td data-t="Com o gerente ou a agência">Conta PJ e cobrança por API liberada na cooperativa.</td><td data-t="Códigos que a sua empresa gera">Usuário e senha da plataforma de cobrança, fornecidos pela cooperativa.</td></tr>
+      <tr><th>Efí Bank</th><td data-t="Com o gerente ou a agência">Conta Digital Efí da empresa.</td><td data-t="Códigos que a sua empresa gera">No painel, em API, Aplicações: a aplicação com permissão de cobranças e as chaves de produção.</td></tr>
+      <tr><th>Inter</th><td data-t="Com o gerente ou a agência">Conta Inter Empresas.</td><td data-t="Códigos que a sua empresa gera">No internet banking, em Integrações: nova integração com permissão de cobrança, as chaves e o certificado. Ele vale cerca de um ano.</td></tr>
+      <tr><th>Nubank</th><td data-t="Com o gerente ou a agência">Não encontramos ligação do Nubank para outros sistemas emitirem boletos.</td><td data-t="Códigos que a sua empresa gera">Hoje o boleto é feito no próprio Nubank. Para emitir pelo NoteFlux, use a conta da empresa em outro banco da lista.</td></tr>
+      <tr><th>Santander *</th><td data-t="Com o gerente ou a agência">Convênio de cobrança liberado para API e, para o QR Code, uma chave Pix ativa na conta.</td><td data-t="Códigos que a sua empresa gera">No portal do desenvolvedor, com usuário master: a aplicação de cobrança, o certificado digital e as credenciais.</td></tr>
+      <tr><th>Sicoob *</th><td data-t="Com o gerente ou a agência">Produto cobrança contratado na cooperativa.</td><td data-t="Códigos que a sua empresa gera">No portal Developers Sicoob: o aplicativo com a API de cobrança e o certificado. Depois, autorize no aplicativo do celular.</td></tr>
+      <tr><th>Sicredi</th><td data-t="Com o gerente ou a agência">Produto Cobrança na modalidade API, com cooperativa, posto e código do beneficiário.</td><td data-t="Códigos que a sua empresa gera">No internet banking, com usuário master: Cobrança, Código de Acesso, Gerar. A chave da aplicação é pedida no portal do desenvolvedor.</td></tr>
+      <tr><th>Unicred</th><td data-t="Com o gerente ou a agência">Cobrança por API e o código do beneficiário, na sua cooperativa.</td><td data-t="Códigos que a sua empresa gera">O gerente fornece as credenciais de produção. A chave da aplicação sai do portal do desenvolvedor.</td></tr>
+      <tr><th>Outro banco</th><td data-t="Com o gerente ou a agência">Use o recado do passo 2.</td><td data-t="Códigos que a sua empresa gera">Fale com a gente antes de contratar.</td></tr>
+    </tbody>
+  </table>
+  <p>* Exige certificado digital A1 (e-CNPJ) em nome da empresa. Quem já emite nota fiscal eletrônica costuma ter um.</p>
+  <p>Os bancos mudam telas e exigências. Se algo estiver diferente, vale a orientação do seu gerente.</p>
+</div></section>
+
+<section class="faixa clara"><div class="dentro">
+  <h2>Quem faz o quê</h2>
+  <table>
+    <thead><tr><th></th><th>Responsabilidade</th></tr></thead>
+    <tbody>
+      <tr><th>Sua empresa</th><td>Contrata o banco, gera os códigos, define multa e juros e mantém os cadastros corretos.</td></tr>
+      <tr><th>NoteFlux</th><td>Orienta a configuração, envia as parcelas ao banco, entrega o boleto e registra o pagamento.</td></tr>
+      <tr><th>Banco</th><td>Aprova a cobrança, registra o boleto, recebe o pagamento, credita na sua conta e cobra as tarifas.</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:36px">Cuidado com os códigos do banco</h3>
+  <p>Eles funcionam como uma senha. Não envie por e-mail, WhatsApp ou chamado. Quando a emissão estiver disponível, o próprio administrador da empresa vai digitar os códigos no sistema. O NoteFlux nunca pede a senha da sua conta bancária.</p>
+</div></section>
+
+<section class="faixa"><div class="dentro">
+  <h2>Lista para conferir</h2>
+  <ul class="lista">
+    <li><label><input type="checkbox"> Conta em nome da empresa escolhida</label></li>
+    <li><label><input type="checkbox"> Cobrança por API contratada com o banco</label></li>
+    <li><label><input type="checkbox"> Tarifas recebidas por escrito</label></li>
+    <li><label><input type="checkbox"> Número do convênio ou código do beneficiário, e carteira, em mãos</label></li>
+    <li><label><input type="checkbox"> Códigos de acesso gerados e guardados em lugar seguro</label></li>
+    <li><label><input type="checkbox"> Multa, juros, desconto e prazos definidos</label></li>
+    <li><label><input type="checkbox"> Unidades com razão social, CNPJ e endereço</label></li>
+    <li><label><input type="checkbox"> Clientes com CPF ou CNPJ, endereço com CEP e e-mail</label></li>
+    <li><label><input type="checkbox"> Contratos cadastrados e conferidos</label></li>
+  </ul>
+  <div class="acoes"><button class="botao" type="button" onclick="print()">Imprimir a lista e as instruções</button></div>
+</div></section>
+
+<section class="faixa clara"><div class="dentro">
+  <h2>Perguntas comuns</h2>
+  <dl>
+    <dt>Já emito boletos pelo site do banco. O que muda?</dt><dd>Os boletos já emitidos continuam valendo. Combine com a gente a partir de qual parcela o sistema passa a emitir, para o cliente não receber duas cobranças.</dd>
+    <dt>Posso começar sem contratos cadastrados?</dt><dd>Não. O boleto nasce da parcela do contrato. Os contratos já podem ser cadastrados hoje.</dd>
+    <dt>E se o cliente não pagar?</dt><dd>A parcela continua em aberto e aparece como atrasada no sistema. Protesto e negativação são serviços do banco, contratados à parte.</dd>
+    <dt>O cliente pode pagar por Pix?</dt><dd>Pode, se o seu banco oferecer o boleto com QR Code do Pix. Pergunte ao gerente.</dd>
+  </dl>
+</div></section>
+
+<section class="faixa fim"><div class="dentro">
+  <h2>Ficou com dúvida?</h2>
+  <p>Conte qual é o seu banco e quantos boletos a empresa emite por mês. A gente orienta o próximo passo.</p>
+  <p style="margin-top:22px"><a class="botao" href="../pt/#contato">Falar com o NoteFlux</a></p>
+</div></section>
+</main>
+<footer><div class="dentro">NoteFlux. Orientações de dezembro de 2026. Confirme as condições com o seu banco.</div></footer>
+<script>
+document.getElementById("copia").addEventListener("click",function(){
+  var r=document.getElementById("copiado"),p=document.getElementById("recado");
+  function manual(){getSelection().selectAllChildren(p);r.textContent="Recado selecionado. Use Ctrl+C para copiar."}
+  if(navigator.clipboard)navigator.clipboard.writeText(p.textContent).then(function(){r.textContent="Copiado."},manual);else manual();
+});
+</script>
+</body>
+</html>
