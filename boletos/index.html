@@ -75,9 +75,9 @@ table,tbody,tr,th,td{display:block}thead{display:none}tbody th{width:auto;border
   <h2>Como vai funcionar</h2>
   <ol class="fluxo">
     <li><h3>Contrato</h3><p>Você cadastra o contrato, e o sistema cria as parcelas com valor e vencimento.</p></li>
-    <li><h3>Boleto</h3><p>O sistema registra no seu banco o boleto de cada parcela.</p></li>
-    <li><h3>Cliente</h3><p>O seu cliente recebe o boleto e paga no banco que preferir.</p></li>
-    <li><h3>Baixa</h3><p>O banco avisa o pagamento, e a parcela aparece como recebida.</p></li>
+    <li><h3>Boleto</h3><p>O sistema registra o boleto de cada parcela no seu banco e envia ao cliente por e-mail, 12 dias antes do vencimento.</p></li>
+    <li><h3>Cliente</h3><p>Ele paga no banco que preferir. Enquanto não pagar, recebe um lembrete 7 dias antes, 2 dias antes e no dia do vencimento.</p></li>
+    <li><h3>Baixa</h3><p>O banco confirma o pagamento, os lembretes param e a parcela aparece como recebida.</p></li>
   </ol>
   <p style="margin-top:28px"><strong>O dinheiro cai direto na conta da sua empresa.</strong> Ele não passa pelo NoteFlux.</p>
 </div></section>
@@ -96,7 +96,7 @@ table,tbody,tr,th,td{display:block}thead{display:none}tbody th{width:auto;border
     <li><h3>Gere os códigos de acesso do banco</h3>
       <p>O representante da empresa, com poderes no banco, assina o termo e gera os códigos. O caminho de cada banco está na <a href="#bancos">tabela dos bancos</a>.</p></li>
     <li><h3>Defina as regras da cobrança</h3>
-      <ul><li>Multa e juros por atraso. Para consumidor, a multa vai até 2%.</li><li>Desconto, se houver.</li><li>Quantos dias antes do vencimento o cliente recebe o boleto.</li><li>Até quantos dias depois do vencimento ele ainda pode pagar.</li></ul>
+      <ul><li>Multa e juros por atraso. Para consumidor, a multa vai até 2%.</li><li>Desconto, se houver.</li><li>Até quantos dias depois do vencimento ele ainda pode pagar.</li></ul>
       <p>As regras do boleto precisam ser iguais às do contrato assinado.</p></li>
     <li><h3>Complete os cadastros no NoteFlux</h3>
       <ul><li><strong>Unidades:</strong> razão social, CNPJ e endereço.</li><li><strong>Clientes:</strong> nome completo ou razão social, CPF ou CNPJ, endereço com CEP e e-mail.</li><li><strong>Contratos:</strong> serviços, valor, vencimento e prazo.</li></ul>
@@ -118,12 +118,9 @@ table,tbody,tr,th,td{display:block}thead{display:none}tbody th{width:auto;border
       <tr><th>Bradesco *</th><td data-t="Com o gerente ou a agência">Carteira de cobrança autorizada para registro por API, de preferência com QR Code do Pix.</td><td data-t="Códigos que a sua empresa gera">No Portal do Desenvolvedor Bradesco: o certificado digital da empresa e as credenciais.</td></tr>
       <tr><th>BTG Pactual</th><td data-t="Com o gerente ou a agência">Conta BTG Empresas com cobrança por boleto.</td><td data-t="Códigos que a sua empresa gera">O administrador entra na conta e autoriza o acesso do sistema.</td></tr>
       <tr><th>C6 Bank</th><td data-t="Com o gerente ou a agência">Conta PJ com boleto de cobrança e integração por API liberados.</td><td data-t="Códigos que a sua empresa gera">No internet banking, com usuário master: a chave da API com permissão de boleto, e o certificado. Guarde o arquivo, pois o download pode ser único.</td></tr>
-      <tr><th>Caixa</th><td data-t="Com o gerente ou a agência">Contrato de cobrança bancária, com o código do beneficiário e o registro on-line liberado.</td><td data-t="Códigos que a sua empresa gera">Confirme com o gerente quais credenciais valem para o registro on-line.</td></tr>
-      <tr><th>Cora</th><td data-t="Com o gerente ou a agência">Conta PJ Cora. A ligação direta exige o plano pago CoraPro.</td><td data-t="Códigos que a sua empresa gera">No menu Conta, Integrações via APIs: as credenciais de produção e o certificado.</td></tr>
       <tr><th>Cresol</th><td data-t="Com o gerente ou a agência">Conta PJ e cobrança por API liberada na cooperativa.</td><td data-t="Códigos que a sua empresa gera">Usuário e senha da plataforma de cobrança, fornecidos pela cooperativa.</td></tr>
       <tr><th>Efí Bank</th><td data-t="Com o gerente ou a agência">Conta Digital Efí da empresa.</td><td data-t="Códigos que a sua empresa gera">No painel, em API, Aplicações: a aplicação com permissão de cobranças e as chaves de produção.</td></tr>
       <tr><th>Inter</th><td data-t="Com o gerente ou a agência">Conta Inter Empresas.</td><td data-t="Códigos que a sua empresa gera">No internet banking, em Integrações: nova integração com permissão de cobrança, as chaves e o certificado. Ele vale cerca de um ano.</td></tr>
-      <tr><th>Nubank</th><td data-t="Com o gerente ou a agência">Não encontramos ligação do Nubank para outros sistemas emitirem boletos.</td><td data-t="Códigos que a sua empresa gera">Hoje o boleto é feito no próprio Nubank. Para emitir pelo NoteFlux, use a conta da empresa em outro banco da lista.</td></tr>
       <tr><th>Santander *</th><td data-t="Com o gerente ou a agência">Convênio de cobrança liberado para API e, para o QR Code, uma chave Pix ativa na conta.</td><td data-t="Códigos que a sua empresa gera">No portal do desenvolvedor, com usuário master: a aplicação de cobrança, o certificado digital e as credenciais.</td></tr>
       <tr><th>Sicoob *</th><td data-t="Com o gerente ou a agência">Produto cobrança contratado na cooperativa.</td><td data-t="Códigos que a sua empresa gera">No portal Developers Sicoob: o aplicativo com a API de cobrança e o certificado. Depois, autorize no aplicativo do celular.</td></tr>
       <tr><th>Sicredi</th><td data-t="Com o gerente ou a agência">Produto Cobrança na modalidade API, com cooperativa, posto e código do beneficiário.</td><td data-t="Códigos que a sua empresa gera">No internet banking, com usuário master: Cobrança, Código de Acesso, Gerar. A chave da aplicação é pedida no portal do desenvolvedor.</td></tr>
