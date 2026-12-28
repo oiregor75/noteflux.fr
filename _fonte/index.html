@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoteFlux: controle financeiro empresarial e pessoal</title>
+<meta name="description" content="Receitas, despesas e vencimentos da empresa ou da vida pessoal em um só lugar.">
+<link rel="alternate" hreflang="pt" href="https://www.noteflux.fr/br/">
+<link rel="alternate" hreflang="fr" href="https://www.noteflux.fr/fr/">
+<link rel="alternate" hreflang="en" href="https://www.noteflux.fr/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.noteflux.fr/fr/">
+<link rel="canonical" href="https://www.noteflux.fr/br/">
+<style>
+:root{color-scheme:light;--azul:#0b1f5c;--turquesa:#1aa7a9;--verde:#2bb673;--tinta:#1f2937;--suave:#4b5563;--linha:#d7e3e3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{margin:0;color:var(--azul);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:62ch}
+a{color:var(--azul)}
+a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
+.faixa{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.dentro{max-width:1240px;margin:0 auto}
+.topo{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--linha);padding:8px max(5vw,16px)}
+.topo .dentro{display:flex;align-items:center;gap:8px 28px}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:22px;font-weight:800;text-decoration:none;min-height:44px}
+.marca i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--verde),var(--turquesa) 55%,#1b3a8c);color:#fff;font:800 15px/1 inherit;font-style:normal}
+.marca b{color:#138688}
+.topo nav{display:flex;gap:24px}
+.topo nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;white-space:nowrap}
+.topo nav a:hover{text-decoration:underline}
+.botao{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:10px;background:var(--verde);color:#06251a;font-weight:700;text-decoration:none;white-space:nowrap}
+.botao:hover{background:#4cc98b}
+.abre{background:var(--azul);color:#dfe7fb;padding-bottom:0;overflow:clip}
+.abre h1{color:#fff;max-width:19ch}
+.abre .texto{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.abre p{font-size:19px;margin-bottom:22px}
+.janela{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -2px 0 rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.45);background:#eef3f3}
+.janela img{width:100%}
+.par{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px clamp(32px,5vw,72px);align-items:center}
+.par.vira{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.par.vira>div{order:2}
+.par p{margin-top:16px}
+.par ul{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid currentColor}
+.par li{padding:11px 0;border-bottom:1px solid rgba(11,31,92,.18)}
+.tela{margin:0}
+.tela img{width:100%;border-radius:12px;border:1px solid var(--linha);box-shadow:0 18px 44px rgba(11,31,92,.16)}
+.par li small{font-size:13px;color:var(--suave)}
+.aponta{position:relative}
+.aponta svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#dc2626;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.tela .lupa{position:absolute;left:66.5%;top:25.5%;width:31%;border:3px solid #dc2626;border-radius:14px;box-shadow:0 12px 28px rgba(11,31,92,.28)}
+.clara{background:#e3f5f0}
+.turquesa{background:#0d6c70;color:#e2f6f4}
+.turquesa h2,.turquesa h3{color:#fff}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:40px}
+.grade p{margin-top:8px;font-size:16px}
+.papeis{margin-top:32px;width:100%;border-collapse:collapse;text-align:left}
+.papeis th,.papeis td{padding:14px 16px 14px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.papeis thead th{color:var(--azul);border-bottom:2px solid var(--azul)}
+.papeis tbody th{width:22%;color:var(--azul)}
+.mais{margin-top:clamp(28px,4vw,48px);border-radius:14px;background:#f3faf8;border:1px solid var(--linha)}
+.mais summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px clamp(16px,2.5vw,28px);border-radius:14px;color:var(--azul);font-size:20px;font-weight:700;cursor:pointer;list-style:none}
+.mais summary::-webkit-details-marker{display:none}
+.mais summary::after{content:"";flex:none;width:11px;height:11px;margin:-6px 4px 0 0;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.mais[open] summary::after{margin-top:6px;transform:rotate(225deg)}
+.mais summary:hover{background:#e3f5f0}
+.mais summary:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
+.mais-dentro{padding:8px clamp(16px,2.5vw,28px) clamp(20px,3vw,32px)}
+.mais-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,4vw,56px);margin-bottom:36px}
+.mais ol,.mais ul{margin:12px 0 0;padding-left:22px}
+.mais li{margin:8px 0}
+.mais .papeis{margin:12px 0 36px;font-size:16px}
+.mais .papeis tbody th{width:32%}
+.abre .slogan{margin:18px 0 0;color:#7fe0c0;font-size:clamp(21px,2.2vw,27px);font-weight:600}
+.passos{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(32px,4vw,56px)}
+.passos ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 32px;padding:0;list-style:none}
+.passos li{border-top:3px solid var(--turquesa);padding-top:14px}
+.passos h3{font-size:22px}
+.passos small{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--azul);color:#fff;font-size:12px;font-weight:600;vertical-align:middle}
+.passos p{margin-top:8px;font-size:16px}
+.selo{display:inline-block;padding:4px 11px;border-radius:999px;background:#fff;color:var(--azul);font-size:14px;font-weight:700;letter-spacing:0;vertical-align:middle}
+.celular .par{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.fone{max-width:330px;margin:0 auto;border:10px solid #111827;border-radius:38px;overflow:hidden;box-shadow:0 24px 50px rgba(11,31,92,.25)}
+.fim{background:var(--azul);color:#dfe7fb}
+.fim h2{color:#fff}
+.fim .dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,5vw,72px);align-items:center}
+.fim p{margin-top:16px}
+.fim p a{color:#fff;overflow-wrap:anywhere}
+.contato{padding:clamp(20px,3vw,32px);border-radius:14px;background:#fff;color:var(--tinta)}
+.contato label{display:block;margin-bottom:6px;color:var(--azul);font-weight:600}
+.contato input,.contato textarea{display:block;width:100%;min-height:48px;margin-bottom:16px;padding:10px 14px;border:1px solid #7c8a99;border-radius:10px;background:#fff;color:inherit;font:inherit}
+.contato textarea{resize:vertical}
+.contato input:focus-visible,.contato textarea:focus-visible,.contato button:focus-visible{outline:3px solid var(--turquesa);outline-offset:2px}
+.contato button{justify-content:center;width:100%;border:0;font:inherit;font-weight:700;cursor:pointer}
+.contato button:disabled{opacity:.6;cursor:wait}
+.contato [data-aviso]{padding:12px 14px;border-radius:10px;background:#fdecec;color:#8f1d1d}
+.contato [data-aviso=ok]{background:#e3f5f0;color:#0b4f3a}
+.oculto{position:absolute;left:-9999px}
+footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14px}
+@media(max-width:1120px){.topo nav{display:none}}
+@media(max-width:900px){.passos ol{grid-template-columns:minmax(0,1fr)}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.par,.par.vira,.celular .par,.abre .texto,.fim .dentro,.mais-par{grid-template-columns:minmax(0,1fr)}.par.vira>div{order:0}}
+@media(max-width:600px){body{font-size:16px}.grade{grid-template-columns:minmax(0,1fr);gap:26px}.abre .janela{margin-right:calc(-1*max(5vw,16px));border-radius:14px 0 0 0}.abre .janela img{width:190%;max-width:none}.papeis,.papeis tbody,.papeis tr,.papeis th,.papeis td{display:block;width:auto}.papeis thead{display:none}.papeis tbody th{border:0;padding-bottom:0}.papeis td{padding-top:4px}.mais .papeis tbody th{width:auto}.mais .papeis td:nth-child(2){border:0;padding:2px 0 0;font-size:14px;color:var(--suave)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.idiomas{position:relative}
+.idiomas img{width:24px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(31,41,55,.25)}
+.idiomas summary,.idiomas a,.idiomas span{display:flex;align-items:center;gap:5px}
+.idiomas summary{min-height:44px;padding:0 11px;border:1px solid var(--linha);border-radius:10px;cursor:pointer;list-style:none}
+.idiomas summary::-webkit-details-marker{display:none}
+.idiomas summary::after{content:"";width:7px;height:7px;margin:-4px 2px 0 5px;border:solid var(--suave);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.idiomas[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.idiomas summary:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
+.idiomas div{position:absolute;top:calc(100% + 4px);right:0;padding:4px;border:1px solid var(--linha);border-radius:12px;background:#fff;box-shadow:0 18px 44px rgba(11,31,92,.16)}
+.idiomas a{gap:10px;min-height:44px;padding:0 14px 0 8px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.idiomas span{width:53px}
+.idiomas a:hover{background:#e3f5f0}
+.idiomas a[aria-current]{background:var(--azul);color:#fff}
+@media(max-width:480px){.topo .dentro{gap:8px 10px}.topo .marca span{display:none}.topo .botao{padding:10px 14px}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="dentro">
+  <a class="marca" href="#inicio"><i aria-hidden="true">NF</i><span>Note<b>Flux</b></span></a>
+  <nav aria-label="Seções"><a href="#listas">Lançamentos</a><a href="#duplicidades">Migrar / Exportar</a><a href="#unidades">Unidades e acessos</a><a href="#celular">Celular</a><a href="#ajuda">Ajuda</a><a href="#proximas">Próximas versões</a></nav>
+  <details class="idiomas"><summary aria-label="Idioma: Português"><img src="bandeiras/br.svg" alt="" width="24" height="18"><img src="bandeiras/pt.svg" alt="" width="24" height="18"></summary><div><a href="br/" lang="pt" hreflang="pt" aria-current="true"><span><img src="bandeiras/br.svg" alt="" width="24" height="18"><img src="bandeiras/pt.svg" alt="" width="24" height="18"></span>Português</a><a href="fr/" lang="fr" hreflang="fr"><span><img src="bandeiras/fr.svg" alt="" width="24" height="18"></span>Français</a><a href="en/" lang="en" hreflang="en"><span><img src="bandeiras/gb.svg" alt="" width="24" height="18"><img src="bandeiras/us.svg" alt="" width="24" height="18"></span>English</a></div></details>
+  <a class="botao" href="https://systeme.noteflux.fr/idioma/pt">Entrar</a>
+</div></header>
+
+<main>
+<section class="faixa abre" id="inicio"><div class="dentro">
+  <div class="texto">
+    <div><h1>Finanças claras e em dia</h1>
+    <p class="slogan">Cada nota no seu fluxo.</p></div>
+    <div><p>O NoteFlux reúne receitas, despesas e vencimentos, da empresa ou da vida pessoal. Ao entrar, você já vê o que está em atraso e o que vence nos próximos 15 dias.</p>
+    <a class="botao" href="#listas">Conhecer o sistema</a></div>
+  </div>
+  <div class="janela"><img src="telas/painel-pt.png" width="1920" height="1350" alt="Painel do NoteFlux com receitas, despesas, resultado do mês, valores em atraso e gráficos dos últimos seis meses"></div>
+</div></section>
+
+<section class="faixa clara passos" id="passos" aria-label="Como o NoteFlux trabalha"><ol class="dentro">
+  <li><h3>Traga</h3><p>Seus dados antigos entram por planilha, conferidos antes de gravar.</p></li>
+  <li><h3>Lance</h3><p>Cada nota, boleto e recibo no lugar certo, com o anexo junto.</p></li>
+  <li><h3>Confira</h3><p>O que foi lançado é comparado com o extrato do banco.</p></li>
+  <li><h3>Envie</h3><p>O arquivo para o contador sai pronto para importar.</p></li>
+  <li><h3>Planeje <small>em breve</small></h3><p>Previsão orçamentária para decidir a hora de investir e a de cortar custos.</p></li>
+</ol></section>
+
+<section class="faixa" id="listas"><div class="dentro par">
+  <div>
+    <h2>Encontre qualquer lançamento pelos filtros</h2>
+    <p>As listas são compactas como uma planilha: rosa para despesas, azul para receitas. O total do filtro aparece sempre no alto.</p>
+    <ul>
+      <li>Filtros por vencimento, valor, unidade, tipo, banco e pagamento</li>
+      <li>Do gráfico do painel direto para a lista já filtrada</li>
+      <li>Clique no título da coluna para ordenar; clique de novo para inverter</li>
+      <li>Despesas e receitas com os mesmos detalhes: status, emissão, parcelas e classificação</li>
+      <li>Tipos de despesa e de receita definidos pela sua empresa</li>
+      <li>Importação de despesas e de receitas por planilha, conferida antes de gravar</li>
+      <li>Banco de cada lançamento, com agência e conta cadastradas por empresa</li>
+      <li>Exportação para a contabilidade, com a conta contábil de fornecedores, clientes e bancos</li>
+      <li>Listagens em CSV, que abre no Excel, e em PDF pronto para imprimir, com a marca da sua empresa</li>
+      <li>Até 5 anexos por lançamento, como nota fiscal, boleto e comprovante</li>
+    </ul>
+  </div>
+  <figure class="tela"><img src="telas/despesas-pt.png" width="1920" height="1290" loading="lazy" alt="Lista de despesas com filtros e linhas alternadas em rosa claro"></figure>
+</div>
+</section>
+
+<section class="faixa clara" id="contratos"><div class="dentro par vira">
+  <div>
+    <h2>Contratos que lançam as próprias parcelas</h2>
+    <p>Cadastre o contrato uma vez, a receber ou a pagar. Um prazo de 36 meses vira 36 lançamentos futuros, cada um na sua data de vencimento.</p>
+    <ul>
+      <li>Serviços com valor padrão, vários no mesmo contrato</li>
+      <li>Desconto em todas as parcelas ou só em uma, antes de gerar</li>
+      <li>Reajuste por percentual nas parcelas em aberto, com histórico</li>
+      <li>Prazo indeterminado: a próxima parcela é criada sozinha</li>
+      <li>O seu modelo em Word preenchido com os dados do cliente</li>
+      <!-- só em português --><li>Modelos prontos para adaptar: serviços, escola, locação residencial e comercial</li><!-- fim -->
+      <li>Contrato assinado, aditivos e outros documentos guardados juntos</li>
+    </ul>
+  </div>
+  <figure class="tela"><img src="telas/contrato-pt.png" width="1920" height="1650" loading="lazy" alt="Tela de um contrato com as parcelas, os descontos e o reajuste"></figure>
+</div></section>
+
+<!-- só em português -->
+<section class="faixa turquesa" id="boletos"><div class="dentro">
+  <h2>Boletos que nascem do contrato <small class="selo">em breve</small></h2>
+  <p style="margin-top:16px">Cadastre o contrato, e cada parcela poderá virar um boleto registrado no banco da sua empresa. O cliente recebe por e-mail 12 dias antes e é lembrado 7 dias antes, 2 dias antes e no dia.</p>
+  <div class="grade">
+    <div><h3>Sem digitar de novo</h3><p>Valor, vencimento e dados do cliente saem do contrato.</p></div>
+    <div><h3>Baixa automática</h3><p>O banco avisa o pagamento, e a parcela aparece como recebida.</p></div>
+    <div><h3>Direto na sua conta</h3><p>O cliente paga e o dinheiro cai na conta da empresa, sem passar pelo NoteFlux.</p></div>
+  </div>
+  <p style="margin-top:36px"><a class="botao" href="/boletos/">Ver o que a sua empresa pode preparar</a></p>
+</div></section>
+<!-- fim -->
+
+<section class="faixa" id="conciliacao"><div class="dentro par">
+  <div>
+    <h2>O extrato do banco conferido em poucos cliques</h2>
+    <p>Envie o extrato em OFX ou PDF, como ele sai do site do banco. O NoteFlux encontra a despesa ou a receita de cada movimento e espera a sua confirmação.</p>
+    <ul>
+      <li>Sugestões por valor, data e banco</li>
+      <li>Um crédito do banco pode reunir várias receitas</li>
+      <li>Tarifas e outros valores lançados com um botão: você só diz se é receita ou despesa</li>
+      <li>Enviar o mesmo período de novo não duplica nada</li>
+      <li>O arquivo enviado fica guardado, com cópia de segurança</li>
+      <li>Tudo pode ser desfeito</li>
+    </ul>
+  </div>
+  <figure class="tela"><img src="telas/conciliacao-pt.png" width="1920" height="1725" loading="lazy" alt="Tela de conciliação com os movimentos do extrato e os lançamentos sugeridos"></figure>
+</div></section>
+
+<section class="faixa clara" id="duplicidades"><div class="dentro par vira">
+  <div>
+    <h2>Migre seus dados e encontre o que veio repetido</h2>
+    <p>Depois da importação dos dados, uma ferramenta própria ajuda você a identificar e corrigir as duplicidades. Ela mostra lado a lado os lançamentos com o mesmo fornecedor e o mesmo valor, quando os documentos ou as datas também coincidem.</p>
+    <p>Na digitação do dia a dia, o sistema também confere: se o título parecer repetido, ele avisa antes de gravar. Quem decide é você, e confirmar uma duplicidade exige senha e justificativa.</p>
+  </div>
+  <figure class="tela"><img src="telas/duplicidades-pt.png" width="1920" height="1140" loading="lazy" alt="Tela com dois lançamentos parecidos da mesma papelaria, para o usuário classificar"></figure>
+</div>
+<div class="dentro"><details class="mais" id="importacao">
+  <summary>Como funciona a importação</summary>
+  <div class="mais-dentro">
+    <div class="mais-par">
+      <div><h3>Quatro passos, e nada é gravado sem a sua confirmação</h3><ol>
+        <li>Baixe a planilha modelo. Ela já traz os títulos certos e as listas de unidades, tipos e bancos da sua empresa.</li>
+        <li>Cole os seus dados, um lançamento por linha. Despesas e receitas têm arquivos separados.</li>
+        <li>Envie o arquivo. O sistema confere todas as linhas e mostra a linha, a coluna e o que corrigir.</li>
+        <li>Com tudo certo, veja o total e confirme com a sua senha e um código recebido por e-mail.</li>
+      </ol></div>
+      <div><h3>O que o arquivo precisa ter</h3><ul>
+        <li>Formato Excel (.xlsx) ou CSV, sem senha e sem macros</li>
+        <li>Dados na primeira aba, com os títulos da planilha modelo na primeira linha</li>
+        <li>Nenhuma linha de total ou subtotal</li>
+        <li>Nenhum ponto e vírgula dentro dos campos</li>
+        <li>Unidades, tipos e bancos já cadastrados no NoteFlux</li>
+        <li>Valores na moeda da empresa, porque o sistema não converte</li>
+      </ul></div>
+    </div>
+    <h3>Como preencher cada coluna</h3>
+    <table class="papeis">
+      <thead><tr><th>Coluna</th><th>Preenchimento</th><th>Regra</th></tr></thead>
+      <tbody>
+        <tr><th>Unidade e tipo</th><td>Obrigatório</td><td>Nomes iguais aos cadastrados</td></tr>
+        <tr><th>Vencimento</th><td>Obrigatório</td><td>Dia/mês/ano, como 31/12/2026</td></tr>
+        <tr><th>Valor</th><td>Obrigatório</td><td>Maior que zero, como 1.234,56, sem o símbolo da moeda</td></tr>
+        <tr><th>Fornecedor ou cliente</th><td>Opcional</td><td>Se não existir, é cadastrado junto</td></tr>
+        <tr><th>CNPJ ou CPF</th><td>Opcional</td><td>Precisa ser válido. Evita cadastro repetido</td></tr>
+        <tr><th>Banco e forma de pagamento</th><td>Opcional</td><td>Nomes das listas da planilha modelo</td></tr>
+        <tr><th>Data de pagamento ou de recebimento</th><td>Opcional</td><td>Não pode ser futura</td></tr>
+        <tr><th>Status</th><td>Opcional</td><td>Se ficar vazio, vale a data: com data está quitado, sem data está em aberto</td></tr>
+        <tr><th>Emissão</th><td>Opcional</td><td>Não pode ser depois do vencimento</td></tr>
+        <tr><th>Parcela atual e total</th><td>Opcional</td><td>As duas juntas, como 3 e 12</td></tr>
+        <tr><th>Situação</th><td>Opcional</td><td>Realizado ou projeção. Se ficar vazia, vale realizado</td></tr>
+        <tr><th>Nº documento, classificação, descrição e observação</th><td>Opcional</td><td>Texto livre, com até 500 caracteres</td></tr>
+      </tbody>
+    </table>
+    <h3>Suas proteções</h3><ul>
+        <li>Tudo ou nada: com um único erro, nenhuma linha entra, e não fica dado pela metade</li>
+        <li>Lançamentos parecidos são apontados antes de gravar</li>
+        <li>Um arquivo já importado não entra duas vezes</li>
+        <li>Dá para desfazer a importação inteira em até 7 dias</li>
+        <li>Só o administrador da empresa importa, e o histórico guarda quem fez e quando</li>
+    </ul>
+  </div>
+</details></div>
+</section>
+
+<section class="faixa" id="contabilidade"><div class="dentro par">
+  <div>
+    <h2>Sua empresa em sintonia com o escritório contábil</h2>
+    <p>O NoteFlux exporta despesas pagas e receitas recebidas em arquivo próprio para o sistema contábil. O escritório importa o arquivo, e ninguém precisa digitar tudo de novo.</p>
+    <ul>
+      <li>Mais agilidade no fechamento do mês</li>
+      <li>Menos retrabalho para a sua equipe e para o contador</li>
+      <li>Formatos para Questor, Alterdata, Contabit e Domínio, além de planilha padrão</li>
+      <li>O sistema aponta o que falta preencher antes de gerar o arquivo</li>
+    </ul>
+  </div>
+  <figure class="tela"><img src="telas/exportacao-pt.png" width="1920" height="1290" loading="lazy" alt="Tela de exportação contábil com os lançamentos prontos e as contas de débito e crédito"></figure>
+</div></section>
+
+<section class="faixa clara" id="unidades"><div class="dentro">
+  <h2>Cada pessoa vê só o que precisa</h2>
+  <p style="margin-top:16px">Matriz, filiais ou empresas do mesmo grupo ficam separadas por unidade. Para olhar várias juntas, crie um cenário. Os acessos são definidos por pessoa.</p>
+  <table class="papeis">
+    <thead><tr><th>Papel</th><th>O que faz</th><th>Onde</th></tr></thead>
+    <tbody>
+      <tr><th>Administrador</th><td>Lança, edita, exclui e cadastra unidades, cenários e usuários</td><td>Todas as unidades da empresa</td></tr>
+      <tr><th>Operador</th><td>Lança e edita despesas e receitas, inclui anexos</td><td>Unidades liberadas para ele</td></tr>
+      <tr><th>Leitura</th><td>Consulta, baixa anexos e exporta</td><td>Unidades liberadas para ele</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:40px">Também para as contas de casa</h3>
+  <p style="margin-top:10px">No uso pessoal, o NoteFlux fala a língua do dia a dia: grupos como casa, família e carro, quem recebe e quem paga. Já começa com tipos como mercado, moradia, saúde e lazer, e sem os campos da contabilidade.</p>
+</div></section>
+
+<section class="faixa turquesa" id="seguranca"><div class="dentro">
+  <h2>Nada some sem deixar registro</h2>
+  <div class="grade">
+    <div><h3>Histórico de alterações</h3><p>O sistema guarda quem incluiu, alterou ou excluiu, quando foi e quais eram os valores.</p></div>
+    <div><h3>Exclusão sem perda</h3><p>O lançamento excluído sai das telas, mas continua protegido nos nossos backups.</p></div>
+    <div><h3>Cópia de segurança diária</h3><p>Dados e anexos são copiados todos os dias em arquivo criptografado.</p></div>
+  </div>
+</div></section>
+
+<section class="faixa clara celular" id="celular"><div class="dentro par">
+  <div>
+    <h2>No computador ou no celular, sem instalar nada</h2>
+    <p>O NoteFlux abre no navegador. No celular, os quadros se reorganizam em coluna e os botões ficam no tamanho do dedo. O menu abre com um toque.</p>
+    <ul>
+      <li>Os mesmos dados e os mesmos acessos em qualquer aparelho</li>
+      <li>Várias empresas na mesma conta, com troca no alto da tela</li>
+      <li>Menu que abre em um clique, com até cinco links preferidos no alto da tela</li>
+      <li>Telas em português, francês e inglês</li>
+      <li>Apresentação personalizada em Real, dólar ou euro, à escolha de cada empresa <small>(sem conversão direta entre moedas)</small></li>
+      <li>Recuperação de senha por e-mail</li>
+    </ul>
+  </div>
+  <div class="fone"><img src="telas/celular-pt.png" width="750" height="1470" loading="lazy" alt="Painel do NoteFlux em um celular"></div>
+</div></section>
+
+<section class="faixa" id="ajuda"><div class="dentro par">
+  <div>
+    <h2>Ficou em dúvida? A ajuda está em todas as telas</h2>
+    <p>O botão Ajuda abre uma conversa com o suporte e já informa a tela, os filtros e a mensagem de erro. Você acompanha a resposta sem sair do NoteFlux.</p>
+    <ul>
+      <li>Perguntas simples, uma de cada vez, para explicar o que aconteceu</li>
+      <li>Imagens e arquivos junto da mensagem</li>
+      <li>Manual com o passo a passo de cada tela, dentro do sistema</li>
+      <li>Perguntas frequentes sugeridas antes de abrir o chamado</li>
+      <li>Aviso com som quando chega a resposta, e e-mail se você não estiver no sistema</li>
+      <li>Avaliação do atendimento no fim</li>
+      <li>Histórico das conversas sempre à mão</li>
+    </ul>
+  </div>
+  <figure class="tela aponta"><img src="telas/chamado-pt.png" width="1920" height="1290" loading="lazy" alt="Conversa entre a usuária e o suporte dentro do NoteFlux">
+    <svg viewBox="0 0 1920 1290" aria-hidden="true"><rect x="1716" y="8" width="184" height="76" rx="26"/><path d="M1640 330C1690 270 1770 220 1802 112M1802 112l-46 40M1802 112l24 56"/></svg>
+    <img class="lupa" src="telas/ajuda-pt.png" loading="lazy" alt="Ampliação do botão Ajuda, que fica no alto da tela, à direita"></figure>
+</div></section>
+
+<section class="faixa clara" id="proximas"><div class="dentro">
+  <h2>Nossa evolução não para nunca!</h2>
+  <p style="margin-top:16px">Nas próximas versões teremos:</p>
+  <div class="grade">
+    <div><h3>Demonstrativos de resultados</h3><p>Receitas, despesas e resultado organizados por período.</p></div>
+    <div><h3>Projeções financeiras</h3><p>Uma visão dos próximos meses olhando o passado com o planejamento da empresa.</p></div>
+    <!-- só em português -->
+    <div><h3>Emissão de boletos</h3><p>O boleto de cada parcela do contrato, com a baixa automática quando o cliente paga.</p></div>
+    <div><h3>Emissão de nota fiscal</h3><p>A nota emitida a partir da receita já lançada, sem digitar tudo de novo.</p></div>
+    <!-- fim -->
+  </div>
+  <p style="margin-top:32px"><strong>E outras novidades a caminho.</strong></p>
+</div></section>
+
+<section class="faixa fim" id="contato"><div class="dentro">
+  <div><h2>Quer conhecer o NoteFlux?</h2>
+    <p>Toda boa parceria começa com uma conversa. Conte um pouco sobre a sua empresa e o que você gostaria de simplificar no dia a dia do financeiro.</p>
+    <p>Deixe seu nome, seu WhatsApp e uma mensagem. Quem lê é o próprio desenvolvedor do sistema, e a resposta vai direto para o seu celular.</p>
+    <p>Prefere escrever um e-mail? <a href="mailto:noteflux.fr@noteflux.fr">noteflux.fr@noteflux.fr</a></p></div>
+  <form class="contato" action="https://systeme.noteflux.fr/contato" method="post">
+    <label for="c-nome">Nome completo</label>
+    <input id="c-nome" name="nome" autocomplete="name" required minlength="3" maxlength="120">
+    <label for="c-celular">WhatsApp / celular</label>
+    <input id="c-celular" name="celular" type="tel" autocomplete="tel" placeholder="+55 55 99999-9999" required maxlength="40">
+    <label for="c-mensagem">Sua mensagem</label>
+    <textarea id="c-mensagem" name="mensagem" rows="5" required maxlength="3000"></textarea>
+    <div class="oculto" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
+    <button class="botao">Enviar mensagem</button>
+    <div role="status">
+      <p data-aviso="ok" hidden>Mensagem enviada. Obrigado pelo contato! A resposta chega pelo seu celular.</p>
+      <p data-aviso="celular" hidden>Confira o número: informe o DDD e, se for de fora do Brasil, o código do país.</p>
+      <p data-aviso="ponto" hidden>Não use ponto e vírgula. Troque por vírgula e envie novamente.</p>
+      <p data-aviso="campos" hidden>Confira os campos: todos precisam ser preenchidos.</p>
+      <p data-aviso="limite" hidden>Recebemos muitas mensagens agora há pouco. Tente mais tarde ou escreva para o nosso e-mail.</p>
+      <p data-aviso="envio" hidden>Não foi possível enviar agora. Seu texto continua aqui: tente de novo ou escreva para o nosso e-mail.</p>
+    </div>
+  </form>
+</div></section>
+</main>
+<footer><div class="dentro">NoteFlux. As telas desta página usam nomes e valores fictícios.<span id="versao" hidden> Versão do sistema: <b></b></span></div></footer>
+<script>document.addEventListener("click",function(e){var d=document.querySelector(".idiomas");if(!d.contains(e.target))d.open=false})</script>
+<script>
+(function(){
+  var f=document.querySelector(".contato"),b=f.querySelector("button");
+  function avisa(qual){f.querySelectorAll("[data-aviso]").forEach(function(p){p.hidden=p.dataset.aviso!==qual})}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=new URLSearchParams(new FormData(f)),n=f.celular.value.replace(/\D/g,"").length;
+    if((f.nome.value+f.celular.value+f.mensagem.value).indexOf(";")>=0)return avisa("ponto");
+    if(n<8||n>15){avisa("celular");return f.celular.focus()}
+    d.set("idioma",document.documentElement.lang);
+    avisa("");b.disabled=true;
+    fetch(f.action,{method:"POST",body:d}).then(function(r){
+      if(r.ok){f.reset();avisa("ok")}else avisa(r.status===422?"campos":r.status===429?"limite":"envio");
+    }).catch(function(){avisa("envio")}).then(function(){b.disabled=false});
+  });
+  // Rodapé: pede ao sistema o número em uso. Sem resposta, fica oculto.
+  fetch("https://systeme.noteflux.fr/versao").then(function(r){return r.json()}).then(function(d){
+    var v=document.getElementById("versao");v.querySelector("b").textContent="v."+d.versao;v.hidden=false;
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
