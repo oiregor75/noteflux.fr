@@ -146,7 +146,7 @@ TEXTOS = [  # português, francês, inglês
     (">Banco conferido<", ">Banque vérifiée<", ">Bank checked<"),
     ("Envie o extrato, e o sistema sugere a despesa ou a receita de cada movimento.", "Envoyez le relevé, et le système propose la dépense ou la recette de chaque mouvement.", "Send the statement, and the system suggests the expense or income for each transaction."),
     (">Contador sem retrabalho<", ">Comptable sans ressaisie<", ">No rework for your accountant<"),
-    ("O arquivo sai pronto para o sistema contábil, sem digitar tudo de novo.", "Le fichier est prêt pour le logiciel comptable, sans tout ressaisir.", "The file is ready for the accounting system, with nothing to retype."),
+    ("O arquivo sai pronto para o sistema contábil, sem digitar tudo de novo. Os comprovantes e os extratos do mês vão no mesmo pacote.", "Le fichier est prêt pour le logiciel comptable, sans tout ressaisir. Les justificatifs et les relevés du mois sont dans le même dossier.", "The file is ready for the accounting system, with nothing to retype. The month's receipts and bank statements go in the same package."),
     (">Cada pessoa no seu lugar<", ">Chacun à sa place<", ">Everyone in their place<"),
     ("Você decide quem lança, quem só consulta e quais unidades cada um vê.", "Vous décidez qui saisit, qui consulte seulement et quelles unités chacun voit.", "You decide who enters data, who only views it and which units each person sees."),
     (">Ajuda de verdade<", ">Une aide réelle<", ">Real help<"),
@@ -190,6 +190,10 @@ TEXTOS = [  # português, francês, inglês
     ("Dados e anexos são copiados todos os dias em arquivo criptografado. O histórico guarda cada inclusão, alteração e exclusão, e você define o que cada pessoa vê.", "Les données et les pièces jointes sont copiées chaque jour dans un fichier chiffré. L'historique conserve chaque ajout, modification et suppression, et vous définissez ce que chacun voit.", "Data and attachments are copied every day to an encrypted file. The history keeps every addition, change and deletion, and you set what each person sees."),
     ("Funciona para MEI e pessoa física?", "Est-ce adapté aux micro-entrepreneurs et aux particuliers ?", "Does it work for sole traders and individuals?"),
     ("Sim, para controlar receitas, despesas, contratos e vencimentos, com 50% de desconto nos primeiros três meses, válido no Brasil. O NoteFlux ainda não emite nota fiscal nem boleto.", "Oui, pour suivre les recettes, les dépenses, les contrats et les échéances. NoteFlux n'émet pas encore de factures.", "Yes, to keep track of income, expenses, contracts and due dates. NoteFlux does not issue invoices yet."),
+    ("Se você sair, leva todos os seus dados, sem custo", "Si vous partez, vous emportez toutes vos données, sans frais", "If you leave, you take all your data with you, at no cost"),
+    ("Uma planilha do Excel e todos os arquivos que você enviou.", "Un classeur Excel et tous les fichiers que vous avez envoyés.", "An Excel workbook and every file you uploaded."),
+    ("Se eu sair, levo os meus dados?", "Si je pars, puis-je emporter mes données ?", "If I leave, can I take my data?"),
+    ("Sim, sem custo. Você recebe uma planilha do Excel com os cadastros, os lançamentos, os contratos e o histórico, e todos os arquivos que enviou. As senhas não são incluídas. Outro formato ou outra organização dos dados tem orçamento à parte.", "Oui, sans frais. Vous recevez un classeur Excel avec les fiches, les écritures, les contrats et l'historique, ainsi que tous les fichiers que vous avez envoyés. Les mots de passe ne sont pas inclus. Un autre format ou une autre organisation des données fait l'objet d'un devis séparé.", "Yes, at no cost. You receive an Excel workbook with your records, entries, contracts and history, plus every file you uploaded. Passwords are not included. Another format or data layout is quoted separately."),
     ("Existe fidelidade?", "Y a-t-il un engagement ?", "Is there a minimum term?"),
     ("Sim, de 12 meses. Não há taxa de implantação.", "Oui, de 12 mois. Il n'y a pas de frais de mise en place.", "Yes, 12 months. There is no set-up fee."),
     (">Nome <", ">Nom <", ">Name <"),
@@ -289,3 +293,9 @@ gera("fr", 1, "fr")
 gera("pt", 0, "br")
 gera("pt", 0, "pt")
 gera("en", 2, "en")
+
+# Endereços para os buscadores: só as páginas canônicas. A raiz e /pt/ são cópias de /fr/ e de /br/.
+PAGINAS = [f"https://www.noteflux.fr/{p}/" for p in ("br", "fr", "en", "boletos")]
+(SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                  + "".join(f"  <url><loc>{p}</loc></url>\n" for p in PAGINAS) + "</urlset>\n", encoding="utf-8", newline="\n")
+(SITE / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://www.noteflux.fr/sitemap.xml\n", encoding="utf-8", newline="\n")
