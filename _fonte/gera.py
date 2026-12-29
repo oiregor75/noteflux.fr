@@ -119,7 +119,7 @@ TEXTOS = [  # português, francês, inglês
     ("Lance, confira com o banco e envie ao contador. Ficou em dúvida? Quem responde no WhatsApp é o próprio criador.", "Saisissez, vérifiez avec la banque et transmettez au comptable. Un doute ? C'est le créateur lui-même qui répond sur WhatsApp.", "Enter, check against the bank and send to your accountant. Not sure? The creator personally replies on WhatsApp."),
     (">Conversar no WhatsApp<", ">Discuter sur WhatsApp<", ">Chat with us on WhatsApp<"),
     (">Conhecer quem criou<", ">Découvrir le créateur<", ">Meet the creator<"),
-    ("Ficou com dúvida? Você fala com o suporte e em menos de 3 dias migrou!", "Un doute ? Vous parlez à l'assistance et, en moins de 3 jours, la migration est faite !", "Any questions? You talk to support and in less than 3 days you have migrated!"),
+    ("Ficou com dúvida? Você fala com o suporte e em até 3 dias úteis migrou!", "Un doute ? Vous parlez à l'assistance et, en 3 jours ouvrés maximum, la migration est faite !", "Any questions? You talk to support and in up to 3 working days you have migrated!"),
     ("Você fala direto com o criador. Resposta em até 24 horas, de segunda a sexta.", "Vous échangez directement avec le créateur. Réponse sous 24 heures, du lundi au vendredi.", "You talk directly to the creator. Reply within 24 hours, Monday to Friday."),
     ("Ver mensagem", "Voir le message", "Show message"),
     ("Pausar a troca de mensagens", "Mettre en pause le défilement", "Pause the rotating messages"),
