@@ -1,6 +1,7 @@
 """Gera as páginas do site a partir de _fonte/index.html, em português.
 
 / e /fr/: francês, o idioma padrão. /br/: português. /pt/: a mesma página, para os links já divulgados. /en/: inglês.
+www.noteflux.com.br mostra a página /br/ deste mesmo site, pelo Caddy do servidor. As bandeiras levam ao endereço de OFICIAL.
 
 Editar só _fonte/index.html e as traduções abaixo; depois rodar:  python _fonte/gera.py
 O que fica entre <!-- só em português --> e <!-- fim --> não vai para o francês nem para o inglês.
@@ -228,7 +229,8 @@ MIGRAR = {"pt": "Olá! Quero migrar para o NoteFlux.\nRamo da empresa: \nHoje eu
           "fr": "Bonjour ! Je souhaite passer à NoteFlux.\nActivité de l'entreprise : \nAujourd'hui, j'utilise (logiciel ou tableur) : ",
           "en": "Hello! I want to move to NoteFlux.\nLine of business: \nToday I use (system or spreadsheet): "}
 PRECO = {"pt": [("120", "BRL")], "fr": [("20", "EUR")], "en": [("25", "USD"), ("17", "GBP")]}  # iguais aos da seção de preço
-PASTA = {"pt": "br", "fr": "fr", "en": "en"}  # endereço oficial de cada idioma
+# Endereço oficial de cada idioma. Para dar um domínio próprio ao inglês, trocar aqui e no _fonte/index.html.
+OFICIAL = {"pt": "https://www.noteflux.com.br/", "fr": "https://www.noteflux.fr/fr/", "en": "https://www.noteflux.fr/en/"}
 
 
 def _botao(rotulo, *bandeiras):
@@ -247,7 +249,7 @@ def _dados(html, idioma):
     assert perguntas
     grafo = [
         {"@type": "SoftwareApplication", "name": "NoteFlux", "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
-         "url": f"https://www.noteflux.fr/{PASTA[idioma]}/", "description": unescape(re.search(r'name="description" content="([^"]+)"', html)[1]),
+         "url": OFICIAL[idioma], "description": unescape(re.search(r'name="description" content="([^"]+)"', html)[1]),
          "offers": [{"@type": "AggregateOffer", "lowPrice": valor, "priceCurrency": moeda} for valor, moeda in PRECO[idioma]]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": texto(p), "acceptedAnswer": {"@type": "Answer", "text": texto(r)}} for p, r in perguntas]},
     ]
@@ -268,17 +270,16 @@ def gera(idioma, coluna, pasta):
             novo = re.sub(r" (?=[:?!](?: |$))", "\u00a0", novo).replace("'", "’") if "<" not in novo and "=" not in novo else novo
         html = html.replace(linha[0], novo)
     for antes, depois in [('lang="pt-BR">', f'lang="{IDIOMA_HTML[idioma]}">'), (' aria-current="true"', ""),
-                          ('rel="canonical" href="https://www.noteflux.fr/br/"', f'rel="canonical" href="https://www.noteflux.fr/{PASTA[idioma]}/"'),
-                          ('og:url" content="https://www.noteflux.fr/br/"', f'og:url" content="https://www.noteflux.fr/{PASTA[idioma]}/"'),
+                          (f'rel="canonical" href="{OFICIAL["pt"]}"', f'rel="canonical" href="{OFICIAL[idioma]}"'),
+                          (f'og:url" content="{OFICIAL["pt"]}"', f'og:url" content="{OFICIAL[idioma]}"'),
                           ("noteflux.fr/telas/painel-pt.png", f"noteflux.fr/telas/painel-{idioma}.png"),
                           (f'href="{WHATSAPP}?migrar"', f'href="{WHATSAPP}?text={quote(MIGRAR[idioma])}"'),
                           (f'href="{WHATSAPP}"', f'href="{WHATSAPP}?text={quote(MENSAGEM[idioma])}"'),
                           ("https://systeme.noteflux.fr/idioma/pt", f"https://systeme.noteflux.fr/idioma/{idioma}"),
-                          ('src="bandeiras/', 'src="../bandeiras/'), ('src="telas/criador.jpg"', 'src="../telas/criador.jpg"'), (BOTAO["pt"], BOTAO[idioma]),
-                          *((f'href="{p}/"', f'href="../{p}/"') for p in PASTA.values())]:
+                          ('src="bandeiras/', 'src="../bandeiras/'), ('src="telas/criador.jpg"', 'src="../telas/criador.jpg"'), (BOTAO["pt"], BOTAO[idioma])]:
         assert antes in html, antes
         html = html.replace(antes, depois)
-    html = html.replace(f'href="../{PASTA[idioma]}/"', f'href="../{PASTA[idioma]}/" aria-current="true"')
+    html = html.replace(f'<a href="{OFICIAL[idioma]}"', f'<a href="{OFICIAL[idioma]}" aria-current="true"')
     html = re.sub(r'src="telas/(\w+)-pt\.png"', rf'src="../telas/\1-{idioma}.png"', html)
     sobras = [] if idioma == "pt" else re.findall(r">[^<]*(?:ção|ções|ões|ã|õ|Lança|você)[^<]*<", re.sub(r"<script>.*?</script>", "", html, flags=re.S))
     assert not sobras, sobras
@@ -297,7 +298,7 @@ gera("pt", 0, "pt")
 gera("en", 2, "en")
 
 # Endereços para os buscadores: só as páginas canônicas. A raiz e /pt/ são cópias de /fr/ e de /br/.
-PAGINAS = [f"https://www.noteflux.fr/{p}/" for p in ("br", "fr", "en", "boletos")]
+PAGINAS = [*OFICIAL.values(), "https://www.noteflux.fr/boletos/"]
 (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                   + "".join(f"  <url><loc>{p}</loc></url>\n" for p in PAGINAS) + "</urlset>\n", encoding="utf-8", newline="\n")
 (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://www.noteflux.fr/sitemap.xml\n", encoding="utf-8", newline="\n")
