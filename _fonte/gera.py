@@ -231,6 +231,7 @@ MIGRAR = {"pt": "Olá! Quero migrar para o NoteFlux.\nRamo da empresa: \nHoje eu
 PRECO = {"pt": [("120", "BRL")], "fr": [("20", "EUR")], "en": [("25", "USD"), ("17", "GBP")]}  # iguais aos da seção de preço
 # Endereço oficial de cada idioma. Para dar um domínio próprio ao inglês, trocar aqui e no _fonte/index.html.
 OFICIAL = {"pt": "https://www.noteflux.com.br/", "fr": "https://www.noteflux.fr/fr/", "en": "https://www.noteflux.fr/en/"}
+LOCAL = {"pt": "pt_BR", "fr": "fr_FR", "en": "en_US"}  # og:locale
 
 
 def _botao(rotulo, *bandeiras):
@@ -247,11 +248,16 @@ def _dados(html, idioma):
         return " ".join(unescape(re.sub(r"<!--.*?-->|<[^>]+>", "", trecho, flags=re.S)).split())
     perguntas = re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", html[html.index('id="duvidas"'):], flags=re.S)
     assert perguntas
+    empresa = "https://www.noteflux.fr/#empresa"  # a mesma nos três idiomas. CNPJ e endereço entram quando o dono confirmar
     grafo = [
+        {"@type": "Organization", "@id": empresa, "name": "NoteFlux", "url": "https://www.noteflux.fr/", "logo": "https://www.noteflux.fr/noteflux.fr.png",
+         "email": "noteflux.fr@noteflux.fr", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+" + WHATSAPP.rsplit("/", 1)[1],
+                                                              "availableLanguage": list(IDIOMA_HTML.values())}},
         {"@type": "SoftwareApplication", "name": "NoteFlux", "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+         "inLanguage": IDIOMA_HTML[idioma], "image": re.search(r'og:image" content="([^"]+)"', html)[1], "publisher": {"@id": empresa},
          "url": OFICIAL[idioma], "description": unescape(re.search(r'name="description" content="([^"]+)"', html)[1]),
          "offers": [{"@type": "AggregateOffer", "lowPrice": valor, "priceCurrency": moeda} for valor, moeda in PRECO[idioma]]},
-        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": texto(p), "acceptedAnswer": {"@type": "Answer", "text": texto(r)}} for p, r in perguntas]},
+        {"@type": "FAQPage", "inLanguage": IDIOMA_HTML[idioma], "mainEntity": [{"@type": "Question", "name": texto(p), "acceptedAnswer": {"@type": "Answer", "text": texto(r)}} for p, r in perguntas]},
     ]
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 
@@ -272,7 +278,8 @@ def gera(idioma, coluna, pasta):
     for antes, depois in [('lang="pt-BR">', f'lang="{IDIOMA_HTML[idioma]}">'), (' aria-current="true"', ""),
                           (f'rel="canonical" href="{OFICIAL["pt"]}"', f'rel="canonical" href="{OFICIAL[idioma]}"'),
                           (f'og:url" content="{OFICIAL["pt"]}"', f'og:url" content="{OFICIAL[idioma]}"'),
-                          ("noteflux.fr/telas/painel-pt.png", f"noteflux.fr/telas/painel-{idioma}.png"),
+                          ("https://www.noteflux.com.br/telas/painel-pt.png", f"{OFICIAL[idioma].split('/', 3)[0]}//{OFICIAL[idioma].split('/', 3)[2]}/telas/painel-{idioma}.png"),
+                          ('og:locale" content="pt_BR"', f'og:locale" content="{LOCAL[idioma]}"'),
                           (f'href="{WHATSAPP}?migrar"', f'href="{WHATSAPP}?text={quote(MIGRAR[idioma])}"'),
                           (f'href="{WHATSAPP}"', f'href="{WHATSAPP}?text={quote(MENSAGEM[idioma])}"'),
                           ("https://systeme.noteflux.fr/idioma/pt", f"https://systeme.noteflux.fr/idioma/{idioma}"),
@@ -297,8 +304,11 @@ gera("pt", 0, "br")
 gera("pt", 0, "pt")
 gera("en", 2, "en")
 
-# Endereços para os buscadores: só as páginas canônicas. A raiz e /pt/ são cópias de /fr/ e de /br/.
-PAGINAS = [*OFICIAL.values(), "https://www.noteflux.fr/boletos/"]
-(SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                  + "".join(f"  <url><loc>{p}</loc></url>\n" for p in PAGINAS) + "</urlset>\n", encoding="utf-8", newline="\n")
-(SITE / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://www.noteflux.fr/sitemap.xml\n", encoding="utf-8", newline="\n")
+# Endereços para os buscadores, um mapa por domínio: só as páginas canônicas. A raiz do .fr e /pt/ são cópias de /fr/ e do .com.br.
+# Os do .com.br ficam em /br/: o Caddy do servidor os entrega em www.noteflux.com.br/robots.txt e /sitemap.xml.
+MAPAS = {"": ("https://www.noteflux.fr/", [OFICIAL["fr"], OFICIAL["en"]]),
+         "br": ("https://www.noteflux.com.br/", [OFICIAL["pt"], "https://www.noteflux.com.br/boletos/"])}
+for pasta, (dominio, paginas) in MAPAS.items():
+    (SITE / pasta / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                              + "".join(f"  <url><loc>{p}</loc></url>\n" for p in paginas) + "</urlset>\n", encoding="utf-8", newline="\n")
+    (SITE / pasta / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {dominio}sitemap.xml\n", encoding="utf-8", newline="\n")
