@@ -15,6 +15,23 @@ from urllib.parse import quote
 
 SITE = Path(__file__).resolve().parent.parent
 TEXTOS = [  # português, francês, inglês
+    # Exemplo fictício da abertura: a planilha e a conferência.
+    ("Os seus dados na planilha", "Vos données dans le tableur", "Your data in the spreadsheet"),
+    ("No NoteFlux, antes de gravar", "Dans NoteFlux, avant d'enregistrer", "In NoteFlux, before saving"),
+    ("<td>05/01/2027</td>", "<td>05/01/2027</td>", "<td>5 Jan 2027</td>"),
+    ("<td>13/01/2027</td>", "<td>13/01/2027</td>", "<td>13 Jan 2027</td>"),
+    ("<td>21/01/2027</td>", "<td>21/01/2027</td>", "<td>21 Jan 2027</td>"),
+    (">Imobiliaria Exemplo<", ">Immobiliere Exemple<", ">example real estate<"),
+    (">energia modelo<", ">energie modele<", ">model energy<"),
+    (">Energia Modelo SA<", ">Energie Modele SA<", ">Model Energy Ltd<"),
+    (">Telecom Ficticia<", ">Telecom Fictif<", ">Fictional Telecom<"),
+    (">2419,14<", ">2419,14<", ">2419.14<"), (">759,50<", ">759,50<", ">759.50<"), (">290,31<", ">290,31<", ">290.31<"),
+    (">Certo<", ">Correct<", ">Correct<"), (">Parecidos<", ">Similaires<", ">Similar<"),
+    (">Imobiliária Exemplo<", ">Immobilière Exemple<", ">Example Real Estate<"),
+    ("Energia Modelo, linhas 3 e 4. É a mesma conta?", "Énergie Modèle, lignes 3 et 4. Est-ce la même facture ?", "Model Energy, rows 3 and 4. Is it the same bill?"),
+    (">Telecom Fictícia<", ">Télécom Fictif<", ">Fictional Telecom<"),
+    ("R$ 2.419,14", "2 419,14 €", "$2,419.14"), ("R$ 759,50", "759,50 €", "$759.50"), ("R$ 290,31", "290,31 €", "$290.31"),
+    ("Nada foi gravado ainda. Você confere e confirma.", "Rien n'est encore enregistré. Vous vérifiez et confirmez.", "Nothing has been saved yet. You check and confirm."),
     ("aria-label=\"Seções\"", "aria-label=\"Sections\"", "aria-label=\"Sections\""),
     (">Entrar<", ">Se connecter<", ">Sign in<"),
     ("Painel do NoteFlux com receitas, despesas, resultado do mês, valores em atraso e gráficos dos últimos seis meses", "Tableau de bord NoteFlux avec recettes, dépenses, résultat du mois, montants en retard et graphiques des six derniers mois", "NoteFlux dashboard with income, expenses, result for the month, overdue amounts and charts for the last six months"),

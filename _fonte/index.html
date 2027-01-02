@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://www.noteflux.com.br/">
 <meta property="og:image" content="https://www.noteflux.com.br/telas/painel-pt.png">
 <meta property="og:image:width" content="1920">
-<meta property="og:image:height" content="1128">
+<meta property="og:image:height" content="1251">
 <meta property="og:image:alt" content="Painel do NoteFlux com receitas, despesas, resultado do mês, valores em atraso e gráficos dos últimos seis meses">
 <meta property="og:site_name" content="NoteFlux">
 <meta property="og:locale" content="pt_BR">
@@ -24,13 +24,15 @@
 <link rel="alternate" hreflang="x-default" href="https://www.noteflux.fr/fr/">
 <link rel="canonical" href="https://www.noteflux.com.br/">
 <style>
+@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-display:swap;src:url(/fontes/hanken-grotesk-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-display:swap;src:url(/fontes/hanken-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light;--azul:#0b1f5c;--turquesa:#1aa7a9;--verde:#2bb673;--tinta:#1f2937;--suave:#4b5563;--linha:#d7e3e3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:#fff;color:var(--tinta);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{margin:0;color:var(--azul);line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.2vw,62px);font-weight:800;letter-spacing:-.02em}
 h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.015em}
 h3{font-size:20px;line-height:1.25}
 p{margin:0;max-width:62ch}
@@ -48,12 +50,21 @@ a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
 .topo nav a:hover{text-decoration:underline}
 .botao{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:10px;background:var(--verde);color:#06251a;font-weight:700;text-decoration:none;white-space:nowrap}
 .botao:hover{background:#4cc98b}
-.abre{background:var(--azul);color:#dfe7fb;padding-bottom:0;overflow:clip}
+.abre{background:var(--azul);color:#dfe7fb;overflow:clip}
 .abre h1{color:#fff;max-width:19ch}
 .abre .texto{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
 .abre p{font-size:19px;margin-bottom:22px}
-.janela{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -2px 0 rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.45);background:#eef3f3}
-.janela img{width:100%}
+.traz{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1.15fr);align-items:center;font-variant-numeric:tabular-nums}
+.traz figure{margin:0}.traz figcaption{margin-bottom:10px;font-size:16px}
+.traz table{width:100%;border-collapse:collapse;background:#fff;color:var(--tinta);font-size:15px}
+.folha th,.folha td{padding:9px 10px;border:1px solid #ccd5dd;font-weight:400;text-align:left;white-space:nowrap}
+.folha th{padding:4px;background:#e9eef2;color:#5b6876;text-align:center}
+.confere{border-radius:14px;overflow:hidden}.confere td{padding:13px 16px;border-bottom:1px solid #dbe4e7}
+.folha td:last-child,.confere td:last-child{text-align:right;white-space:nowrap}
+.confere td:first-child{color:#14683f;font-weight:700}.confere .iguais td{background:#fff1dc}.confere .iguais td:first-child{color:#7a4100}
+.confere tr:last-child td{border:0;background:#e3f5f0;color:var(--azul);font-weight:700;text-align:left;white-space:normal}
+.seta{position:relative;height:3px;margin:30px 10px 0;background:#7fe0c0}.seta::after{content:"";position:absolute;right:0;top:-5px;width:12px;height:12px;border:solid #7fe0c0;border-width:3px 3px 0 0;transform:rotate(45deg)}
+.tela.painel{margin-top:clamp(32px,4vw,48px)}
 .par{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px clamp(32px,5vw,72px);align-items:center}
 .par.vira{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
 .par.vira>div{order:2}
@@ -117,7 +128,7 @@ a:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
 footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14px}
 @media(max-width:1120px){.topo nav{display:none}}
 @media(max-width:900px){.passos ol{grid-template-columns:minmax(0,1fr)}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.par,.par.vira,.celular .par,.abre .texto,.fim .dentro,.mais-par{grid-template-columns:minmax(0,1fr)}.par.vira>div{order:0}}
-@media(max-width:600px){body{font-size:16px}.grade{grid-template-columns:minmax(0,1fr);gap:26px}.abre .janela{margin-right:calc(-1*max(5vw,16px));border-radius:14px 0 0 0}.abre .janela img{width:190%;max-width:none}.papeis,.papeis tbody,.papeis tr,.papeis th,.papeis td{display:block;width:auto}.papeis thead{display:none}.papeis tbody th{border:0;padding-bottom:0}.papeis td{padding-top:4px}.mais .papeis tbody th{width:auto}.mais .papeis td:nth-child(2){border:0;padding:2px 0 0;font-size:14px;color:var(--suave)}}
+@media(max-width:600px){body{font-size:16px}.grade{grid-template-columns:minmax(0,1fr);gap:26px}.papeis,.papeis tbody,.papeis tr,.papeis th,.papeis td{display:block;width:auto}.papeis thead{display:none}.papeis tbody th{border:0;padding-bottom:0}.papeis td{padding-top:4px}.mais .papeis tbody th{width:auto}.mais .papeis td:nth-child(2){border:0;padding:2px 0 0;font-size:14px;color:var(--suave)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .idiomas{position:relative}
 .idiomas img{width:24px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(31,41,55,.25)}
@@ -139,8 +150,8 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 .gira{display:grid;margin-bottom:22px}
 .cena{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;align-items:start;visibility:hidden;opacity:0;transition:opacity .5s,visibility .5s}
 .cena.ativa{visibility:visible;opacity:1}
-.cena .titulo{margin:0;max-width:20ch;color:#fff;font-size:clamp(34px,4.6vw,52px);font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
-.abre .cena p{margin-bottom:20px}.abre .cena .titulo{margin:0;font-size:clamp(34px,4.6vw,52px)}
+.cena .titulo{margin:0;max-width:20ch;color:#fff;font-size:clamp(34px,5.2vw,62px);font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.abre .cena p{margin-bottom:20px}.abre .cena .titulo{margin:0;font-size:clamp(34px,5.2vw,62px)}
 .botoes{display:flex;flex-wrap:wrap;gap:12px}
 .abre .cena .nota{margin:12px 0 0;font-size:15px;color:#b9c8f2}
 .troca{display:flex;align-items:center;gap:4px;margin-bottom:clamp(24px,3vw,40px)}
@@ -168,6 +179,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 @media(max-width:900px){.flutua.visivel{display:inline-flex}.cena,.preco,.dores,.tres,.duas{grid-template-columns:minmax(0,1fr)!important}.cena{align-items:start;align-content:start}}
 @media(max-width:760px){.topo .botao{display:none}}
 @media(prefers-reduced-motion:reduce){.cena{transition:none}}
+@media(max-width:900px){.traz{grid-template-columns:minmax(0,1fr)}.seta{width:3px;height:34px;margin:14px auto 22px}.seta::after{right:-5px;top:auto;bottom:0;transform:rotate(135deg)}.traz table{font-size:14px}.folha td,.confere td{padding:9px 7px}.folha td{white-space:normal}}
 </style>
 </head>
 <body>
@@ -203,7 +215,19 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
     </div>
   </div>
   <div class="troca"><button type="button" data-cena="0" aria-label="Ver mensagem 1"><i></i></button><button type="button" data-cena="1" aria-label="Ver mensagem 2"><i></i></button><button type="button" data-cena="2" aria-label="Ver mensagem 3"><i></i></button><button type="button" class="pausa" aria-label="Pausar a troca de mensagens"></button></div>
-  <div class="janela"><img src="telas/painel-pt.png" width="1920" height="1250" alt="Painel do NoteFlux com receitas, despesas, resultado do mês, valores em atraso e gráficos dos últimos seis meses"></div>
+  <div class="traz">
+    <figure><figcaption>Os seus dados na planilha</figcaption><table class="folha"><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+      <tr><th>2</th><td>05/01/2027</td><td>Imobiliaria Exemplo</td><td>2419,14</td></tr>
+      <tr><th>3</th><td>13/01/2027</td><td>energia modelo</td><td>759,50</td></tr>
+      <tr><th>4</th><td>13/01/2027</td><td>Energia Modelo SA</td><td>759,50</td></tr>
+      <tr><th>5</th><td>21/01/2027</td><td>Telecom Ficticia</td><td>290,31</td></tr></table></figure>
+    <div class="seta" aria-hidden="true"></div>
+    <figure><figcaption>No NoteFlux, antes de gravar</figcaption><table class="confere">
+      <tr><td>Certo</td><td>Imobiliária Exemplo</td><td>R$ 2.419,14</td></tr>
+      <tr class="iguais"><td>Parecidos</td><td>Energia Modelo, linhas 3 e 4. É a mesma conta?</td><td>R$ 759,50</td></tr>
+      <tr><td>Certo</td><td>Telecom Fictícia</td><td>R$ 290,31</td></tr>
+      <tr><td colspan="3">Nada foi gravado ainda. Você confere e confirma.</td></tr></table></figure>
+  </div>
 </div></section>
 
 <section class="faixa" id="dor"><div class="dentro">
@@ -279,6 +303,7 @@ footer{background:#071540;color:#b9c5e6;padding:22px max(5vw,16px);font-size:14p
 
 <section class="faixa" id="beneficios"><div class="dentro">
   <h2>O que muda no seu dia a dia</h2>
+  <figure class="tela painel"><img src="telas/painel-pt.png" width="1920" height="1251" loading="lazy" alt="Painel do NoteFlux com receitas, despesas, resultado do mês, valores em atraso e gráficos dos últimos seis meses"></figure>
   <div class="grade">
     <div><h3>Menos conta esquecida</h3><p>Atrasos e vencimentos dos próximos 15 dias aparecem assim que você entra.</p></div>
     <div><h3>Menos digitação</h3><p>Cadastre o contrato uma vez, e as parcelas são lançadas nas datas certas.</p></div>
